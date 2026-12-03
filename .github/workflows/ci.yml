@@ -13,6 +13,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install pnpm
         uses: pnpm/action-setup@v3
@@ -27,6 +29,13 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Validate commit policy
+        # Validate every commit since the policy baseline; preserve legacy history.
+        run: pnpm exec commitlint --from a1120be --to HEAD
+
+      - name: Test commit validation
+        run: pnpm run test:commits
 
       - name: Run TypeScript typecheck
         run: pnpm exec tsc --noEmit

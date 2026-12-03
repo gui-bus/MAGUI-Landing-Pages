@@ -8,6 +8,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+## Commit policy
+
+- ALWAYS write every commit message entirely in English, including its subject, body, and footers. This does not change the requirement for Brazilian Portuguese website copy.
+- ALWAYS use Conventional Commits: `type(scope): imperative English description`. The scope is optional. Use types supported by `@commitlint/config-conventional`.
+- Start the subject with a lowercase English imperative verb, such as `add`, `fix`, `update`, or `remove`. Keep the complete header within 100 characters.
+- Examples: `feat(home): add real estate portal to featured projects` and `chore: enforce English conventional commits`.
+- Husky runs commitlint on every commit. Never bypass validation with `--no-verify` or `HUSKY=0`; fix the message instead.
+- The English validation uses an imperative verb list and Portuguese word detection. It is a guardrail, not a complete language detector; authors must still review the entire message for English. Extend the verb list when a valid English verb is needed.
+
 ## Landing page retheme workflow
 
 When the user asks to replace, retheme, or transform an existing landing page into a new project or brand theme, treat the request as a complete landing page adaptation unless the user explicitly narrows the scope.
