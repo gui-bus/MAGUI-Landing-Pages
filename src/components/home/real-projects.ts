@@ -32,6 +32,22 @@ export const realProjects: FeaturedProject[] = [
     ]
   },
   {
+    "slug": "piramide-prime",
+    "title": "Portal Imobiliário",
+    "description": "Um portal imobiliário desenvolvido para apresentar imóveis de alto padrão e conectar interessados à equipe comercial. O projeto reúne interface personalizada, catálogo com filtros de busca e páginas de imóveis e condomínios em uma navegação clara e responsiva. Um painel de gestão integrado permite atualizar imóveis, organizar destaques e publicar conteúdo com autonomia.",
+    "goal": "Valorizar a seleção de imóveis de alto padrão e facilitar a busca por cidade, bairro e tipo de imóvel, conectando cada descoberta ao atendimento comercial.",
+    "image": "/utils/home-projects/prime.png",
+    "href": "https://prime.piramideimoveissjc.com.br/",
+    "industry": "Imobiliário",
+    "projectType": "Portal de imóveis de alto padrão",
+    "index": "",
+    "tags": [
+      "Alto Padrão",
+      "Catálogo Imobiliário",
+      "CMS Integrado"
+    ]
+  },
+  {
     "slug": "viverde-itaipava",
     "title": "Viverde Itaipava",
     "description": "Uma experiência digital criada para o Viverde Itaipava Résidences, apresentando casas de 3 e 4 suítes na serra com piscina aquecida, varanda gourmet e jardim privativo. A página combina direção visual sofisticada, galeria imersiva e conexão direta para atendimento.",
