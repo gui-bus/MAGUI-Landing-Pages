@@ -17,6 +17,18 @@ describe('ScrollTopLink Component', () => {
     expect(link).toHaveAttribute('href', '#inicio');
   });
 
+  it('respects the reduced-motion preference when scrolling to the top', () => {
+    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: true }));
+    try {
+      render(<ScrollTopLink>Voltar ao topo</ScrollTopLink>);
+      fireEvent.click(screen.getByRole('link', { name: 'Voltar ao topo' }));
+      expect(window.matchMedia).toHaveBeenCalledWith('(prefers-reduced-motion: reduce)');
+      expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'auto' });
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('deve chamar window.scrollTo(0) ao clicar se o elemento de destino não existir', () => {
     render(<ScrollTopLink>Voltar ao Topo</ScrollTopLink>);
     const link = screen.getByRole('link', { name: 'Voltar ao Topo' });

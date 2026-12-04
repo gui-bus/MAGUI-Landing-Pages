@@ -1,4 +1,5 @@
 import { WhatsappButton } from "@/components/whatsapp-button";
+import { auroraWhatsappMessage, auroraWhatsappNumber } from "@/components/aurora/data";
 import { lucasWhatsappMessage, lucasWhatsappNumber } from "@/components/lucas-martins/data";
 import { helenaWhatsappMessage, helenaWhatsappNumber } from "@/components/helena-duarte/data";
 import { arcoWhatsappMessage, arcoWhatsappNumber } from "@/components/arco/data";
@@ -46,6 +47,10 @@ function parseWhatsappHref(href: string): ProjectWhatsappConfig {
 }
 
 const projectWhatsappConfig: Record<string, ProjectWhatsappConfig> = {
+  aurora: {
+    phoneNumber: auroraWhatsappNumber,
+    message: auroraWhatsappMessage,
+  },
   "lucas-martins": {
     phoneNumber: lucasWhatsappNumber,
     message: lucasWhatsappMessage,

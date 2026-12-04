@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import AuroraLanding from "@/components/sections/aurora";
 import lucasMartinsCover from "../../../public/images/lucas-martins/project-cover.webp";
 import helenaDuarteCover from "../../../public/images/helena-duarte/project-cover.webp";
 import LucasMartinsLanding from "@/components/sections/lucas-martins";
@@ -45,6 +46,22 @@ export type SectionEntry = {
 };
 
 export const sections: SectionEntry[] = [
+  {
+    index: "24",
+    slug: "aurora",
+    title: "Aurora",
+    description: "Um residencial em Camburi apresentado por uma experiência digital imersiva, com identidade própria, plantas humanizadas e arquitetura integrada à paisagem.",
+    category: "Landing Pages",
+    cardImage: "/images/aurora/project-cover-e554638840.webp",
+    industry: "Imobiliário",
+    projectType: "Empreendimento residencial",
+    seoTitle: "MAGUI.studio | Aurora",
+    seoDescription: "Aurora: residencial em Camburi, com arquitetura integrada à natureza, residências de 128 a 218 m² e uma experiência digital criada pela MAGUI.studio.",
+    goal: "Apresentar um empreendimento residencial com narrativa visual, exploração de plantas e navegação fluida entre arquitetura, espaços e localização.",
+    tags: ["Empreendimento", "Arquitetura", "Experiência digital"],
+    visible: true,
+    component: AuroraLanding,
+  },
   {
     index: "23",
     slug: "lucas-martins",

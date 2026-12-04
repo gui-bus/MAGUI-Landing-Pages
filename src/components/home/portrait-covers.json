@@ -1,4 +1,9 @@
 {
+  "aurora": {
+    "directory": "aurora",
+    "photo": "fachada.webp",
+    "logo": "logo-light-a0c7b2b1dc.svg"
+  },
   "lucas-martins": {
     "directory": "lucas-martins",
     "photo": "interior-editorial.webp",

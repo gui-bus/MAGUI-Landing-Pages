@@ -99,6 +99,7 @@ export default async function Home(props: HomePageProps) {
     }));
 
   const priorityPortfolioOrder = [
+    "aurora",
     "lucas-martins",
     "helena-duarte",
     "sayeg-beauty-studio",
