@@ -32,7 +32,7 @@ export function SayegHeader() {
     <>
       <header className="absolute inset-x-0 top-0 z-50 px-5 py-5 md:px-10 md:py-7 lg:px-14">
         <div className="flex items-center justify-between border-y border-[#262323]/12 py-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-          <nav aria-label="Navegação principal" className="hidden items-center gap-6 text-[9px] font-bold uppercase tracking-[0.22em] text-[#262323]/64 lg:flex">
+          <nav data-sayeg-header-item aria-label="Navegação principal" className="hidden items-center gap-6 text-[9px] font-bold uppercase tracking-[0.22em] text-[#262323]/64 lg:flex">
             {sayegNav.map((item) => (
               <Link key={item.href} href={item.href} className="transition-colors hover:text-[#8d594d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8d594d] focus-visible:ring-offset-4">
                 {item.label}
@@ -40,11 +40,11 @@ export function SayegHeader() {
             ))}
           </nav>
 
-          <Link href="#inicio" aria-label="Beatriz Sayeg, voltar ao início" className="transition-opacity hover:opacity-65 lg:justify-self-center">
+          <Link data-sayeg-header-item href="#inicio" aria-label="Beatriz Sayeg, voltar ao início" className="transition-opacity hover:opacity-65 lg:justify-self-center">
             <Image src={sayegImages.logoBlack} alt="Beatriz Sayeg" width={190} height={70} priority className="h-auto w-36 md:w-44" />
           </Link>
 
-          <div className="flex items-center justify-end gap-4">
+          <div data-sayeg-header-item className="flex items-center justify-end gap-4">
             <p className="hidden text-right text-[9px] font-bold uppercase leading-4 tracking-[0.22em] text-[#262323]/48 sm:block">
               Atendimento particular<br />São Paulo · SP
             </p>

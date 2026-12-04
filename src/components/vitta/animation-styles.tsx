@@ -46,16 +46,21 @@ export function VittaAnimationStyles() {
         transform-origin: center;
       }
 
-      .vitta-hero-primary {
-        animation: vitta-hero-primary 14s ease-in-out infinite;
-        transform-origin: center;
-        will-change: opacity, transform;
-      }
+      .vitta-hero-primary { opacity: 1; }
+      .vitta-hero-secondary { opacity: 0; }
 
-      .vitta-hero-secondary {
-        animation: vitta-hero-secondary 14s ease-in-out infinite;
-        transform-origin: center;
-        will-change: opacity, transform;
+      [data-vitta-page] :is(a, button):focus-visible {
+        outline: 2px solid #748772;
+        outline-offset: 5px;
+      }
+      [data-vitta-page] :is(section[id], div[id]) { scroll-margin-top: 100px; }
+      [data-vitta-method-card] { transition: background-color 350ms ease; }
+      [data-vitta-method-card].is-current { background-color: #e2e8de; }
+      [data-vitta-page] [data-vitta-protocol-row] {
+        transition: background-color 250ms ease, box-shadow 250ms ease;
+      }
+      [data-vitta-page] [data-vitta-protocol-row]:hover {
+        box-shadow: inset 3px 0 #748772;
       }
 
       .vitta-marquee-track {
@@ -75,11 +80,7 @@ export function VittaAnimationStyles() {
       }
 
       .vitta-cta {
-        transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-      }
-
-      .vitta-cta:hover {
-        transform: translateY(-2px);
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
       }
 
       @supports (animation-timeline: view()) {
@@ -108,6 +109,9 @@ export function VittaAnimationStyles() {
         .vitta-card,
         .vitta-cta {
           transition: none !important;
+        }
+        [data-vitta-page] *, [data-vitta-page] *::after {
+          transition-duration: 0s !important;
         }
       }
     `}</style>

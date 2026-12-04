@@ -5,12 +5,17 @@ import { sayegDisplay, sayegText } from "../sayeg/fonts";
 import { SayegHeader } from "../sayeg/header";
 import { SayegHeroSection } from "../sayeg/hero-section";
 import { SayegMethodSection } from "../sayeg/method-section";
+import { SayegMotion } from "../sayeg/motion";
 import { SayegServicesSection } from "../sayeg/services-section";
 import { SayegStudioSection } from "../sayeg/studio-section";
 
 export default function SayegLanding() {
   return (
-    <main className={`${sayegText.className} ${sayegText.variable} ${sayegDisplay.variable} overflow-hidden bg-[#fafafa]! text-[#262323]`}>
+    <main
+      data-sayeg-page
+      className={`${sayegText.className} ${sayegText.variable} ${sayegDisplay.variable} overflow-hidden bg-[#fafafa]! text-[#262323]`}
+    >
+      <SayegMotion />
       <div className="relative">
         <SayegHeader />
         <SayegHeroSection />

@@ -21,11 +21,12 @@ const letter: Variants = {
 
 export function LoadingCurtain() {
   const pathname = usePathname();
-  const hasProjectIntro = pathname === "/projetos/lucas-martins" || pathname === "/projetos/helena-duarte";
+  const isHomePage = pathname === "/";
   const [stage, setStage] = useState<"showing" | "revealing" | "complete">("showing");
   const [entered, setEntered] = useState(false);
 
   useEffect(() => {
+    if (!isHomePage) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setStage("complete");
       return;
@@ -38,9 +39,9 @@ export function LoadingCurtain() {
       window.clearTimeout(reveal);
       window.clearTimeout(complete);
     };
-  }, []);
+  }, [isHomePage]);
 
-  if (hasProjectIntro || stage === "complete") return null;
+  if (!isHomePage || stage === "complete") return null;
 
   return (
     <div

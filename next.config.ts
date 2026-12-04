@@ -1,8 +1,13 @@
 import type { NextConfig } from "next";
+import { vittaAssetVersion } from "./src/components/vitta/asset-version";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
   images: {
+    localPatterns: [
+      { pathname: "/**", search: "" },
+      { pathname: "/images/vitta/**", search: `?v=${vittaAssetVersion}` },
+    ],
     remotePatterns: [
       {
         protocol: "https",

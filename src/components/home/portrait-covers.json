@@ -21,8 +21,8 @@
   },
   "vitta": {
     "directory": "vitta",
-    "photo": "cover.webp",
-    "logo": null
+    "photo": "campaign-portrait.webp",
+    "logo": "logo-light.svg"
   },
   "pulse": {
     "directory": "pulse",

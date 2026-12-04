@@ -1,0 +1,80 @@
+{
+  "tool": "Built-in image_gen",
+  "direction": "Clean modern aesthetic clinic campaign matching the approved neutral sage reference",
+  "palette": {
+    "background": "#fafbf8",
+    "accent": "#46594c",
+    "text": "#303a34",
+    "soft": "#e5e9e1"
+  },
+  "assets": [
+    {
+      "path": "public/images/vitta/campaign-portrait.webp",
+      "role": "hero",
+      "prompt": "Art direction for one cohesive fictional Brazilian aesthetic clinic VITTA campaign: clean modern clinic, soft natural daylight, off-white mineral walls #FAFBF8, desaturated sage accents #46594C and #E5E9E1, subtle pale oak, understated contemporary design. Photorealistic high-end editorial photography, true natural skin texture and believable anatomy, soft highlights, no orange tint, no saturated colors, no blue, no purple, no gold glamour, no marble extravagance, no text or watermarks unless explicitly specified. Vertical 4:5 homepage campaign beauty portrait. One adult Brazilian woman around 36, warm medium skin, soft natural dark-brown curls, eyes gently closed, face angled slightly upward in three-quarter profile to the right. Bare shoulder, minimal natural makeup, relaxed expression. Head and shoulders composition with generous space around the silhouette suitable for an organic oval website crop. Pale mineral-gray studio backdrop, warm skin against quiet neutral background. A new original model identity, elegant and real, no jewelry, no product, no hands. This is a conceptual brand portrait, not a medical result.",
+      "provenance": "AI-generated conceptual brand imagery; people and clinic scenes are fictional."
+    },
+    {
+      "path": "public/images/vitta/campaign-team.webp",
+      "role": "team",
+      "prompt": "Art direction for one cohesive fictional Brazilian aesthetic clinic VITTA campaign: clean modern clinic, soft natural daylight, off-white mineral walls #FAFBF8, desaturated sage accents #46594C and #E5E9E1, subtle pale oak, understated contemporary design. Photorealistic high-end editorial photography, true natural skin texture and believable anatomy, soft highlights, no orange tint, no saturated colors, no blue, no purple, no gold glamour, no marble extravagance, no text or watermarks unless explicitly specified. Wide horizontal 3:2 environmental team photograph. Three adult Brazilian women who work as aesthetic skincare professionals, ages approximately 30, 39 and 46, diverse Brazilian skin tones, distinct realistic faces. Two wear tailored ivory clinical tunics, one wears muted sage clinical scrubs, no medical badges, no stethoscopes, no embroidered titles or qualifications. Together in a bright calm reception lounge, one seated at the pale oak desk and two standing nearby, relaxed candid confident body language, looking gently toward camera, a genuine team interaction rather than corporate stock lineup. Include full upper bodies and some environment with generous breathing room. Natural window light from left, soft sheers, a simple foliage branch. This is a fictional team for a conceptual clinic brand, not real identified clinicians.",
+      "provenance": "AI-generated conceptual brand imagery; people and clinic scenes are fictional."
+    },
+    {
+      "path": "public/images/vitta/campaign-clinic.webp",
+      "role": "clinic",
+      "prompt": "Art direction for one cohesive fictional Brazilian aesthetic clinic VITTA campaign: clean modern clinic, soft natural daylight, off-white mineral walls #FAFBF8, desaturated sage accents #46594C and #E5E9E1, subtle pale oak, understated contemporary design. Photorealistic high-end editorial photography, true natural skin texture and believable anatomy, soft highlights, no orange tint, no saturated colors, no blue, no purple, no gold glamour, no marble extravagance, no text or watermarks unless explicitly specified. Horizontal wide 16:9 architectural photograph of an original boutique aesthetic skincare clinic reception. No people. Broad reception counter in matte pale limestone, rounded edges, pale oak cabinetry, one restrained sage upholstered chair, tall sheer-curtained daylight windows, softly curved plaster partition leading to treatment rooms. Welcoming, bright, quiet and impeccably clean, minimal styling. Camera at eye level with architectural lens, coherent perspective, soft shadows, no visible logos or lettering. Understated real contemporary Brazilian interiors rather than extravagant hotel lobby.",
+      "provenance": "AI-generated conceptual brand imagery; people and clinic scenes are fictional."
+    },
+    {
+      "path": "public/images/vitta/campaign-treatment.webp",
+      "role": "treatment",
+      "prompt": "Art direction for one cohesive fictional Brazilian aesthetic clinic VITTA campaign: clean modern clinic, soft natural daylight, off-white mineral walls #FAFBF8, desaturated sage accents #46594C and #E5E9E1, subtle pale oak, understated contemporary design. Photorealistic high-end editorial photography, true natural skin texture and believable anatomy, soft highlights, no orange tint, no saturated colors, no blue, no purple, no gold glamour, no marble extravagance, no text or watermarks unless explicitly specified. Horizontal 4:3 close editorial photograph during a gentle professional facial skincare treatment. Adult Brazilian woman with medium natural skin reclined on ivory treatment bed, eyes closed, hair neatly wrapped in clean ivory towel. Aesthetic professional in muted sage tunic visible from shoulder to hands at right, wearing fitted pale medical gloves, carefully applying transparent hydrating serum to cheek using a small clean facial brush. Anatomically correct hands and brush contact. Peaceful professional scene with daylight, neutral background softly out of focus. No needles, no devices, no blood, no dramatic before-and-after, no text, no logos.",
+      "provenance": "AI-generated conceptual brand imagery; people and clinic scenes are fictional."
+    },
+    {
+      "path": "public/images/vitta/campaign-products.webp",
+      "role": "products",
+      "prompt": "Art direction for one cohesive fictional Brazilian aesthetic clinic VITTA campaign: clean modern clinic, soft natural daylight, off-white mineral walls #FAFBF8, desaturated sage accents #46594C and #E5E9E1, subtle pale oak, understated contemporary design. Photorealistic high-end editorial photography, true natural skin texture and believable anatomy, soft highlights, no orange tint, no saturated colors, no blue, no purple, no gold glamour, no marble extravagance, no text or watermarks unless explicitly specified. Vertical 4:5 luxury-minimal skincare still life photograph for VITTA. Three carefully proportioned objects: one tall frosted-glass cleanser pump, one smaller frosted serum dropper bottle, and one ivory sunscreen tube with muted sage cap. All simple clean packaging with only the tiny lowercase word 'vitta' printed in dark sage, no other lettering or claims. Arranged at different heights on pale mineral plinths with subtle natural linen and a delicate sunlight shadow. Light off-white and gray-sage palette, realistic reflections and material texture, ample negative space above, high-end cosmetic editorial, no gold, no colorful props, no decorative leaves.",
+      "provenance": "AI-generated conceptual brand imagery; people and clinic scenes are fictional."
+    },
+    {
+      "path": "public/images/vitta/campaign-consultation.webp",
+      "role": "consultation",
+      "prompt": "Art direction for one cohesive fictional Brazilian aesthetic clinic VITTA campaign: clean modern clinic, soft natural daylight, off-white mineral walls #FAFBF8, desaturated sage accents #46594C and #E5E9E1, subtle pale oak, understated contemporary design. Photorealistic high-end editorial photography, true natural skin texture and believable anatomy, soft highlights, no orange tint, no saturated colors, no blue, no purple, no gold glamour, no marble extravagance, no text or watermarks unless explicitly specified. Horizontal 3:2 candid editorial photograph of an individual skincare consultation in a quiet private aesthetic clinic. One adult Brazilian female aesthetic professional around 38 in tailored ivory clinical tunic seated across a pale oak table from an adult Brazilian female client in neutral casual clothing. Professional listens attentively while holding a clean blank paper consultation folder, client lightly touches her own cheek. Comfortable natural expressions, no exaggerated smiles, no stethoscopes, no medical credentials, no visible document text or patient data. Large softly lit window and mineral plaster in background, a sage chair and subtle foliage, composition emphasizes human listening and thoughtful care. Fictional campaign scene.",
+      "provenance": "AI-generated conceptual brand imagery; people and clinic scenes are fictional."
+    },
+    {
+      "path": "public/images/vitta/care-sensitive.webp",
+      "role": "reset",
+      "prompt": "One original horizontal 4:3 photorealistic editorial image for the fictional VITTA aesthetic skincare clinic, consistent with a clean modern campaign: natural soft window daylight, mineral-white and muted sage environment, pale oak details, neutral color grading, true warm natural Brazilian skin texture, no oversaturation, no blue or purple, no text, no logos, no credentials, no watermarks. Calm clinical precision, no blood, no before-and-after. A close side-angle image of a medium-skinned adult Brazilian woman around 31 lying on an ivory treatment bed, eyes closed. A skincare professional wearing sage uniform and pale fitted gloves gently rests a clean folded cool ivory compress on the woman's cheek. Focus on the clean compress, skin and anatomically correct gloved hands, with hair kept neatly back. Quiet comforting care for sensitive skin. Cropping and model identity different from other campaign images.",
+      "provenance": "AI-generated conceptual imagery, exclusive to one protocol."
+    },
+    {
+      "path": "public/images/vitta/care-firmness.webp",
+      "role": "firmness",
+      "prompt": "One original horizontal 4:3 photorealistic editorial image for the fictional VITTA aesthetic skincare clinic, consistent with a clean modern campaign: natural soft window daylight, mineral-white and muted sage environment, pale oak details, neutral color grading, true warm natural Brazilian skin texture, no oversaturation, no blue or purple, no text, no logos, no credentials, no watermarks. Calm clinical precision, no blood, no before-and-after. Professional non-invasive facial firmness treatment on an adult Brazilian woman around 47 with light olive skin and straight dark hair, reclined comfortably with eyes closed. A professional in ivory tunic uses a small white handheld skincare ultrasound-style transducer against the lower cheek near the jaw with a little clear contact gel. Correct believable device grip, no labels or readable screens. Medium-close three-quarter composition with device, cheek and gloved hands clearly visible, clean private treatment room softly out of focus. Different model and camera angle from a hydrating facial.",
+      "provenance": "AI-generated conceptual imagery, exclusive to one protocol."
+    },
+    {
+      "path": "public/images/vitta/care-skin-tone.webp",
+      "role": "tone",
+      "prompt": "One original horizontal 4:3 photorealistic editorial image for the fictional VITTA aesthetic skincare clinic, consistent with a clean modern campaign: natural soft window daylight, mineral-white and muted sage environment, pale oak details, neutral color grading, true warm natural Brazilian skin texture, no oversaturation, no blue or purple, no text, no logos, no credentials, no watermarks. Calm clinical precision, no blood, no before-and-after. An attentive skincare professional in a sage clinical tunic examines the cheek of an adult Brazilian client around 40 with warm medium-brown skin and a few natural freckles, seated upright in a bright private consultation room. The professional holds a simple round handheld magnifying lens near but not covering the client's face while the other hand gestures gently. Natural even skin with realistic texture, no extreme lesions, no treatment outcome, no screens or documents. Intimate editorial close-up framed around the client's profile and the clear lens, with the professional softly visible at edge.",
+      "provenance": "AI-generated conceptual imagery, exclusive to one protocol."
+    },
+    {
+      "path": "public/images/vitta/care-natural-expression.webp",
+      "role": "expression",
+      "prompt": "One original horizontal 4:3 photorealistic editorial image for the fictional VITTA aesthetic skincare clinic, consistent with a clean modern campaign: natural soft window daylight, mineral-white and muted sage environment, pale oak details, neutral color grading, true warm natural Brazilian skin texture, no oversaturation, no blue or purple, no text, no logos, no credentials, no watermarks. Calm clinical precision, no blood, no before-and-after. A fresh original brand portrait of an adult Brazilian woman around 52 with medium skin, short dark wavy bob with a few natural gray strands, subtle smile and warm open eyes looking just past camera. Visible natural smile lines, realistic texture and natural facial movement, no retouching that removes age. Ivory linen blouse, shoulders and head, one small simple stud earring. Quiet pale sage-gray studio background, soft window light from right. This is a conceptual editorial portrait illustrating natural expression, not a real treatment result.",
+      "provenance": "AI-generated conceptual imagery, exclusive to one protocol."
+    },
+    {
+      "path": "public/images/vitta/project-cover.webp",
+      "role": "portfolio cover",
+      "prompt": "Use the supplied architectural photo as the source for a VITTA portfolio cover. Keep the photograph, exact clinic environment, materials, perspective and plants unchanged. Apply a subtle neutral dark-sage translucent overlay, never blue or purple, so a white logo reads crisply. At the exact horizontal and vertical center, add the lowercase word 'vitta' in a very large bold geometric sans-serif logotype with tight spacing, width about 40 percent of the frame. Under it add only 'saúde da pele' in small clean white sans-serif. No other added elements, no icons, no registered trademark signs. Keep the warm natural daylight and muted clinic palette visible under the overlay. A refined clean modern 16:9 project cover.",
+      "source": "public/images/vitta/campaign-clinic.webp"
+    }
+  ],
+  "assetVersion": "71017f4b56bd",
+  "uniquePhotoUsage": true
+}

@@ -1,13 +1,10 @@
-import { Inter, Syncopate } from "next/font/google";
+import { Bricolage_Grotesque, Manrope, Syncopate } from "next/font/google";
 
-export const syncopate = Syncopate({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
+export const display = Bricolage_Grotesque({
+  subsets: ["latin"], weight: ["400", "500", "600", "700", "800"],
+  display: "swap", variable: "--vitta-display",
 });
-
-export const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
+export const inter = Manrope({
+  subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap",
 });
+export const syncopate = Syncopate({ subsets: ["latin"], weight: ["400", "700"], display: "swap" });

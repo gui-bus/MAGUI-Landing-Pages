@@ -1,3 +1,5 @@
+import { vittaAssetVersion } from "./asset-version";
+
 import {
   CalendarCheck,
   ChartLineUp,
@@ -29,18 +31,29 @@ export const links = {
     "https://www.google.com/maps/search/?api=1&query=Alameda%20Lorena%201822%20Jardins%20Sao%20Paulo",
 };
 
+export { vittaAssetVersion };
+const asset = (filename: string) => `/images/vitta/${filename}?v=${vittaAssetVersion}`;
+
 export const images = {
-  hero: "/images/vitta/cover.webp",
-  heroSecondary: "/images/vitta/cover_two.webp",
-  products: "/images/vitta/itens.webp",
-  wallpaper: "/images/vitta/clinica.webp",
-  team: "/images/vitta/equipe.webp",
+  hero: asset("campaign-portrait.webp"),
+  heroSecondary: asset("campaign-treatment.webp"),
+  products: asset("campaign-products.webp"),
+  wallpaper: asset("campaign-clinic.webp"),
+  team: asset("campaign-team.webp"),
+  consultation: asset("campaign-consultation.webp"),
+  sensitive: asset("care-sensitive.webp"),
+  firmness: asset("care-firmness.webp"),
+  tone: asset("care-skin-tone.webp"),
+  expression: asset("care-natural-expression.webp"),
+  logoDark: asset("logo-dark.svg"),
+  logoLight: asset("logo-light.svg"),
 };
 
 export const nav = [
   { label: "Pele", href: "#pele" },
   { label: "Protocolos", href: "#protocolos" },
   { label: "Método", href: "#metodo" },
+  { label: "Clínica", href: "#clinica" },
   { label: "Produtos", href: "#produtos" },
   { label: "Agenda", href: "#agenda" },
 ];

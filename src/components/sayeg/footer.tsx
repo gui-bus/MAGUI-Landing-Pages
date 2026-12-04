@@ -6,7 +6,7 @@ import { sayegImages, sayegNav, sayegWhatsapp } from "./data";
 
 export function SayegFooter() {
   return (
-    <footer className="bg-[#202427] text-white">
+    <footer data-sayeg-footer className="bg-[#202427] text-white">
       <div className="grid gap-10 px-5 py-12 md:grid-cols-[0.58fr_0.42fr] md:px-10 md:py-16 lg:px-14">
         <div>
           <Link href="#inicio" aria-label="Beatriz Sayeg, voltar ao início" className="inline-flex transition-opacity hover:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e4c9b9] focus-visible:ring-offset-4 focus-visible:ring-offset-[#202427]">
