@@ -10,21 +10,13 @@ const milestones = [
 ];
 
 export function HelenaCareerSection() {
-  return (
-    <section id="trajetoria" className={`${s.section} ${s.career}`}>
-      <div className={s.careerVisual} data-helena-reveal>
-        <div className={s.careerImage}>
-          <Image src="/images/helena-duarte/helena-atendimento.webp" alt="Helena Duarte analisando a planta de um imóvel durante uma visita" fill sizes="(max-width: 800px) 100vw, 50vw" />
-        </div>
-        <div className={s.careerCaption}><span>CONHECIMENTO QUE SE TRADUZ EM CUIDADO</span><p>Presença em cada detalhe.{" "}<br /><em>Segurança em cada escolha.</em></p></div>
-      </div>
-      <div className={s.careerCopy} data-helena-reveal>
-        <p className={s.eyebrow}>UMA TRAJETÓRIA DE BOAS ESCOLHAS</p>
-        <h2>Os números contam.{" "}<br />As histórias <em>ficam.</em></h2>
-        <p className={s.careerLead}>Cada conquista carrega uma mudança de vida. É isso que dá sentido ao meu trabalho, há mais de uma década.</p>
-        <ol className={s.timeline}>{milestones.map(item => <li key={item.year}><span>{item.year}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></li>)}</ol>
-        <Link href="#contato" className={s.textLink}>Vamos escrever o seu próximo capítulo</Link>
-      </div>
-    </section>
-  );
+  return <section id="trajetoria" className={s.storySection} aria-labelledby="helena-story-title">
+    <div className={s.storyHeading}><div><p>Uma trajetória de boas escolhas</p><h2 id="helena-story-title">Os números contam.{" "}<br />As histórias ficam.</h2></div><p>Cada conquista carrega uma mudança de vida. É isso que dá sentido ao meu trabalho, há mais de uma década.</p></div>
+    <figure className={s.storyPanorama}>
+      <Image src="/images/helena-duarte/helena-atendimento.webp" alt="Helena Duarte em atendimento, analisando a planta de um imóvel em uma sala com vista para o jardim" fill sizes="(max-width: 700px) 100vw, 90vw" />
+      <figcaption>Presença em cada detalhe.{" "}<br />Segurança em cada escolha.</figcaption>
+    </figure>
+    <ol className={s.storyMilestones}>{milestones.map(item => <li key={item.year}><span>{item.year}</span><h3>{item.title}</h3><p>{item.text}</p></li>)}</ol>
+    <div className={s.storyClosing}><span>Conhecimento que se traduz em cuidado.</span><Link href="#contato" className={s.personalLink}>Vamos escrever o seu próximo capítulo<span aria-hidden="true">↗</span></Link></div>
+  </section>;
 }

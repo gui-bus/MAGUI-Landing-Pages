@@ -19,7 +19,10 @@ export function LucasNumbersSection() {
         <div className={s.numbersGrid}>
           {numbers.map((item) => (
             <div className={s.numberItem} key={item.title} data-lucas-reveal>
-              <span className={s.numberValue}>{item.value}</span>
+              <span className={s.numberValue} aria-label={item.value}>
+                {item.value.startsWith("+") && <span aria-hidden="true">+</span>}
+                <span data-lucas-count={Number(item.value)} aria-hidden="true">{Number(item.value)}</span>
+              </span>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </div>

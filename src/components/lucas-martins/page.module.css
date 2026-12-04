@@ -3221,8 +3221,8 @@
 @media(max-width:600px){.logo{width:112px}.footerSignature{width:180px}}
 
 /* Luz natural preservada; contraste concentrado na área do texto. */
-.heroShade{background:linear-gradient(0deg,rgba(24,24,24,.82) 0%,rgba(24,24,24,.45) 35%,rgba(24,24,24,.2) 75%),linear-gradient(180deg,rgba(24,24,24,.35),transparent 28%)}
-@media(max-width:600px){.heroShade{background:linear-gradient(0deg,rgba(24,24,24,.85) 0%,rgba(24,24,24,.48) 44%,rgba(24,24,24,.18) 85%),linear-gradient(180deg,rgba(24,24,24,.32),transparent 28%)}}
+.heroShade{background:linear-gradient(90deg,rgba(12,14,14,.72) 0%,rgba(12,14,14,.5) 48%,rgba(12,14,14,.12) 85%),linear-gradient(0deg,rgba(12,14,14,.9) 0%,rgba(12,14,14,.5) 42%,transparent 85%),linear-gradient(180deg,rgba(12,14,14,.4),transparent 30%)}
+@media(max-width:600px){.heroShade{background:linear-gradient(0deg,rgba(12,14,14,.95) 0%,rgba(12,14,14,.8) 36%,rgba(12,14,14,.48) 64%,rgba(12,14,14,.22) 100%),linear-gradient(90deg,rgba(12,14,14,.25),transparent 80%)}}
 
 /* Apresentação em duas colunas, com foto e narrativa lado a lado. */
 .advisorSection{padding:85px 6% 80px;background:#fff;scroll-margin-top:30px}
@@ -3325,3 +3325,56 @@
 .headerInner{border-bottom:0}
 .logo{width:120px}
 @media(max-width:600px){.logo{width:96px}}
+
+
+/* Lucas: a first home takes shape as the purchase progresses. */
+.buildJourney{padding:100px 7% 70px;background:#181818;color:#fff;position:relative}
+.buildIntro{max-width:1280px;margin:auto;display:flex;justify-content:space-between;align-items:end;gap:40px;border-bottom:1px solid #ffffff26;padding-bottom:40px}
+.buildIntro>p{max-width:180px;font-size:13px;line-height:1.7;color:#ffffffa6}
+.buildIntro h2{font-size:clamp(44px,5.3vw,80px);line-height:1.03;text-align:right}
+.buildIntro h2 em{color:#ff685e}
+.buildLayout{max-width:1280px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:8%;align-items:start}
+.buildSticky{position:sticky;top:35px;align-self:start}
+.buildDrawing{position:relative;padding:42px 0 30px;color:#ff685e}
+.buildCoordinate{font-size:11px;letter-spacing:.04em;color:#ffffff80}
+.buildDrawing>svg{width:100%;height:auto;display:block;margin:18px 0 0;overflow:visible}
+.buildGrid{opacity:.14}
+.buildKey{stroke-width:2.5}
+.buildCaption{font-size:13px;line-height:1.9;color:#ffffff80;margin-top:28px}
+.buildCaption strong{font-weight:400;color:#fff}
+.buildProgress{height:2px;position:relative;background:#ffffff26;margin:24px 5% 0;display:flex;justify-content:space-between;align-items:center}
+.buildProgress>span{position:absolute;inset:0;background:#ff685e}
+.buildProgress>i{width:9px;height:9px;border-radius:50%;background:#181818;border:1px solid #ff685e;z-index:1}
+.buildSteps{list-style:none;padding:0;margin:0}
+.buildSteps>li{position:relative;min-height:440px;min-height:62vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:55px 0;border-bottom:1px solid #ffffff26;transition:opacity .35s}
+.buildSteps>li>svg{position:absolute;right:0;top:24%;color:#ff685e}
+.buildStepNumber{font-family:var(--font-lucas-display),serif;font-size:95px;line-height:1;color:#ff685e;letter-spacing:-.05em}
+.buildStepNumber>span{font-family:var(--font-lucas-text),sans-serif;font-size:12px;letter-spacing:0;color:#ffffff73;margin-left:12px}
+.buildSteps h3{font-size:clamp(36px,3.4vw,53px);margin-top:26px;line-height:1.15}
+.buildSteps p{font-size:14px;line-height:1.9;max-width:360px;color:#ffffffb3;margin-top:20px}
+.buildSteps small{font-size:11px;color:#ff8c84;margin-top:28px;display:block}
+.page[data-lucas-motion] .buildSteps>li{opacity:.42}
+.page[data-lucas-motion] .buildSteps>li[data-current="true"]{opacity:1}
+.buildNote{max-width:1280px;margin:60px auto 0;border-top:1px solid #ffffff26;padding-top:25px;display:flex;gap:20px;align-items:start}
+.buildNote>svg{flex-shrink:0;color:#ff685e}
+.buildNote p{font-size:11px;line-height:1.9;color:#ffffff80;max-width:900px}
+.buildNote strong{font-weight:500;color:#ffffffc9}
+.page[data-lucas-motion] .heroPhoto img,.page[data-lucas-motion] .hero h1{animation:none}
+@media(min-width:1000px){.page[data-lucas-motion] .livingInterior,.page[data-lucas-motion] .livingPortrait{will-change:transform}}
+@media(max-width:999px){.buildJourney{padding:70px 6% 50px}.buildIntro{display:block}.buildIntro>p{max-width:none;margin-bottom:20px}.buildIntro h2{text-align:left}.buildLayout{gap:5%;grid-template-columns:1fr 1fr}.buildSteps>li{min-height:420px}.buildSticky{top:70px}.buildStepNumber{font-size:72px}.buildSteps>li>svg{display:none}.buildDrawing{padding-top:40px}.buildCaption{font-size:11px}}
+@media(max-width:600px){.buildIntro h2{font-size:43px}.buildLayout{display:block}.buildSticky{position:relative;top:auto}.buildDrawing{max-width:360px;margin:auto;padding-bottom:0}.buildDrawing>svg{margin-top:5px}.buildCoordinate{font-size:10px}.buildCaption{margin-top:20px}.buildSteps{margin-top:40px}.buildSteps>li{min-height:0;padding:32px 0 36px;display:grid;grid-template-columns:65px 1fr;gap:10px 20px}.buildStepNumber{grid-row:1 / 4;font-size:62px}.buildStepNumber>span{display:block;margin:8px 0 0 5px;font-size:10px}.buildSteps h3{font-size:31px;margin:0}.buildSteps p{font-size:12px;margin:0}.buildSteps small{margin:5px 0 0;font-size:10px}.page[data-lucas-motion] .buildSteps>li{opacity:1}.buildNote{margin-top:35px}.buildNote p{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.buildSteps>li{opacity:1!important}.buildSticky{position:relative;top:auto}.buildDrawing>svg *{stroke-dashoffset:0!important}.livingInterior,.livingPortrait{will-change:auto!important}}
+@media print{.buildSticky{position:static}.buildSteps>li{opacity:1!important;min-height:0;padding:20px 0}}
+.buildDrawing>svg{height:clamp(260px,55svh,500px);width:100%}
+.page[data-lucas-motion] .buildSteps>li{opacity:.65}
+.page[data-lucas-motion] .buildSteps>li[data-current="true"]{opacity:1}
+@media(max-width:600px){.buildDrawing>svg{height:auto}.page[data-lucas-motion] .buildSteps>li{opacity:1}}
+
+/* Hide on the server too: the entrance owns every foreground element. */
+.hero [data-hero-reveal]{visibility:hidden}
+.hero h1>.heroLine{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em;color:var(--stone)}
+.hero h1 .heroLine>*{color:inherit}
+.heroLine>[data-hero-reveal]{display:block;width:fit-content}
+@media(prefers-reduced-motion:reduce){.hero [data-hero-reveal]{visibility:visible!important}}
+@media print{.hero [data-hero-reveal]{visibility:visible!important}}
+.numberValue>[data-lucas-count]{color:inherit;font-variant-numeric:tabular-nums}

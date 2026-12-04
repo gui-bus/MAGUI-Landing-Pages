@@ -41,3 +41,7 @@ yarn-error.log*
 next-env.d.ts
 
 .pnpm-store
+# local development logs and generated validation artifacts
+/dev-server.log
+/dev-webpack.log
+/output/

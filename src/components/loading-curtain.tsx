@@ -2,6 +2,7 @@
 
 import { motion, type Variants } from "framer-motion";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import styles from "./loading-curtain.module.css";
 
 const wordmark: Variants = {
@@ -19,6 +20,8 @@ const letter: Variants = {
 };
 
 export function LoadingCurtain() {
+  const pathname = usePathname();
+  const hasProjectIntro = pathname === "/projetos/lucas-martins" || pathname === "/projetos/helena-duarte";
   const [stage, setStage] = useState<"showing" | "revealing" | "complete">("showing");
   const [entered, setEntered] = useState(false);
 
@@ -37,7 +40,7 @@ export function LoadingCurtain() {
     };
   }, []);
 
-  if (stage === "complete") return null;
+  if (hasProjectIntro || stage === "complete") return null;
 
   return (
     <div
