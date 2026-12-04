@@ -8,9 +8,11 @@ import { ArrowUpRight, List, X } from "@phosphor-icons/react";
 import houseIcon from "../../../public/images/lucas-martins/brand-icon-house.png";
 import { lucasNav } from "./data";
 import s from "./page.module.css";
+import { useScrollHeader } from "../use-scroll-header";
 
 export function LucasHeader() {
   const [open, setOpen] = useState(false);
+  const scrollHeader = useScrollHeader(open);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const pending = useRef<string | null>(null);
@@ -52,7 +54,7 @@ export function LucasHeader() {
   }
 
   return (
-    <header className={s.header}>
+    <header className={s.header} {...scrollHeader}>
       <div className={`${s.container} ${s.headerInner}`}>
         <Link href="#inicio" aria-label="Lucas Martins, início" className={s.logo}>
           <Image

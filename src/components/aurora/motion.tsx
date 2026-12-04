@@ -47,7 +47,7 @@ export function AuroraMotion({ children, className }: { children: ReactNode; cla
         }));
         gsap.timeline({ defaults: enter })
           .from(select(".aurora-hero-photo"), { scale: 1.17, duration: 2, ease: "power2.out" }, 0)
-          .from(select(".aurora-header > a, .aurora-desktop-nav, .aurora-menu-toggle"), { y: -22, opacity: 0, stagger: .09 }, .2)
+          .from(select(".aurora-header > a, .aurora-desktop-nav, .aurora-menu-toggle"), { y: -22, opacity: 0, stagger: .09, clearProps: "transform,opacity" }, .2)
           .from(select(".aurora-hero-content > p, .aurora-hero-content > div"), { y: 25, opacity: 0, stagger: .14 }, .55);
         gsap.to(select(".aurora-hero-photo"), { yPercent: desktop ? 17 : 8, ease: "none", scrollTrigger: { trigger: ".aurora-hero", start: "top top", end: "bottom top", scrub: .8 } });
         gsap.to(select(".aurora-hero-content"), { y: desktop && window.innerHeight >= 700 ? -110 : -20, ease: "none", scrollTrigger: { trigger: ".aurora-hero", start: "15% top", end: "bottom top", scrub: .6 } });
@@ -119,7 +119,7 @@ export function AuroraMotion({ children, className }: { children: ReactNode; cla
         }));
         page.querySelectorAll("dialog").forEach(dialog => observer.observe(dialog, { attributes: true, attributeFilter: ["open"] }));
 
-        if (finePointer) page.querySelectorAll<HTMLElement>(".aurora-button").forEach(button => {
+        if (finePointer) page.querySelectorAll<HTMLElement>(".aurora-button:not(.aurora-header-cta)").forEach(button => {
           let bounds: DOMRect | undefined;
           const xTo = gsap.quickTo(button, "x", { duration: .45, ease: "power3.out" });
           const yTo = gsap.quickTo(button, "y", { duration: .45, ease: "power3.out" });

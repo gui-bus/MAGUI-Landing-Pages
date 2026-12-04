@@ -8,9 +8,11 @@ import Image from "next/image";
 import helenaWordmark from "../../../public/images/helena-duarte/identity-white.webp";
 import { helenaNav, helenaWhatsappHref } from "./data";
 import s from "./page.module.css";
+import { useScrollHeader } from "../use-scroll-header";
 
 export function HelenaHeader() {
   const [open, setOpen] = useState(false);
+  const scrollHeader = useScrollHeader(open);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const destination = useRef<string | null>(null);
@@ -50,7 +52,7 @@ export function HelenaHeader() {
   }, [open]);
 
   return (
-    <header className={s.header}>
+    <header className={s.header} {...scrollHeader}>
       <Link href="#inicio" className={s.headerLogo} aria-label="Helena Duarte, início"><Image src={helenaWordmark} alt="Helena Duarte" width={2030} height={270} sizes="(max-width: 540px) 210px, 265px" preload /></Link>
       <nav aria-label="Navegação principal" className={s.desktopNav}>{helenaNav.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}</nav>
       <Link href="#contato" className={`${s.button} ${s.headerCta}`}>Vamos conversar</Link>
