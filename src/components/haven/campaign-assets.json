@@ -57,12 +57,19 @@
       "tool": "ImageGen built-in",
       "prompt": "A single sophisticated editorial campaign photograph for a Brazilian inclusive hair salon, wide landscape 16:9. A naturally curly-haired Brazilian woman in her late 30s, warm olive skin, ivory linen shirt, relaxed and confident, seated in a beautiful understated salon. Beside her, a Brazilian female hairstylist in a simple navy-blue blouse gently discusses a comb before beginning. Both subjects shown together near the CENTER of the frame, waist up, entire heads and hair fully inside the frame with generous headroom. Balanced composition across the whole image, NO large blank negative-space area. Background is navy-blue painted walls, elegant oak workstations, a softly lit large mirror, natural window light, restrained rich blue and wood color palette. Authentic warm eye contact between client and stylist, subtle candid moment, editorial fashion magazine quality, natural skin texture, refined soft daylight, tactile premium interior, no medical uniform or white lab coat, no over-retouching. The salon welcomes neurodivergent people but do not portray diagnosis, stereotypes or distress. No text, no typography, no graphic lines, no decorative graphics, no logo, no watermark, no puzzle symbols. One coherent photograph, not collage.",
       "source": "C:/Users/guilh/.codex/generated_images/01a2426c-ee68-75d0-a0ff-7f4b40f57270/exec-5914f631-4e58-46b9-9e86-a12cef871297.png"
+    },
+    {
+      "key": "portfolio-acolhimento",
+      "filename": "haven-portfolio-acolhimento.webp",
+      "tool": "ImageGen built-in",
+      "prompt": "Create a premium photorealistic editorial photograph for the portfolio cover of HAVEN, an inclusive Brazilian hair salon and barbershop. VERTICAL portrait 2:3, planned to remain readable when cropped into a narrow 1:2 website card. Clearly a BARBERSHOP EXPERIENCE, not beauty skincare: a warm Brazilian male barber in his 30s with short hair and a neat beard wearing a tailored dark denim-blue casual shirt, seated or crouched comfortably at eye level beside a 10-year-old boy with SHORT STRAIGHT brown hair seated in a rich navy-blue barber chair. The barber calmly presents a comb in an open hand, the boy smiles with quiet confidence and looks at him. Respectful relaxed body language, no restraint, no forced touch, no stereotypes, no distress. Frame a medium scene including both people's entire heads and hands, concentrated in the central 65 percent of image width so neither face is lost in a narrow crop. Subjects occupy the middle and lower two thirds. Upper 25 percent is a softly lit navy-blue salon wall with subtle oak mirror trim, enough clean darker space for the website to overlay the ORIGINAL white Haven logo later. Refined navy-blue and oak interior with soft natural side daylight, brushed metal barber-chair details, discreet unbranded tools, authentic candid human connection. The boy wears a loose light-gray barber cape resting naturally, the barber offers the comb before beginning. Elegant salon photography with realistic skin, luxurious but approachable, medium depth of field, tactile fabrics, restrained blue palette. No woman model, no curly-haired woman portrait, no skincare close-up, no makeup advertising, no clinics or medical uniforms, no text, no lettering, no baked-in logos, no watermark, no puzzle pieces, no colorful neon. One coherent photographic frame, not collage.",
+      "source": "C:/Users/guilh/.codex/generated_images/01a2426c-ee68-75d0-a0ff-7f4b40f57270/exec-4c380ad5-8ec6-45d1-a726-1f476bb16bec.png"
     }
   ],
   "cover": {
     "filename": "project-cover.webp",
-    "composition": "Nova fotografia editorial com o logo original da Haven com tesoura, centralizado e sobreposição azul.",
-    "source": "public/images/haven/haven-editorial-hero.webp",
+    "composition": "Fotografia de atendimento infantil em barbearia, com o logo original da Haven centralizado horizontalmente na área superior, preservando os rostos.",
+    "source": "public/images/haven/haven-portfolio-acolhimento.webp",
     "logo": "public/images/haven/logo-branco.webp"
   }
 }
