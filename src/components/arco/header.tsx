@@ -3,12 +3,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, List, MapPin, X } from "@phosphor-icons/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+import { motion, useReducedMotion } from "framer-motion";
+
+const MenuLink = motion.create(Link);
 
 import { arcoImages, arcoNav, arcoWhatsapp } from "./data";
 
 export function ArcoHeader() {
   const [isOpen, setIsOpen] = useState(false);
+  const reducedMotion = useReducedMotion();
+  const panel = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!isOpen) {
@@ -17,18 +24,30 @@ export function ArcoHeader() {
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    panel.current?.querySelector<HTMLButtonElement>("button")?.focus();
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setIsOpen(false);
       }
+      if (event.key === "Tab") {
+        const items = panel.current?.querySelectorAll<HTMLElement>("a[href],button");
+        if (!items?.length) return;
+        const first = items[0]; const last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
     }
-
+    const media = window.matchMedia("(min-width:1024px)");
+    const resize = () => { if (media.matches) setIsOpen(false); };
+    media.addEventListener("change", resize);
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      media.removeEventListener("change", resize);
+      toggle.current?.focus();
     };
   }, [isOpen]);
 
@@ -61,7 +80,7 @@ export function ArcoHeader() {
               href={arcoWhatsapp}
               target="_blank"
               rel="noreferrer"
-              className="group hidden items-center gap-2 rounded-lg bg-[#1F5687] px-4 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#16456F] md:inline-flex"
+              className="arco-action group hidden items-center gap-2 rounded-lg bg-[#1F5687] px-4 py-3 text-sm font-bold text-white md:inline-flex"
             >
               Agendar
               <ArrowUpRight
@@ -72,6 +91,8 @@ export function ArcoHeader() {
 
             <button
               type="button"
+              ref={toggle}
+              aria-controls="arco-mobile-menu"
               aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
               aria-expanded={isOpen}
               onClick={() => setIsOpen((current) => !current)}
@@ -112,24 +133,30 @@ export function ArcoHeader() {
 
       </div>
 
-      <button
+      <motion.button
+        initial={false} animate={{ opacity: isOpen ? 1 : 0 }}
+        transition={{ duration: reducedMotion ? 0 : 0.4 }}
+        tabIndex={-1} aria-hidden="true"
         type="button"
         aria-label="Fechar menu"
         onClick={() => setIsOpen(false)}
-        className={`fixed inset-0 z-40 bg-[#071C2D]/82 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
-          isOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+        className={`fixed inset-0 z-40 bg-[#071C2D]/82 backdrop-blur-sm lg:hidden ${
+          isOpen ? "pointer-events-auto" : "pointer-events-none"
         }`}
       />
 
-      <div
+      <motion.div
+        ref={panel} id="arco-mobile-menu" inert={!isOpen}
+        initial={false} animate={isOpen ? "open" : "closed"}
+        variants={{ open: { opacity: 1, y: 0, transition: { duration: reducedMotion ? 0 : 0.55, ease: [0.22,1,0.36,1], staggerChildren: 0.06, delayChildren: 0.08 } }, closed: { opacity: 0, y: -12, transition: { duration: reducedMotion ? 0 : 0.3 } } }}
         role="dialog"
         aria-modal="true"
-        aria-label="Menu de navegacao"
+        aria-label="Menu de navegação"
         aria-hidden={!isOpen}
-        className={`fixed inset-x-4 top-5 z-50 mx-auto max-w-xl transition-all duration-300 md:inset-x-8 lg:hidden ${
+        className={`fixed inset-x-4 top-5 z-50 mx-auto max-w-xl md:inset-x-8 lg:hidden ${
           isOpen
-            ? "pointer-events-auto translate-y-0 opacity-100"
-            : "pointer-events-none -translate-y-5 opacity-0"
+            ? "pointer-events-auto"
+            : "pointer-events-none"
         }`}
       >
         <div className="max-h-[calc(100dvh-2.5rem)] overflow-y-auto rounded-lg bg-[#123A5C] text-white shadow-[0_32px_110px_rgba(0,0,0,0.42)]">
@@ -162,7 +189,8 @@ export function ArcoHeader() {
 
           <nav className="grid">
             {arcoNav.map((item, index) => (
-              <Link
+              <MenuLink
+                variants={{ closed: { opacity: 0, y: 12 }, open: { opacity: 1, y: 0, transition: { duration: reducedMotion ? 0 : 0.5, ease: [0.22,1,0.36,1] } } }}
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
@@ -170,7 +198,7 @@ export function ArcoHeader() {
               >
                 <span className="text-xl font-semibold">{item.label}</span>
                 <span className="text-xs font-bold text-[#B8D9EA]">0{index + 1}</span>
-              </Link>
+              </MenuLink>
             ))}
           </nav>
 
@@ -180,7 +208,7 @@ export function ArcoHeader() {
               target="_blank"
               rel="noreferrer"
               onClick={() => setIsOpen(false)}
-              className="inline-flex items-center justify-between rounded-lg bg-white px-5 py-4 text-sm font-bold text-[#123A5C]"
+              className="arco-action arco-action-light inline-flex items-center justify-between rounded-lg bg-white px-5 py-4 text-sm font-bold text-[#123A5C]"
             >
               Agendar avaliacao <ArrowUpRight size={17} />
             </Link>
@@ -193,7 +221,7 @@ export function ArcoHeader() {
             </Link>
           </div>
         </div>
-      </div>
+      </motion.div>
     </header>
   );
 }

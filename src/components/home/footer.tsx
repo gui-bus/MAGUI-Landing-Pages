@@ -19,7 +19,7 @@ export function HomeFooter() {
           <span className={styles.signature}>Design com intenção. Presença com personalidade.</span>
         </div>
 
-        <div className={styles.invitation}>
+        <div className={styles.invitation} data-home-reveal>
           <div>
             <p className={styles.eyebrow}><span aria-hidden="true" /> O próximo projeto pode ser o seu</p>
             <h2 id="footer-title">Sua essência.<br />Uma nova <span>presença.</span></h2>
@@ -31,7 +31,7 @@ export function HomeFooter() {
           </Link>
         </div>
 
-        <div className={styles.details}>
+        <div className={styles.details} data-home-stagger>
           <div className={styles.emailBlock}>
             <span className={styles.label}>Prefere escrever?</span>
             <Link href="mailto:contato@magui.studio" className={styles.email}>contato@magui.studio <Arrow /></Link>

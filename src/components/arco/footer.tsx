@@ -22,7 +22,7 @@ export function ArcoFooter() {
         <div className="relative grid gap-10 lg:grid-cols-[0.64fr_0.36fr] lg:items-end">
           <div>
             <Eyebrow light>ARCO Odontologia</Eyebrow>
-            <h2 className="mt-5 max-w-5xl text-4xl font-semibold leading-tight md:text-6xl lg:text-7xl">
+            <h2 data-arco-heading className="mt-5 max-w-5xl text-4xl font-semibold leading-tight md:text-6xl lg:text-7xl">
               Um sorriso pode mudar a forma como voce se vê e se conecta com o
               mundo.
             </h2>

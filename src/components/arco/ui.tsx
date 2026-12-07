@@ -37,10 +37,10 @@ export function ActionLink({
       href={href}
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noreferrer" : undefined}
-      className={`group inline-flex items-center justify-center gap-2 rounded-lg px-5 py-4 text-sm font-bold transition-all duration-300 hover:-translate-y-0.5 ${
+      className={`arco-action ${light ? "arco-action-light" : ""} group inline-flex items-center justify-center gap-2 rounded-lg px-5 py-4 text-sm font-bold ${
         light
-          ? "bg-white text-[#1F5687] hover:bg-[#EAF5FB]"
-          : "bg-[#1F5687] text-white hover:bg-[#16456F]"
+          ? "bg-white text-[#1F5687]"
+          : "bg-[#1F5687] text-white"
       }`}
     >
       {children}

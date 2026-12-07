@@ -28,11 +28,11 @@ export function ArcoTestimonialsSection() {
       <div className="grid gap-10 lg:grid-cols-[0.36fr_0.64fr] lg:items-end">
         <div>
           <Eyebrow>Pacientes</Eyebrow>
-          <h2 className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
+          <h2 data-arco-heading className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
             Atendimento que deixa o processo mais leve.
           </h2>
         </div>
-        <div className="grid gap-5 md:grid-cols-3">
+        <div data-arco-group className="grid gap-5 md:grid-cols-3">
           {testimonials.map((item) => (
             <article
               key={item.name}

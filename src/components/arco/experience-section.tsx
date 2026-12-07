@@ -30,7 +30,7 @@ export function ArcoExperienceSection() {
   return (
     <section className="bg-[#F8FCFE]  text-[#123A5C]">
       <div className="grid lg:grid-cols-[0.56fr_0.44fr]">
-        <figure className="relative min-h-[520px] bg-[#D7EAF5] lg:min-h-[760px]">
+        <figure data-arco-photo className="relative min-h-[520px] bg-[#D7EAF5] lg:min-h-[760px]">
           <Image
             src={arcoImages.clinicRoom}
             alt="Consultorio moderno da ARCO Odontologia"
@@ -41,7 +41,7 @@ export function ArcoExperienceSection() {
         </figure>
         <div className="flex flex-col justify-center px-5 py-20 md:px-10 lg:px-14">
           <Eyebrow>Experiencia ARCO</Eyebrow>
-          <h2 className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
+          <h2 data-arco-heading className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
             Clareza para decidir. Tranquilidade para tratar.
           </h2>
           <p className="mt-6 text-lg leading-8 text-[#4A6477]">
@@ -49,7 +49,7 @@ export function ArcoExperienceSection() {
             acompanhamento proximo para reduzir incertezas e tornar cada fase
             mais previsivel.
           </p>
-          <div className="mt-10 grid gap-4">
+          <div data-arco-group className="mt-10 grid gap-4">
             {journey.map(({ title, text }) => (
               <article
                 key={title}

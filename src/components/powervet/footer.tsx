@@ -13,12 +13,12 @@ export function PowervetFooter() {
         <Image src={powervetImages.cover} alt="" fill sizes="100vw" className="object-cover opacity-18" />
         <div className="absolute inset-0 bg-[#021C00]/76" />
         <div className="relative grid w-full gap-9 lg:grid-cols-[0.72fr_0.28fr] lg:items-end">
-          <div><Eyebrow light>Atendimento especializado</Eyebrow><h2 className="mt-5 text-6xl font-semibold tracking-[-0.08em] md:text-8xl lg:text-[108px]">Seu animal precisa de atendimento?</h2><p className="mt-5 text-base leading-7 text-white/62 md:w-[48%]">Não espere o quadro piorar. Converse com a equipe e agende uma avaliação.</p></div>
+          <div><Eyebrow light>Atendimento especializado</Eyebrow><h2 data-pv-heading className="mt-5 text-6xl font-semibold tracking-[-0.08em] md:text-8xl lg:text-[108px]">Seu animal precisa de atendimento?</h2><p className="mt-5 text-base leading-7 text-white/62 md:w-[48%]">Não espere o quadro piorar. Converse com a equipe e agende uma avaliação.</p></div>
           <div className="lg:justify-self-end"><ActionLink light>Falar com a POWERVET</ActionLink></div>
         </div>
       </section>
       <div className="border-t border-white/14 px-5 py-12 md:px-10 lg:px-14">
-        <div className="grid w-full gap-10 lg:grid-cols-[0.42fr_0.2fr_0.38fr]">
+        <div data-pv-stagger className="grid w-full gap-10 lg:grid-cols-[0.42fr_0.2fr_0.38fr]">
           <div><Image src={powervetImages.logoLight} alt="POWERVET" width={210} height={29} className="h-auto w-48" /><p className="mt-5 text-sm leading-7 text-white/52 md:w-[70%]">Medicina veterinária especializada em animais silvestres e exóticos.</p></div>
           <div><p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#DDD6C8]">Navegação</p><div className="mt-5 grid gap-3 text-sm text-white/58">{powervetNav.map((item) => <Link key={item.href} href={item.href} className="transition-colors hover:text-white">{item.label}</Link>)}</div></div>
           <div className="grid gap-4 text-sm text-white/62 md:grid-cols-2">

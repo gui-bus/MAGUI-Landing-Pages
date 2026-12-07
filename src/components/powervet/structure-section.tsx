@@ -55,19 +55,19 @@ export function PowervetStructureSection() {
       <div className="pointer-events-none absolute -right-20 top-20 h-150 w-150 rounded-full bg-[#DDD6C8]/10 blur-3xl" />
 
       <div className="relative w-full pb-12">
-        <p className="pointer-events-none absolute -top-8 right-0 hidden text-8xl font-semibold leading-none text-white/[0.035] md:block lg:text-[160px] xl:text-[220px]">
+        <p data-pv-backdrop className="pointer-events-none absolute -top-8 right-0 hidden text-8xl font-semibold leading-none text-white/[0.035] md:block lg:text-[160px] xl:text-[220px]">
           CLÍNICA
         </p>
         <div className="relative grid gap-10 lg:grid-cols-[0.68fr_0.32fr] lg:items-end">
           <div>
             <Eyebrow light>Estrutura especializada</Eyebrow>
-            <h2 className="mt-5 text-5xl font-semibold tracking-[-0.075em] md:text-7xl lg:text-[94px]">
+            <h2 data-pv-heading className="mt-5 text-5xl font-semibold tracking-[-0.075em] md:text-7xl lg:text-[94px]">
               Preparada para espécies fora do comum.
             </h2>
           </div>
 
           <div>
-            <p className="text-base leading-7 text-white/68">
+            <p data-pv-fade className="text-base leading-7 text-white/68">
               Uma clínica-hospital para animais silvestres e exóticos: chegada
               acolhedora, avaliação técnica, centro cirúrgico e recuperação
               assistida.
@@ -80,16 +80,16 @@ export function PowervetStructureSection() {
       </div>
 
       <div className="relative mt-16 grid w-full gap-4 lg:grid-cols-[0.56fr_0.44fr]">
-        <figure className="group relative min-h-150 overflow-hidden">
+        <figure data-pv-photo className="group relative min-h-150 overflow-hidden">
           <Image
             src={powervetImages.facade}
             alt="Fachada da clínica POWERVET"
             width={1672}
             height={941}
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className="h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(2,28,0,.78),rgba(2,28,0,.05)_62%)]" />
-          <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+          <div data-pv-caption className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
             <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#DDD6C8]">
               01 / Fachada
             </p>
@@ -102,6 +102,7 @@ export function PowervetStructureSection() {
         <div className="grid gap-4 sm:grid-cols-2">
           {clinicSpaces.map((space, index) => (
             <article
+              data-pv-photo
               key={space.title}
               className="group relative min-h-72 overflow-hidden bg-white/4"
             >
@@ -110,10 +111,10 @@ export function PowervetStructureSection() {
                 alt={space.title}
                 fill
                 sizes="(max-width: 1024px) 720px, 360px"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                className="object-cover"
               />
               <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(2,28,0,.82),rgba(2,28,0,.08)_70%)]" />
-              <div className="absolute inset-x-0 bottom-0 p-5">
+              <div data-pv-caption className="absolute inset-x-0 bottom-0 p-5">
                 <p className="text-[10px] font-bold tracking-[0.28em] text-[#DDD6C8]">
                   0{index + 2}
                 </p>
@@ -140,7 +141,7 @@ export function PowervetStructureSection() {
           </p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div data-pv-stagger className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {careLayers.map((item, index) => (
             <article
               key={item.title}

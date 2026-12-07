@@ -29,7 +29,7 @@ export function ArcoResultsSection() {
         <div>
           <Eyebrow>Resultados acompanhados</Eyebrow>
 
-          <h2 className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
+          <h2 data-arco-heading className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
             Mudanças que refletem cuidado, planejamento e confiança.
           </h2>
         </div>
@@ -47,7 +47,7 @@ export function ArcoResultsSection() {
             key={item.title}
             className="overflow-hidden rounded-lg border border-[#1F5687]/10 bg-[#F8FCFE]"
           >
-            <div className="relative h-90 md:h-130">
+            <div data-arco-photo className="relative h-90 md:h-130 overflow-hidden">
               <Image
                 src={item.image}
                 alt={item.alt}
@@ -74,7 +74,7 @@ export function ArcoResultsSection() {
             <ActionLink light>Falar com a ARCO</ActionLink>
           </div>
         </div>
-        <figure className="relative min-h-[430px] overflow-hidden rounded-lg bg-[#D7EAF5]">
+        <figure data-arco-photo className="relative min-h-[430px] overflow-hidden rounded-lg bg-[#D7EAF5]">
           <Image
             src={arcoImages.whitening}
             alt="Dentista realizando clareamento dental"

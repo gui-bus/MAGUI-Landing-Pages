@@ -7,7 +7,7 @@ export function MavelliSection() {
     <section id="mavelli" className={styles.section} aria-labelledby="mavelli-title">
 
       <h2 id="mavelli-title" className="sr-only">Mavelli, um produto MAGUI.studio</h2>
-      <Link href="https://mavelli.com.br" target="_blank" rel="noopener noreferrer" className={styles.banner} aria-label="Conheça o Mavelli em mavelli.com.br">
+      <Link href="https://mavelli.com.br" target="_blank" rel="noopener noreferrer" className={styles.banner} data-home-reveal aria-label="Conheça o Mavelli em mavelli.com.br">
         <picture>
           <source media="(max-width: 760px)" srcSet="/images/mavelli/banner-campanha-mobile-final.webp?v=20261125-final" width={1024} height={1536} />
           <Image

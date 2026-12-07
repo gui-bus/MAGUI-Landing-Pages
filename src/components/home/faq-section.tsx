@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Plus } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 type FaqItem = {
   question: string;
@@ -43,12 +43,13 @@ const faqItems: FaqItem[] = [
 ];
 
 export function FaqSection() {
+  const reducedMotion = useReducedMotion();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <section id="faq" className="studio-faq" aria-labelledby="faq-title">
       <div className="studio-faq-grid">
-        <div className="studio-faq-intro">
+        <div className="studio-faq-intro" data-home-reveal>
           <p className="studio-label">Dúvidas frequentes</p>
           <h2 id="faq-title">Perguntas frequentes.</h2>
           <p className="studio-faq-lead">
@@ -56,7 +57,7 @@ export function FaqSection() {
           </p>
         </div>
 
-        <div className="studio-faq-list">
+        <div className="studio-faq-list" data-home-reveal>
           {faqItems.map((item, index) => {
             const isOpen = openIndex === index;
             const panelId = `faq-panel-${index}`;
@@ -95,7 +96,7 @@ export function FaqSection() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: reducedMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
                       className="studio-faq-panel"
                     >
                       <p className="studio-faq-answer">{item.answer}</p>

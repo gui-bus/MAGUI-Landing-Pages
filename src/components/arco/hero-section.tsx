@@ -1,4 +1,5 @@
 import Image from "next/image";
+import heroPhoto from "../../../public/images/arco/hero-section-mulher-sorrindo.webp";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -8,7 +9,6 @@ import {
   Tooth,
 } from "@phosphor-icons/react/dist/ssr";
 
-import { arcoImages } from "./data";
 import { ActionLink, Eyebrow } from "./ui";
 
 const careSignals = [
@@ -36,7 +36,7 @@ export function ArcoHeroSection() {
               </h1>
             </div>
 
-            <div className="arco-rise arco-rise-delay-2 mt-12">
+            <div data-arco-hero-copy className="arco-rise arco-rise-delay-2 mt-12">
               <p className="max-w-xl text-base leading-7 text-white/78 md:text-lg md:leading-8">
                 Tecnologia, planejamento personalizado e acolhimento para
                 entregar tratamentos previsiveis, claros e feitos para cada
@@ -46,7 +46,7 @@ export function ArcoHeroSection() {
                 <ActionLink light>Agendar avaliacao</ActionLink>
                 <Link
                   href="#tratamentos"
-                  className="inline-flex items-center justify-center rounded-lg border border-white/30 px-5 py-4 text-sm font-bold text-white transition-colors hover:bg-white/10"
+                  className="arco-action arco-action-outline inline-flex items-center justify-center rounded-lg border border-white/30 px-5 py-4 text-sm font-bold text-white"
                 >
                   Ver tratamentos
                 </Link>
@@ -65,17 +65,18 @@ export function ArcoHeroSection() {
             </div>
           </div>
 
-          <div className="relative h-[420px] self-stretch overflow-hidden bg-[#DCECF5] sm:h-[500px] md:h-[580px] xl:h-auto xl:min-h-[720px]">
+          <div data-arco-hero-photo className="relative h-[420px] self-stretch overflow-hidden bg-[#DCECF5] sm:h-[500px] md:h-[580px] xl:h-auto xl:min-h-[720px]">
             <Image
-              src={arcoImages.hero}
+              src={heroPhoto}
               alt="Paciente sorrindo na ARCO Odontologia"
               fill
-              priority
+              preload
+              placeholder="blur"
               sizes="(max-width: 1279px) 100vw, 52vw"
               className="object-cover object-center"
             />
 
-            <div className="absolute right-5 top-5 w-44 overflow-hidden rounded-lg bg-white p-5 text-[#123A5C] shadow-[0_24px_70px_rgba(18,58,92,0.18)] sm:w-52 md:right-8 md:top-8">
+            <div data-arco-hero-note className="absolute right-5 top-5 w-44 overflow-hidden rounded-lg bg-white p-5 text-[#123A5C] shadow-[0_24px_70px_rgba(18,58,92,0.18)] sm:w-52 md:right-8 md:top-8">
               <Tooth
                 size={140}
                 weight="fill"

@@ -76,20 +76,20 @@ export function PowervetSpeciesSection() {
       id="especialidades"
       className="relative overflow-hidden bg-[#F4F1EB] px-5 py-24 text-[#021C00] md:px-10 md:py-32 lg:px-14"
     >
-      <div className="pointer-events-none absolute top-10 right-10 hidden text-8xl font-semibold leading-none tracking-[-0.09em] text-[#021C00]/[0.035] md:block lg:text-[160px] xl:text-[220px]">
+      <div data-pv-backdrop className="pointer-events-none absolute top-10 right-10 hidden text-8xl font-semibold leading-none tracking-[-0.09em] text-[#021C00]/[0.035] md:block lg:text-[160px] xl:text-[220px]">
         FAUNA
       </div>
       <div className="relative w-full">
         <div className="grid gap-8 md:grid-cols-[0.58fr_0.42fr] md:items-end">
           <div>
             <Eyebrow>Especialidades</Eyebrow>
-            <h2 className="mt-5 text-5xl font-semibold tracking-[-0.075em] md:text-7xl lg:text-[94px]">
+            <h2 data-pv-heading className="mt-5 text-5xl font-semibold tracking-[-0.075em] md:text-7xl lg:text-[94px]">
               Seu animal é único.
               <br />O cuidado também.
             </h2>
           </div>
           <div className="md:justify-self-end lg:w-[76%]">
-            <p className="text-base leading-7 text-[#365233] md:text-lg md:leading-8">
+            <p data-pv-fade className="text-base leading-7 text-[#365233] md:text-lg md:leading-8">
               Cada espécie pede leitura clínica, manejo e protocolos próprios. A
               POWERVET foi desenhada para atender essa diversidade com
               segurança.
@@ -103,6 +103,7 @@ export function PowervetSpeciesSection() {
         <div className="mt-16 grid gap-3 md:grid-cols-2 lg:grid-cols-12 lg:auto-rows-[360px]">
           {species.map((item, index) => (
             <article
+              data-pv-photo
               key={item.title}
               className={`group relative min-h-88 overflow-hidden bg-[#173B14] shadow-[0_24px_70px_rgba(2,28,0,0.08)] ${item.className}`}
             >
@@ -111,7 +112,7 @@ export function PowervetSpeciesSection() {
                 alt={item.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className={`object-cover transition-transform duration-700 group-hover:scale-105 ${item.imageClassName}`}
+                className={`object-cover ${item.imageClassName}`}
               />
               <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(2,28,0,.82),rgba(2,28,0,.2)_45%,rgba(2,28,0,.02)_100%)]" />
               <div className="absolute inset-x-5 top-5 h-px origin-left scale-x-35 bg-white/34 transition-transform duration-500 group-hover:scale-x-100" />
@@ -124,7 +125,7 @@ export function PowervetSpeciesSection() {
                   className="size-7 object-contain opacity-90 transition-transform duration-500 group-hover:scale-110"
                 />
               </div>
-              <div className="absolute inset-x-0 bottom-0 p-5 text-white md:p-7">
+              <div data-pv-caption className="absolute inset-x-0 bottom-0 p-5 text-white md:p-7">
                 <p className="text-[10px] font-bold tracking-[0.3em] text-[#DDD6C8]">
                   0{index + 1}
                 </p>
@@ -139,7 +140,7 @@ export function PowervetSpeciesSection() {
           ))}
         </div>
 
-        <div className="mt-20 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
+        <div data-pv-stagger className="mt-20 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
           {features.map((item) => (
             <div
               key={item.title}
@@ -158,7 +159,7 @@ export function PowervetSpeciesSection() {
           ))}
         </div>
 
-        <div className="mt-18 grid gap-6 bg-[#021C00] p-6 text-white md:grid-cols-[0.62fr_0.38fr] md:items-center md:p-8">
+        <div data-pv-fade className="mt-18 grid gap-6 bg-[#021C00] p-6 text-white md:grid-cols-[0.62fr_0.38fr] md:items-center md:p-8">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#DDD6C8]">
               Atendimento por espécie

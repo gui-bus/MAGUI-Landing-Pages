@@ -55,16 +55,16 @@ export function PowervetTeamServicesSection() {
       <div className="pointer-events-none absolute bottom-20 right-0 h-110 w-110 rounded-full bg-[#F4F1EB]/6 blur-3xl" />
 
       <div className="relative">
-        <p className="pointer-events-none absolute -top-8 right-0 hidden text-8xl font-semibold leading-none text-white/[0.035] md:block lg:text-[160px] xl:text-[220px]">
+        <p data-pv-backdrop className="pointer-events-none absolute -top-8 right-0 hidden text-8xl font-semibold leading-none text-white/[0.035] md:block lg:text-[160px] xl:text-[220px]">
           POWERVET
         </p>
 
         <div>
           <Eyebrow light>Equipe e serviços</Eyebrow>
-          <h2 className="mt-5 text-5xl font-semibold tracking-[-0.075em] md:text-7xl lg:text-[92px]">
+          <h2 data-pv-heading className="mt-5 text-5xl font-semibold tracking-[-0.075em] md:text-7xl lg:text-[92px]">
             Pessoas, estrutura e conduta operando juntas.
           </h2>
-          <div className="mt-8 grid gap-3 md:grid-cols-3">
+          <div data-pv-stagger className="mt-8 grid gap-3 md:grid-cols-3">
             {openingPillars.map((pillar, index) => (
               <div key={pillar} className="bg-[#F4F1EB]/8 px-5 py-5">
                 <span className="text-[10px] font-bold tracking-[0.24em] text-[#DDD6C8]">
@@ -80,16 +80,16 @@ export function PowervetTeamServicesSection() {
       </div>
 
       <div className="relative mt-16 grid gap-8 lg:grid-cols-[0.64fr_0.36fr] lg:items-stretch">
-        <figure className="group relative min-h-140 overflow-hidden bg-[#173B14]">
+        <figure data-pv-photo className="group relative min-h-140 overflow-hidden bg-[#173B14]">
           <Image
             src={powervetImages.team}
             alt="Equipe multidisciplinar da POWERVET"
             fill
             sizes="(max-width: 1024px) 100vw, 64vw"
-            className="object-cover object-center transition-transform duration-700 group-hover:scale-103"
+            className="object-cover object-center"
           />
           <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(2,28,0,.58),transparent_52%)]" />
-          <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+          <div data-pv-caption className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
             <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#DDD6C8]">
               Equipe multidisciplinar
             </p>
@@ -109,7 +109,7 @@ export function PowervetTeamServicesSection() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-3">
+          <div data-pv-stagger className="mt-12 grid gap-3">
             {teamRoles.map((role, index) => (
               <div
                 key={role}
@@ -138,13 +138,13 @@ export function PowervetTeamServicesSection() {
         <div className="grid gap-4 md:grid-cols-3">
           {serviceImages.map((item, index) => (
             <article key={item.label} className="group p-2">
-              <div className="relative h-78 overflow-hidden">
+              <div data-pv-photo className="relative h-78 overflow-hidden">
                 <Image
                   src={item.image}
                   alt={item.label}
                   fill
                   sizes="(max-width: 768px) 100vw, 360px"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(2,28,0,.76),transparent_66%)]" />
                 <p className="absolute bottom-5 left-5 text-[10px] font-bold uppercase tracking-[0.28em] text-[#DDD6C8]">
@@ -159,7 +159,7 @@ export function PowervetTeamServicesSection() {
         </div>
       </div>
 
-      <div className="relative mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div data-pv-stagger className="relative mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {services.map((service) => (
           <div
             key={service}

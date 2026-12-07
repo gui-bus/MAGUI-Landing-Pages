@@ -12,8 +12,10 @@ const heroDetails = [
 
 export function PowervetHeroSection() {
   return (
-    <section id="inicio" className="relative min-h-200 overflow-hidden bg-[#021C00] text-white">
-      <Image src={powervetImages.hero} alt="Animais silvestres e exóticos atendidos pela POWERVET" fill priority unoptimized sizes="100vw" className="object-cover object-[72%_center] lg:object-right" />
+    <section data-pv-hero id="inicio" className="relative min-h-200 overflow-hidden bg-[#021C00] text-white">
+      <div data-pv-hero-media className="absolute inset-0">
+        <Image data-pv-hero-image src={powervetImages.hero} alt="Animais silvestres e exóticos atendidos pela POWERVET" fill priority unoptimized sizes="100vw" className="object-cover object-[72%_center] lg:object-right" />
+      </div>
       <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(2,28,0,.99)_0%,rgba(2,28,0,.94)_40%,rgba(2,28,0,.32)_76%,rgba(2,28,0,.12)_100%)] md:bg-[linear-gradient(90deg,rgba(2,28,0,.98)_0%,rgba(2,28,0,.88)_31%,rgba(2,28,0,.18)_67%,rgba(2,28,0,.04)_100%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(2,28,0,.72),transparent_35%)]" />
 
@@ -32,7 +34,7 @@ export function PowervetHeroSection() {
           </div>
         </div>
 
-        <div className="mt-20 grid gap-px border-y border-white/18 bg-white/18 sm:grid-cols-3">
+        <div data-pv-hero-details className="mt-20 grid gap-px border-y border-white/18 bg-white/18 sm:grid-cols-3">
           {heroDetails.map(({ icon: Icon, title, text }) => (
             <div key={title} className="flex items-center gap-4 bg-[#021C00]/76 px-4 py-4 backdrop-blur-sm">
               <Icon size={23} weight="thin" className="text-[#DDD6C8]" />
@@ -40,6 +42,9 @@ export function PowervetHeroSection() {
             </div>
           ))}
         </div>
+      </div>
+      <div data-pv-hero-shutters aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 flex overflow-hidden opacity-0">
+        {[0, 1, 2, 3, 4].map((panel) => <span key={panel} className="h-full flex-1 bg-[#021C00]" />)}
       </div>
     </section>
   );

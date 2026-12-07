@@ -34,6 +34,52 @@ export function PortfolioProjects({ projects }: PortfolioProjectsProps) {
 
   useEffect(() => stopMomentum, [stopMomentum]);
 
+  useEffect(() => {
+    const track = carousel.current;
+    if (!track) return;
+    let disposed = false;
+    let cleanup = () => {};
+
+    void import("gsap").then(({ gsap }) => {
+      if (disposed) return;
+      const context = gsap.context(() => {}, track);
+      const media = gsap.matchMedia();
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        const cards = Array.from(track.querySelectorAll<HTMLElement>(".studio-project"));
+        const visible = new Set<Element>();
+        gsap.set(cards, { opacity: 0, y: 22 });
+        // Observe the scroll viewport rather than the page: this also catches
+        // touch scrolling, dragging, momentum and the carousel arrow controls.
+        const observer = new IntersectionObserver((entries) => {
+          context.add(() => {
+            entries.forEach((entry) => {
+              const card = entry.target;
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.06) {
+                if (visible.has(card)) return;
+                visible.add(card);
+                gsap.to(card, {
+                  opacity: 1, y: 0, duration: 0.7,
+                  ease: "power3.out", overwrite: true,
+                });
+              } else if (!entry.isIntersecting) {
+                visible.delete(card);
+                gsap.set(card, { opacity: 0, y: 22, overwrite: true });
+              }
+            });
+          });
+        }, { root: track, threshold: [0, 0.06] });
+        cards.forEach((card) => observer.observe(card));
+        return () => {
+          observer.disconnect();
+          gsap.killTweensOf(cards);
+          gsap.set(cards, { clearProps: "opacity,transform" });
+        };
+      });
+      cleanup = () => { media.revert(); context.revert(); };
+    });
+    return () => { disposed = true; cleanup(); };
+  }, []);
+
   function glide(track: HTMLDivElement, velocity: number) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || Math.abs(velocity) < 0.08) return;
     const maximum = track.scrollWidth - track.clientWidth;
@@ -119,7 +165,7 @@ export function PortfolioProjects({ projects }: PortfolioProjectsProps) {
 
   return (
     <section id="projetos" className="studio-archive" aria-labelledby="archive-title">
-      <div className="studio-section-title">
+      <div className="studio-section-title" data-home-reveal>
         <div>
           <p className="studio-label">Diferentes marcas. A mesma exigência.</p>
           <h2 id="archive-title">Portfólio selecionado.</h2>
@@ -131,7 +177,7 @@ export function PortfolioProjects({ projects }: PortfolioProjectsProps) {
         </p>
       </div>
 
-      <div className="studio-archive-results" aria-live="polite">
+      <div className="studio-archive-results" data-home-reveal aria-live="polite">
         <span>{projects.length} {projects.length === 1 ? "projeto" : "projetos"}</span>
         <div className="studio-archive-navigation">
           <span>Deslize para explorar</span>
@@ -147,7 +193,7 @@ export function PortfolioProjects({ projects }: PortfolioProjectsProps) {
       <div
         ref={carousel}
         id="portfolio-carousel"
-        className="studio-projects"
+        className="studio-projects" data-home-reveal
         onWheel={stopMomentum}
         onKeyDown={stopMomentum}
         onPointerDown={startDrag}

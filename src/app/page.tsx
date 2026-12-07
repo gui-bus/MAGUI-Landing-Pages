@@ -8,6 +8,7 @@ import {
 import { realProjects } from "@/components/home/real-projects";
 import { FeaturedProjects } from "@/app/featured-projects";
 import { HomeHeader } from "@/components/home/header";
+import { HomeMotion } from "@/components/home/home-motion";
 import { HeroSection, HeroNote } from "@/components/home/hero-section";
 import { FaqSection } from "@/components/home/faq-section";
 import { faqItems } from "@/components/home/faq-items";
@@ -120,6 +121,7 @@ export default async function Home(props: HomePageProps) {
 
   return (
     <main id="inicio" className="home-page" style={{ fontFamily: homeFonts.text, "--studio-display": homeFonts.display } as CSSProperties}>
+      <HomeMotion />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(createOrganizationJsonLd(baseUrl)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(createPortfolioJsonLd(visibleSections, baseUrl)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(createFaqJsonLd(faqItems)) }} />

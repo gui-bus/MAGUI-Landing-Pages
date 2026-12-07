@@ -35,7 +35,7 @@ export function ArcoCareSection() {
       <div className="grid gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:items-end">
         <div>
           <Eyebrow>Nossa filosofia</Eyebrow>
-          <h2 className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
+          <h2 data-arco-heading className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
             Mais do que cuidar de dentes, cuidamos de confianca.
           </h2>
         </div>
@@ -46,7 +46,7 @@ export function ArcoCareSection() {
         </p>
       </div>
 
-      <div className="mt-14 grid gap-5 lg:grid-cols-3">
+      <div data-arco-group className="mt-14 grid gap-5 lg:grid-cols-3">
         {pillars.map(({ icon: Icon, title, text }) => (
           <article key={title} className="p-7">
             <Icon size={32} className="text-[#1F5687]" />
@@ -57,7 +57,7 @@ export function ArcoCareSection() {
       </div>
 
       <div className="mt-16 grid gap-5 lg:grid-cols-[0.48fr_0.52fr]">
-        <figure className="relative min-h-[430px] overflow-hidden rounded-lg bg-[#D7EAF5]">
+        <figure data-arco-photo className="relative min-h-[430px] overflow-hidden rounded-lg bg-[#D7EAF5]">
           <Image
             src={arcoImages.reception}
             alt="Recepcao clara e acolhedora da ARCO Odontologia"

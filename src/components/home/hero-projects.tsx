@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useReducedMotion } from "framer-motion";
 
 const heroProjects = [
   { slug: "piramide-parque-una", title: "Parque Una SJC", desktop: "/utils/home-projects/parque-una.webp?v=50160c2811" },
@@ -13,6 +14,7 @@ const heroProjects = [
 ];
 
 export function HeroProjects() {
+  const reducedMotion = useReducedMotion();
   const [active, setActive] = useState(0);
   const [measured, setMeasured] = useState(false);
   const [loaded, setLoaded] = useState<Record<string, boolean>>({});
@@ -22,12 +24,12 @@ export function HeroProjects() {
   const nextReady = Boolean(sceneReady((active + 1) % heroProjects.length));
 
   useEffect(() => {
-    if (!activeReady || !nextReady) return;
+    if (!activeReady || !nextReady || reducedMotion) return;
     const timer = window.setTimeout(() => {
       setActive((current) => (current + 1) % heroProjects.length);
     }, 5000);
     return () => window.clearTimeout(timer);
-  }, [active, activeReady, nextReady]);
+  }, [active, activeReady, nextReady, reducedMotion]);
   const carousel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

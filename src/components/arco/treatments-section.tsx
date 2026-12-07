@@ -48,7 +48,7 @@ export function ArcoTreatmentsSection() {
       <div className="grid gap-10 lg:grid-cols-2 lg:items-end">
         <div>
           <Eyebrow>Nossos tratamentos</Eyebrow>
-          <h2 className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
+          <h2 data-arco-heading className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
             Cuidado completo para a saúde, a estética e a função do sorriso.
           </h2>
         </div>
@@ -67,7 +67,7 @@ export function ArcoTreatmentsSection() {
         </div>
       </div>
 
-      <div className="mt-14 grid gap-5 lg:grid-cols-3">
+      <div data-arco-group className="mt-14 grid gap-5 lg:grid-cols-3">
         {featureCards.map(({ icon: Icon, title, text, image, alt }) => (
           <article
             key={title}

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, LockSimple } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { PortfolioProject } from "@/app/portfolio-projects";
 
 export type FeaturedProject = PortfolioProject & { href?: string; client?: string };
@@ -28,6 +28,7 @@ const SLIDE_DURATION_MS = 6000;
 const SLIDE_DURATION_SECONDS = SLIDE_DURATION_MS / 1000;
 
 export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) {
+  const reducedMotion = useReducedMotion();
   const [active, setActive] = useState(0);
   const navRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -36,20 +37,20 @@ export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) 
   const project = projects[safeActive];
 
   useEffect(() => {
-    if (total <= 1) return;
+    if (total <= 1 || reducedMotion) return;
     const timer = setInterval(() => {
       setActive((prev) => (prev + 1) % total);
     }, SLIDE_DURATION_MS);
     return () => clearInterval(timer);
-  }, [safeActive, total]);
+  }, [safeActive, total, reducedMotion]);
 
   useEffect(() => {
     const nav = navRef.current;
     const activeTab = tabRefs.current[safeActive];
     if (!nav || !activeTab || nav.scrollWidth <= nav.clientWidth) return;
     const targetLeft = Math.max(0, activeTab.offsetLeft - 16);
-    nav.scrollTo({ left: targetLeft, behavior: "smooth" });
-  }, [safeActive]);
+    nav.scrollTo({ left: targetLeft, behavior: reducedMotion ? "instant" : "smooth" });
+  }, [safeActive, reducedMotion]);
 
   if (!project) return null;
 
@@ -63,7 +64,7 @@ export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) 
 
   return (
     <section id="destaques" className="studio-featured" aria-labelledby="featured-title">
-      <div className="studio-section-title">
+      <div className="studio-section-title" data-home-reveal>
         <div>
           <p className="studio-label">Experiência aplicada a negócios reais</p>
           <h2 id="featured-title">Projetos em destaque.</h2>
@@ -108,7 +109,7 @@ export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) 
               className="studio-featured-nav-progress"
               initial={{ scaleX: safeActive / total }}
               animate={{ scaleX: (safeActive + 1) / total }}
-              transition={{ duration: SLIDE_DURATION_SECONDS, ease: "linear" }}
+              transition={{ duration: reducedMotion ? 0 : SLIDE_DURATION_SECONDS, ease: "linear" }}
             />
           </span>
         </div>
@@ -118,7 +119,7 @@ export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) 
         href={href}
         target={isExternal ? "_blank" : undefined}
         rel={isExternal ? "noopener noreferrer" : undefined}
-        className="studio-featured-browser"
+        className="studio-featured-browser" data-home-reveal
         aria-label={`Explorar projeto ${project.title}`}
       >
         <div className="studio-featured-browser-bar" aria-hidden="true">
@@ -140,10 +141,10 @@ export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) 
           <AnimatePresence mode="sync" initial={false}>
             <motion.div
               key={project.slug}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              initial={{ opacity: 0, scale: reducedMotion ? 1 : 1.035 }}
+              animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: reducedMotion ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }}
               className="studio-featured-slide"
             >
               <Image
@@ -174,7 +175,7 @@ export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) 
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: reducedMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="studio-featured-caption-inner"
           >
             <div>

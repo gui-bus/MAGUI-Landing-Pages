@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useMemo, useState } from "react";
 import {
   CaretDown,
@@ -107,6 +107,7 @@ const preparationNotes = [
 ];
 
 export function PowervetFaqSection() {
+  const reducedMotion = useReducedMotion();
   const [activeCategory, setActiveCategory] =
     useState<(typeof categories)[number]["id"]>("primeira-visita");
   const [activeQuestion, setActiveQuestion] = useState(questions[0].q);
@@ -136,10 +137,10 @@ export function PowervetFaqSection() {
       <div className="relative grid gap-10 lg:grid-cols-[0.38fr_0.62fr] lg:items-start">
         <aside className="lg:sticky lg:top-8">
           <Eyebrow>Dúvidas frequentes</Eyebrow>
-          <h2 className="mt-5 text-5xl font-semibold leading-[0.92] tracking-[-0.075em] md:text-7xl lg:text-[88px]">
+          <h2 data-pv-heading className="mt-5 text-5xl font-semibold leading-[0.92] tracking-[-0.075em] md:text-7xl lg:text-[88px]">
             Chegue com mais calma à consulta.
           </h2>
-          <p className="mt-6 text-base leading-7 text-[#365233] md:w-[82%]">
+          <p data-pv-fade className="mt-6 text-base leading-7 text-[#365233] md:w-[82%]">
             Reunimos as principais orientações para tutores de animais
             silvestres e exóticos. Escolha um assunto e veja as respostas mais
             úteis antes de falar com a equipe.
@@ -153,6 +154,7 @@ export function PowervetFaqSection() {
               return (
                 <button
                   key={category.id}
+                  aria-pressed={isActive}
                   type="button"
                   onClick={() => selectCategory(category.id)}
                   className={`group flex min-h-18 items-center justify-between gap-4 px-5 py-4 text-left transition-all duration-300 ${
@@ -206,7 +208,7 @@ export function PowervetFaqSection() {
         </aside>
 
         <div>
-          <div className="grid gap-3 md:grid-cols-3">
+          <div data-pv-stagger className="grid gap-3 md:grid-cols-3">
             {preparationNotes.map((note, index) => (
               <div
                 key={note}
@@ -222,7 +224,12 @@ export function PowervetFaqSection() {
             ))}
           </div>
 
-          <div className="mt-4 grid min-w-0 gap-3 overflow-hidden">
+          <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={activeCategory}
+            initial={{ opacity: 0, y: reducedMotion ? 0 : 14 }}
+            animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reducedMotion ? 0 : -8 }}
+            transition={{ duration: reducedMotion ? 0 : 0.3, ease: [0.22,1,0.36,1] }}
+            className="mt-4 grid min-w-0 gap-3 overflow-hidden">
             {filteredQuestions.map((item, index) => {
               const isOpen = activeQuestion === item.q;
 
@@ -268,7 +275,8 @@ export function PowervetFaqSection() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.32, ease: "easeInOut" }}
+                        transition={{ duration: reducedMotion ? 0 : 0.45, ease: [0.22,1,0.36,1] }}
+                        className="overflow-hidden"
                       >
                         <div className="grid min-w-0 gap-5 border-t border-[#021C00]/10 px-5 pb-6 pt-5 md:grid-cols-[0.28fr_minmax(0,0.72fr)] md:px-7 md:pb-7">
                           <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#31502E]/70">
@@ -284,7 +292,8 @@ export function PowervetFaqSection() {
                 </article>
               );
             })}
-          </div>
+          </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>

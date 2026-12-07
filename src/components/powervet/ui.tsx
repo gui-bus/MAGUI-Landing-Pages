@@ -13,7 +13,7 @@ export function ActionLink({ children, href = powervetWhatsapp, light = false }:
       href={href}
       target={href.startsWith("http") ? "_blank" : undefined}
       rel={href.startsWith("http") ? "noreferrer" : undefined}
-      className={`group inline-flex items-center justify-center gap-2 px-5 py-4 text-xs font-bold uppercase tracking-[0.16em] transition-all duration-300 hover:-translate-y-1 ${light ? "bg-[#F4F1EB] text-[#021C00] hover:bg-white" : "bg-[#021C00] text-white hover:bg-[#173B14]"}`}
+      className={`${light ? "pv-action pv-action-light" : "pv-action"} group inline-flex items-center justify-center gap-2 px-5 py-4 text-xs font-bold uppercase tracking-[0.16em] ${light ? "bg-[#F4F1EB] text-[#021C00]" : "bg-[#021C00] text-white"}`}
     >
       {children}
       <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

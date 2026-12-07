@@ -30,7 +30,7 @@ export function ProcessSection() {
 
   return (
     <section className={styles.section} id="processo" aria-labelledby="process-title">
-      <div className={styles.heading}>
+      <div className={styles.heading} data-home-reveal>
         <div>
           <p className={styles.eyebrow}><span aria-hidden="true" /> Como trabalhamos</p>
           <h2 id="process-title">Da primeira conversa<br />à página no ar.</h2>
@@ -38,7 +38,7 @@ export function ProcessSection() {
         <p className={styles.lead}>Você acompanha as decisões, da direção inicial à publicação.</p>
       </div>
 
-      <ol className={styles.steps}>
+      <ol className={styles.steps} data-home-stagger>
         {steps.map((step) => (
           <li className={styles.step} key={step.number}>
             <div className={styles.stepTop}>
@@ -52,7 +52,7 @@ export function ProcessSection() {
         ))}
       </ol>
 
-      <div className={styles.bottom}>
+      <div className={styles.bottom} data-home-reveal>
         <p>O primeiro passo é uma boa conversa.</p>
         <Link href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={styles.link}>
           Vamos falar sobre sua ideia <span aria-hidden="true">↗</span>
