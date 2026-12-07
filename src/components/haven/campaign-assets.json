@@ -1,0 +1,68 @@
+{
+  "tool": "ImageGen",
+  "assets": [
+    {
+      "key": "hero",
+      "filename": "haven-welcome.webp",
+      "prompt": "Cohesive photorealistic editorial brand campaign for HAVEN, a fictional inclusive hair salon and barbershop welcoming autistic and neurodivergent people of all ages. Respectful ordinary human interactions, autonomy, no pity, no restraint, no visible diagnosis labels, no puzzle symbols, no medical props, no dramatic distress. Calm natural daylight, muted powder blue #DDEAF3 and denim blue #365F83 interiors with off-white walls and pale oak, comfortable uncluttered furniture. Realistic anatomy, natural skin and hair, understated Brazilian editorial photography, no saturated neon colors, no orange filter, no text or logos. Vertical 4:5 homepage photo. A warm Brazilian male barber around 34 with short curls in a simple muted-blue overshirt sits or kneels at the eye level of a relaxed Brazilian boy around 9 with dark wavy hair. The barber holds a normal comb open in his palm for the child to inspect; the child looks at the comb with interest and reaches toward it voluntarily. An adult caregiver is softly visible at the edge, present without controlling the child. Ordinary salon chair, quiet blue wall and daylight, no haircut happening yet. Both faces clearly visible, eye-level medium shot with generous headroom for cropping. A welcoming first conversation rather than a posed hug.",
+      "source": "C:\\Users\\guilh\\.codex\\generated_images\\01a2426c-ee68-75d0-a0ff-7f4b40f57270\\exec-29ce27a6-8930-4760-8505-69b32dd3d070.png"
+    },
+    {
+      "key": "space",
+      "filename": "haven-space.webp",
+      "prompt": "Cohesive photorealistic editorial brand campaign for HAVEN, a fictional inclusive hair salon and barbershop welcoming autistic and neurodivergent people of all ages. Respectful ordinary human interactions, autonomy, no pity, no restraint, no visible diagnosis labels, no puzzle symbols, no medical props, no dramatic distress. Calm natural daylight, muted powder blue #DDEAF3 and denim blue #365F83 interiors with off-white walls and pale oak, comfortable uncluttered furniture. Realistic anatomy, natural skin and hair, understated Brazilian editorial photography, no saturated neon colors, no orange filter, no text or logos. Wide horizontal 16:9 architectural photo of an inclusive boutique hair salon, empty of people. Two separated cutting stations with pale oak-framed rounded mirrors, comfortable muted-blue salon chairs, soft indirect natural daylight through curtains, uncluttered counter, a separate small waiting nook with a blue upholstered chair and a simple side table. Spacious clean circulation, ordinary accessible furniture, powder-blue wall, no harsh neon lighting, no balloons, no cartoon decor, no medical clinic styling. Quiet and friendly, with a subtle rounded doorway.",
+      "source": "C:\\Users\\guilh\\.codex\\generated_images\\01a2426c-ee68-75d0-a0ff-7f4b40f57270\\exec-24435205-f04a-4d84-9a85-3c563b78c843.png"
+    },
+    {
+      "key": "team",
+      "filename": "haven-team.webp",
+      "prompt": "Cohesive photorealistic editorial brand campaign for HAVEN, a fictional inclusive hair salon and barbershop welcoming autistic and neurodivergent people of all ages. Respectful ordinary human interactions, autonomy, no pity, no restraint, no visible diagnosis labels, no puzzle symbols, no medical props, no dramatic distress. Calm natural daylight, muted powder blue #DDEAF3 and denim blue #365F83 interiors with off-white walls and pale oak, comfortable uncluttered furniture. Realistic anatomy, natural skin and hair, understated Brazilian editorial photography, no saturated neon colors, no orange filter, no text or logos. Horizontal 3:2 environmental team portrait of three adult Brazilian hair professionals with different identities: one woman around 35 with dark curly hair, one Black man around 40 with short beard and one woman around 45 with short wavy hair. Relaxed seated and standing grouping in the blue salon, wearing simple coordinated denim-blue and ivory casual work clothing, no medical coats or titles. Natural welcoming expressions, not exaggerated grins, upper bodies and some setting visible, soft daylight and pale oak. Fictional staff campaign image, no name badges.",
+      "source": "C:\\Users\\guilh\\.codex\\generated_images\\01a2426c-ee68-75d0-a0ff-7f4b40f57270\\exec-cebed61a-75f4-483b-8889-518d8ab8de76.png"
+    },
+    {
+      "key": "children",
+      "filename": "haven-child-care.webp",
+      "prompt": "Cohesive photorealistic editorial brand campaign for HAVEN, a fictional inclusive hair salon and barbershop welcoming autistic and neurodivergent people of all ages. Respectful ordinary human interactions, autonomy, no pity, no restraint, no visible diagnosis labels, no puzzle symbols, no medical props, no dramatic distress. Calm natural daylight, muted powder blue #DDEAF3 and denim blue #365F83 interiors with off-white walls and pale oak, comfortable uncluttered furniture. Realistic anatomy, natural skin and hair, understated Brazilian editorial photography, no saturated neon colors, no orange filter, no text or logos. Horizontal 4:3 editorial photo of a female Brazilian hairstylist around 33 showing a soft muted-blue haircut cape to a girl around 8 who is sitting comfortably in a salon chair. The child touches the fabric herself while the stylist listens attentively at eye level. A parent is softly visible in the background. The child is not forced or held, the cape is not yet tied, and no sharp tool is near her face. Distinct people and camera angle from a welcome image of a boy and male barber. Clean bright blue-and-oak salon.",
+      "source": "C:\\Users\\guilh\\.codex\\generated_images\\01a2426c-ee68-75d0-a0ff-7f4b40f57270\\exec-98bde5fe-2191-46a2-ab7a-4ea9b9c8e5fd.png"
+    },
+    {
+      "key": "teens",
+      "filename": "haven-teen-care.webp",
+      "prompt": "Cohesive photorealistic editorial brand campaign for HAVEN, a fictional inclusive hair salon and barbershop welcoming autistic and neurodivergent people of all ages. Respectful ordinary human interactions, autonomy, no pity, no restraint, no visible diagnosis labels, no puzzle symbols, no medical props, no dramatic distress. Calm natural daylight, muted powder blue #DDEAF3 and denim blue #365F83 interiors with off-white walls and pale oak, comfortable uncluttered furniture. Realistic anatomy, natural skin and hair, understated Brazilian editorial photography, no saturated neon colors, no orange filter, no text or logos. Horizontal 4:3 editorial photograph of an adolescent Brazilian boy around 16 with curly dark hair and a stylist around 30 talking in front of a salon mirror. The teenager points to his own hair to communicate a preference while the stylist listens and holds a comb loosely at waist level. Emphasize the teenager's agency and relaxed ordinary interaction, no guardian speaking for him, no diagnosis imagery, no haircut in progress. Muted blue salon wall, pale oak mirror, soft daylight. Distinct people from the other campaign photographs.",
+      "source": "C:\\Users\\guilh\\.codex\\generated_images\\01a2426c-ee68-75d0-a0ff-7f4b40f57270\\exec-a51cfb46-27d0-453a-b1ac-2304105f71e1.png"
+    },
+    {
+      "key": "adults",
+      "filename": "haven-adult-care.webp",
+      "prompt": "Cohesive photorealistic editorial brand campaign for HAVEN, a fictional inclusive hair salon and barbershop welcoming autistic and neurodivergent people of all ages. Respectful ordinary human interactions, autonomy, no pity, no restraint, no visible diagnosis labels, no puzzle symbols, no medical props, no dramatic distress. Calm natural daylight, muted powder blue #DDEAF3 and denim blue #365F83 interiors with off-white walls and pale oak, comfortable uncluttered furniture. Realistic anatomy, natural skin and hair, understated Brazilian editorial photography, no saturated neon colors, no orange filter, no text or logos. Horizontal 4:3 candid editorial image of a calm Brazilian adult male client around 32 wearing glasses and a simple ivory T-shirt seated in a blue salon chair. A female barber around 40 in a denim-blue work shirt gently trims the sides of his short hair with ordinary scissors and comb, accurate hand grip, scissors safely positioned at the side rather than close to eyes. Client looking comfortably at the mirror, natural expression, no dramatic smile. Quiet salon, powder-blue walls and pale oak, clean daylight. Distinct people from all other scenes.",
+      "source": "C:\\Users\\guilh\\.codex\\generated_images\\01a2426c-ee68-75d0-a0ff-7f4b40f57270\\exec-b8b3459c-98c9-4a7c-aa37-b7193e679be3.png"
+    },
+    {
+      "filename": "haven-editorial-detail.webp",
+      "key": "editorial-detail",
+      "tool": "ImageGen built-in",
+      "prompt": "Premium editorial photograph for an inclusive Brazilian hair salon named Haven, portrait 3:4. An intimate close-up of adult hairstylist hands with a simple silver ring carefully presenting a fine dark comb and polished closed hairdressing scissors resting safely on a folded ivory linen towel on an oak counter. Quiet luxurious texture, natural window side light, a soft dusty navy-blue curtain in the background, subtle film grain, rich highlights on steel, restrained palette deep denim blue #173c5b, warm oak and porcelain. Magazine-quality still life, not a clinical medical image or a stock-photo advertisement. No faces, no hair being cut, no text, no logos, no watermarks, no puzzle symbols. Carefully realistic proportions and anatomy. Generous dark blue negative space top half. Vertical photograph.",
+      "source": "C:/Users/guilh/.codex/generated_images/01a2426c-ee68-75d0-a0ff-7f4b40f57270/exec-150642ef-20a5-4ff3-b7e2-2822b5d0333b.png"
+    },
+    {
+      "filename": "haven-editorial-hero.webp",
+      "key": "editorial-hero",
+      "tool": "ImageGen built-in",
+      "prompt": "Wide cinematic editorial campaign photograph for a sophisticated inclusive Brazilian hair salon, landscape 16:9. Right half: a relaxed Brazilian adult woman with naturally curly dark brown hair and olive skin, wearing an ivory linen blouse, seated in a salon, looking softly at her own reflection off-frame, not at camera. Beside her at far right a female stylist in deep blue gently presenting a comb before beginning, a moment of conversation rather than cutting. Quiet confident dignity, authentic subtle expression, natural skin texture, no beauty retouching. Left 50 percent is quiet softly out-of-focus deep denim navy-blue wall and dark wood, intentional negative space with a smooth dark tone suitable for white typography overlay, no objects or faces in left half. Background salon uses rich navy blue #173c5b, walnut, brushed steel and soft window daylight. Fashion magazine photography, refined chiaroscuro and realistic film grain, restrained luxurious atmosphere, no harsh spotlights, no clinical uniforms, no neon, no puzzle symbols, no text, no logo, no watermark. Entire image one cohesive realistic scene, no collage.",
+      "source": "C:/Users/guilh/.codex/generated_images/01a2426c-ee68-75d0-a0ff-7f4b40f57270/exec-77a0f341-a1f3-4528-81b8-7d8b07185e1a.png"
+    },
+    {
+      "filename": "haven-hero-encontro.webp",
+      "key": "hero-encontro",
+      "tool": "ImageGen built-in",
+      "prompt": "A single sophisticated editorial campaign photograph for a Brazilian inclusive hair salon, wide landscape 16:9. A naturally curly-haired Brazilian woman in her late 30s, warm olive skin, ivory linen shirt, relaxed and confident, seated in a beautiful understated salon. Beside her, a Brazilian female hairstylist in a simple navy-blue blouse gently discusses a comb before beginning. Both subjects shown together near the CENTER of the frame, waist up, entire heads and hair fully inside the frame with generous headroom. Balanced composition across the whole image, NO large blank negative-space area. Background is navy-blue painted walls, elegant oak workstations, a softly lit large mirror, natural window light, restrained rich blue and wood color palette. Authentic warm eye contact between client and stylist, subtle candid moment, editorial fashion magazine quality, natural skin texture, refined soft daylight, tactile premium interior, no medical uniform or white lab coat, no over-retouching. The salon welcomes neurodivergent people but do not portray diagnosis, stereotypes or distress. No text, no typography, no graphic lines, no decorative graphics, no logo, no watermark, no puzzle symbols. One coherent photograph, not collage.",
+      "source": "C:/Users/guilh/.codex/generated_images/01a2426c-ee68-75d0-a0ff-7f4b40f57270/exec-5914f631-4e58-46b9-9e86-a12cef871297.png"
+    }
+  ],
+  "cover": {
+    "filename": "project-cover.webp",
+    "composition": "Nova fotografia editorial com o logo original da Haven com tesoura, centralizado e sobreposição azul.",
+    "source": "public/images/haven/haven-editorial-hero.webp",
+    "logo": "public/images/haven/logo-branco.webp"
+  }
+}

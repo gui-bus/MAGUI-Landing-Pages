@@ -1,4 +1,10 @@
 export const havenImages = {
+  welcome: "/images/haven/haven-welcome.webp",
+  space: "/images/haven/haven-space.webp",
+  people: "/images/haven/haven-team.webp",
+  children: "/images/haven/haven-child-care.webp",
+  teens: "/images/haven/haven-teen-care.webp",
+  adults: "/images/haven/haven-adult-care.webp",
   equipe: "/images/haven/equipe-da-haven.webp",
   atendimentos: "/images/haven/equipe-realizando-atendimento.webp",
   fachada: "/images/haven/fachada.webp",
@@ -30,11 +36,11 @@ export const havenWhatsappHref = `https://wa.me/${havenWhatsappNumber}?text=${en
 )}`;
 
 export const havenNav = [
-  { label: "Sobre", href: "#sobre" },
+  { label: "Nosso jeito", href: "#sobre" },
   { label: "Atendimentos", href: "#atendimentos" },
-  { label: "Depoimentos", href: "#depoimentos" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Visita", href: "#visita" },
+  { label: "Primeira visita", href: "#primeira-visita" },
+  { label: "O espaço", href: "#espaco" },
+  { label: "Dúvidas", href: "#duvidas" },
 ];
 
 export const havenHighlights = [

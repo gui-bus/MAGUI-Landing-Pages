@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import AuroraLanding from "@/components/sections/aurora";
 import lucasMartinsCover from "../../../public/images/lucas-martins/project-cover.webp";
 import helenaDuarteCover from "../../../public/images/helena-duarte/project-cover.webp";
+import havenCover from "../../../public/images/haven/project-cover.webp";
 import LucasMartinsLanding from "@/components/sections/lucas-martins";
 import HelenaDuarteLanding from "@/components/sections/helena-duarte";
 import Landing02NachoLibre from "@/components/sections/nacho-libre";
@@ -327,14 +328,14 @@ export const sections: SectionEntry[] = [
     description:
       "Espaço especializado em cortes de cabelo e cuidados pessoais para pessoas autistas e neurodivergentes.",
     category: "Landing Pages",
-    cardImage: "/images/haven/project-cover.webp",
+    cardImage: havenCover.src,
     industry: "Serviços",
     projectType: "Espaço inclusivo de beleza",
-    seoTitle: "HAVEN | Espaço inclusivo de beleza | MAGUI.studio",
+    seoTitle: "MAGUI.studio | Haven",
     seoDescription:
       "Landing page da HAVEN para cortes de cabelo e cuidados pessoais com acolhimento, previsibilidade e atendimento humanizado para neurodivergentes.",
-    goal: "Comunicar acolhimento, previsibilidade e atendimento humanizado para gerar confianca e agendamentos.",
-    tags: ["Inclusao", "Autismo", "Atendimento humanizado"],
+    goal: "Comunicar acolhimento, previsibilidade e atendimento humanizado para gerar confiança e agendamentos.",
+    tags: ["Inclusão", "Autismo", "Atendimento humanizado"],
     visible: true,
     component: HavenLanding,
   },

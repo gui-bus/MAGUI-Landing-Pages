@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, X } from "@phosphor-icons/react/dist/ssr";
 
+import { ProjectScrollReset } from "@/components/project-scroll-reset";
 import { ProjectWhatsappButton } from "@/components/project-whatsapp-button";
 import {
   sectionMap,
@@ -66,6 +67,7 @@ export default async function ProjectPage(props: PageProps) {
 
   return (
     <main className="bg-[var(--canvas)]">
+      <ProjectScrollReset slug={entry.slug} />
       <script
         type="application/ld+json"
         suppressHydrationWarning

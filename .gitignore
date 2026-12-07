@@ -42,6 +42,7 @@ next-env.d.ts
 
 .pnpm-store
 # local development logs and generated validation artifacts
+/.next-dev.log
 /dev-server.log
 /dev-webpack.log
 /output/

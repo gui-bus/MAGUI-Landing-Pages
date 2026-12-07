@@ -21,8 +21,8 @@ export function ProjectCover({ slug, title, fallback }: { slug: string; title: s
       <span className="studio-project-cover-hint" aria-hidden="true">Conheça o projeto <span>↗</span></span>
       {cover && (
         <span className="studio-project-cover-brand" aria-hidden="true">
-          {slug === "vitta" ? (
-            <Image src={`/images/vitta/${cover.logo}${assetVersion}`} alt="" fill sizes="(max-width: 760px) 62vw, 24vw" />
+          {slug === "vitta" || slug === "haven" ? (
+            <Image src={`/images/${cover.directory}/${cover.logo}${assetVersion}`} alt="" fill sizes="(max-width: 760px) 62vw, 24vw" />
           ) : cover.logo ? (
             <Image src={`/images/${cover.directory}/project-cover-mark.webp`} alt="" fill sizes="(max-width: 760px) 62vw, 24vw" />
           ) : slug === "kroma" ? (

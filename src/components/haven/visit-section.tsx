@@ -1,73 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MapPin } from "@phosphor-icons/react/dist/ssr";
-
-import { havenImages, havenWhatsappHref } from "./data";
-import { HavenImageReveal, HavenReveal } from "./motion";
+import { havenImages } from "./data";
 
 export function HavenVisitSection() {
   return (
-    <section
-      id="visita"
-      className="relative overflow-hidden px-5 py-24 text-white md:px-8 md:py-28 lg:px-10"
-    >
-      <Image
-        src={havenImages.footer}
-        alt="Funcionária da Haven conversando com uma criança"
-        fill
-        sizes="100vw"
-        className="object-cover"
-      />
-      <div className="absolute inset-0 bg-[#14283D]/56" />
-
-      <div className="relative grid gap-10 xl:grid-cols-[0.56fr_0.44fr] xl:items-end">
-        <HavenReveal>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-white/68">
-            Visita
-          </p>
-          <h2 className="mt-7 max-w-xl text-5xl leading-[0.9] tracking-tight md:text-7xl lg:text-8xl">
-            Agende uma visita e conheça a HAVEN
-          </h2>
-          <p className="mt-6 max-w-lg text-base leading-8 text-white/76">
-            Conheça o espaço, fale com a equipe e entenda como o atendimento
-            pode ser adaptado para sua família.
-          </p>
-          <Link
-            href={havenWhatsappHref}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-8 inline-flex items-center gap-3 bg-[#14283D] px-6 py-4 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#1F446A]"
-          >
-            Agendar visita
-            <ArrowUpRight size={16} />
-          </Link>
-        </HavenReveal>
-
-        <HavenImageReveal className="justify-self-end">
-          <div className="w-full overflow-hidden rounded-[2rem] bg-white text-[#14283D] shadow-[0_24px_80px_rgba(0,0,0,0.16)] transition-transform duration-300 hover:-translate-y-1 xl:w-[24rem]">
-            <Image
-              src={havenImages.localizacao}
-              alt="Localização da Haven"
-              width={1200}
-              height={860}
-              sizes="(min-width: 1280px) 22vw, 100vw"
-              className="aspect-video w-full object-cover"
-            />
-            <div className="p-5">
-              <div className="flex items-center gap-3 text-[#14283D]">
-                <MapPin size={18} weight="fill" />
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em]">
-                  Localização
-                </p>
-              </div>
-              <p className="mt-4 text-sm leading-7 text-[#14283D]/68">
-                Um espaço pensado para transmitir conforto desde a chegada, com
-                uma atmosfera mais calma e acolhedora para toda a família.
-              </p>
-            </div>
-          </div>
-        </HavenImageReveal>
+    <section id="espaco" className="hn-space hn-section">
+      <div className="hn-space-top"><p className="hn-eyebrow">O espaço Haven</p><p>Um lugar para chegar do seu jeito.</p></div>
+      <div className="hn-space-layout">
+        <figure className="hn-space-photo" data-hn-space><Image src={havenImages.space} fill sizes="(max-width: 800px) 100vw, (max-width: 1760px) 74vw, 1300px" alt="Salão Haven com cadeiras azuis, luz natural e um canto de espera" className="hn-photo" /><figcaption>Luz, conforto e espaço para uma pausa.</figcaption></figure>
+        <div className="hn-space-copy"><h2 data-hn-heading>Entre.<br /><em>Fique à vontade.</em></h2><p>Conhecer o ambiente também faz parte do cuidado. Podemos apresentar os materiais, conversar sobre os sons e combinar o que torna a sua visita mais confortável.</p><Link href="#conversar" className="hn-text-link">Quero conhecer antes de cortar <span aria-hidden="true">↗</span></Link></div>
       </div>
+      <div className="hn-space-closing"><span>Familiaridade também é cuidado.</span><p>Às vezes, o primeiro passo<br />é apenas <em>se sentir em casa.</em></p></div>
     </section>
   );
 }
