@@ -3,8 +3,8 @@ export const helenaWhatsappMessage = "Olá, Helena! Gostaria de conversar sobre 
 export const helenaWhatsappHref = (message = helenaWhatsappMessage) => `https://wa.me/${helenaWhatsappNumber}?text=${encodeURIComponent(message)}`;
 export const helenaNav = [
     { href: "#sobre", label: "Sobre Helena" },
-    { href: "#imoveis", label: "Imóveis" },
     { href: "#regioes", label: "Bairros" },
+    { href: "#imoveis", label: "Imóveis" },
     { href: "#processo", label: "Como funciona" },
 ];
 export const properties = [

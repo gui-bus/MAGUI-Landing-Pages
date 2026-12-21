@@ -18,9 +18,9 @@ export default function HelenaDuarteLanding() {
       <HelenaHeader />
       <HelenaHeroSection />
       <HelenaAboutSection />
-      <HelenaPropertiesSection />
       <HelenaMarquee />
       <HelenaNeighborhoodsSection />
+      <HelenaPropertiesSection />
       <HelenaProcessSection />
       <section id="contato" className={s.consultation} aria-label="Dúvidas e contato">
         <HelenaFaqSection />

@@ -257,34 +257,30 @@
 /* Two equal runs keep the seam outside the visible area. */
 .marquee {overflow:hidden;background:var(--silver);padding-block:clamp(9px,.85vw,14px)}
 .marqueeTrack,.marqueeTrack>div {display:flex;width:max-content}
-.marqueeTrack {animation:districtLoop 34s linear infinite}
+.marqueeTrack {animation:highlightsLoop 48s linear infinite}
 .marqueeTrack span {display:flex;align-items:center;font:500 clamp(24px,2.35vw,42px)/1.12 var(--display);letter-spacing:-.05em}
 .marqueeTrack span:nth-child(even) {font-style:italic;color:var(--graphite)}
 .marqueeTrack svg {width:.55em;height:.55em;fill:#747474;margin-inline:1em}
-@keyframes districtLoop {to {transform:translateX(-50%)}}
+@keyframes highlightsLoop {to {transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce) {
-  .marqueeTrack>div+div,.marqueeTrack span:nth-child(n+5) {display:none}
+  .marqueeTrack>div+div,.marqueeTrack span:nth-child(even) {display:none}
   .marqueeTrack,.marqueeTrack>div {width:100%;justify-content:center;flex-wrap:wrap}
-  .marqueeTrack span {font-size:21px;margin:2px 10px}
+  .marqueeTrack span {font-size:21px;margin:2px 10px;text-align:center}
   .marqueeTrack svg {display:none}
 }
 
 /* Neighborhood explorer */
-.placesExperience {min-height:clamp(660px,52vw,880px);padding:76px var(--edge) 50px;grid-template-rows:auto 1fr}
-.placesExperience:before {background:linear-gradient(#111111bf,transparent 40%,#111111c7 76%,#111111e3)}
+.placesExperience {min-height:clamp(660px,52vw,880px);padding:76px var(--edge);grid-template-rows:1fr auto 1fr;row-gap:32px}
+.placesExperience:before {background:linear-gradient(#111111ac,#11111188 55%,#11111142),radial-gradient(ellipse at center,#11111155,transparent 70%)}
 .placesPhotos {overflow:hidden}
 .placesPhoto,.placesPhotoInner {z-index:auto}
-.placesPhotoNote {position:absolute;bottom:16px;left:0;right:0;font-size:11px;color:white}
 .placesExperience h2 {font:600 13px var(--type);letter-spacing:.18em;text-transform:uppercase}
-.placesSelector {display:flex;flex-direction:column;justify-content:space-between;height:100%;gap:156px}
 .placesOptions {display:flex;justify-content:center;gap:12px;margin-top:22px}
-.placesOptions button {position:relative;padding:12px 22px;font-size:clamp(14px,1.1vw,18px);font-weight:600}
-.placesOptions i {position:absolute;left:24%;right:24%;bottom:4px;height:1px;background:white}
-.placesDetail {min-height:245px;display:grid;align-items:end}
+.placesOptions button {padding:12px 22px;font-size:clamp(14px,1.1vw,18px);font-weight:600}
+.placesDetail {min-height:245px;display:grid;align-items:center}
 .placesDetail h3 {font-size:clamp(54px,7.4vw,130px);line-height:1}
 .placesDetail p {max-width:600px;margin:16px auto}
 .placesDetail a {padding:14px 24px;font-size:15px}
-.placesStage {min-width:0}
 
 /* Consultation */
 .processGrid {margin-top:54px;text-align:left;gap:36px}
@@ -396,13 +392,12 @@
   .propertyInfo .propertySpecs span+span {padding-left:10px}
   .priceRow {gap:8px}
   .priceRow button {font-size:12px;padding:12px}
-  .placesExperience {padding:46px 16px 60px;min-height:650px}
+  .placesExperience {padding:46px 16px;min-height:650px}
   .placesExperience h2 {font-size:11px}
   .placesOptions {gap:5px;flex-wrap:wrap}
   .placesOptions button {font-size:12px;padding:11px 10px}
   .placesDetail h3 {font-size:12vw}
   .placesDetail a {font-size:13px}
-  .placesSelector {gap:125px}
   .processGrid,.formRow {grid-template-columns:1fr}
   .processGrid h3 {margin-top:6px}
   .faqEditorialItem h3 button {grid-template-columns:1fr 40px}
