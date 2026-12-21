@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowDownRight, Plus } from "@phosphor-icons/react";
-import Link from "next/link";
+import { Plus } from "@phosphor-icons/react";
+
 import s from "./page.module.css";
 
 const questions = [
@@ -15,26 +15,12 @@ const questions = [
 ];
 
 export function HelenaFaqSection() {
-  const [active, setActive] = useState<number | null>(0);
+  const [active, setActive] = useState<number | null>(null);
   const reducedMotion = useReducedMotion();
 
   return (
-    <section className={`${s.section} ${s.faqEditorial}`}>
-      <div className={s.faqIntro} data-helena-reveal>
-        <p className={s.eyebrow}>CONVERSA ABERTA</p>
-        <h2>
-          Antes de dar <br />o próximo <em>passo.</em>
-        </h2>
-        <p className={s.faqLead}>
-          Respostas diretas sobre como funciona a curadoria, as visitas e o
-          acompanhamento em cada etapa.
-        </p>
-        <Link href="#contato" className={s.faqJump}>
-          <span>Tem outra pergunta? Fale comigo</span>
-          <ArrowDownRight size={17} />
-        </Link>
-      </div>
-
+    <div className={s.faqEditorial}>
+      <h2>Dúvidas <em>frequentes</em></h2>
       <div className={s.faqEditorialList}>
         {questions.map(([question, answer], index) => {
           const isOpen = active === index;
@@ -51,7 +37,7 @@ export function HelenaFaqSection() {
                   aria-controls={`helena-answer-${index}`}
                   onClick={() => setActive(isOpen ? null : index)}
                 >
-                  <span className={s.faqNumber}>0{index + 1}</span>
+                  <span aria-hidden="true" className={s.faqNumber}>0{index + 1}</span>
                   <span className={s.faqQuestionText}>{question}</span>
                   <span className={s.faqPlusWrap} aria-hidden="true">
                     <Plus size={16} className={isOpen ? s.faqIconOpen : ""} />
@@ -82,6 +68,6 @@ export function HelenaFaqSection() {
           );
         })}
       </div>
-    </section>
+    </div>
   );
 }

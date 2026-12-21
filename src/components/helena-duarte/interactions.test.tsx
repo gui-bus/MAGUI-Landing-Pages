@@ -11,6 +11,13 @@ vi.mock("next/link", () => ({ default: ({ children, ...props }: Record<string, u
 afterEach(cleanup);
 
 describe("Curadoria de Helena Duarte", () => {
+  it("revela o imóvel do bairro mesmo quando o filtro o exclui", async () => {
+    render(<HelenaPropertiesSection />);
+    fireEvent.click(screen.getByRole("button", { name: "Casas" }));
+    fireEvent(window, new CustomEvent("helena:select-property", { detail: "HD-101" }));
+    expect(await screen.findByRole("heading", { name: "Horizonte Botânico" })).toBeInTheDocument();
+  });
+
   it("combina tipo e bairro, exibe estado vazio e permite limpar filtros", () => {
     render(<HelenaPropertiesSection />);
     fireEvent.click(screen.getByRole("button", { name: "Casas" }));

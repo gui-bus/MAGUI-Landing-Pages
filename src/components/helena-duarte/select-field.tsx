@@ -25,9 +25,14 @@ export function HelenaSelectField({ label, name, value, options, onChange, icon 
 
   function choose(option: string) { onChange(option); setOpen(false); trigger.current?.focus(); }
   function keyboard(event: KeyboardEvent, index: number) {
+    if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      items.current[event.key === "Home" ? 0 : options.length - 1]?.focus();
+      return;
+    }
     if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setOpen(false); trigger.current?.focus(); }
     if (event.key === "Tab") setOpen(false);
-    const next = event.key === "ArrowDown" ? (index + 1) % options.length : event.key === "ArrowUp" ? (index - 1 + options.length) % options.length : event.key === "Home" ? 0 : event.key === "End" ? options.length - 1 : null;
+    const next = event.key === "ArrowDown" ? (index + 1) % options.length : event.key === "ArrowUp" ? (index - 1 + options.length) % options.length : null;
     if (next !== null) { event.preventDefault(); items.current[next]?.focus(); }
   }
 
