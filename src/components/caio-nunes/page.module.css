@@ -2,7 +2,7 @@
   --ink:#102f28; --paper:var(--surface); --orange:#ff743f; --line:#14382c35;
   --edge:clamp(24px,5.6vw,100px); --space:clamp(72px,8vw,136px);
   --ease:cubic-bezier(.22,.74,.24,1);
-  background:var(--paper);color:var(--ink);
+  background:#f1f1f1;color:var(--ink);
   font:400 16px/1.55 var(--caio-text),sans-serif;
   letter-spacing:-.02em;overflow:clip;
 }
