@@ -78,6 +78,9 @@
 .numbers div+div {border-left:1px solid #ffffff38}
 .numbers dt {font-size:clamp(14px,1.2vw,20px);line-height:1.2;max-width:10ch}
 .numbers dd {font-size:clamp(48px,5.1vw,92px);color:#ff9867}
+.counter {display:inline-grid;font-variant-numeric:tabular-nums;text-align:right}
+.counter span {grid-area:1/1}
+.counter span:first-child {opacity:0}
 .heading,.name,.specs,.specs span,.specs button,.pills,.photos>div {display:flex;align-items:center}
 .heading,.name {justify-content:space-between;align-items:end;gap:24px}
 .heading {margin-bottom:46px}

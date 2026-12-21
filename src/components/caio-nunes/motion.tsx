@@ -18,11 +18,15 @@ export function CaioMotion() {
       cleanup = () => media.revert();
       media.add("(prefers-reduced-motion: no-preference)", () => {
         const numbers = page.querySelector(`.${s.numbers}`);
-        if (numbers) gsap.from(numbers.querySelectorAll("dd"), {
-          yPercent: 40, opacity: 0, stagger: .1, duration: .65, ease: "power3.out",
-          clearProps: "opacity,visibility,transform",
-          scrollTrigger: { trigger: numbers, start: "top 96%", once: true },
-        });
+        const counters = numbers?.querySelectorAll<HTMLElement>("[data-count]");
+        if (numbers && counters?.length) {
+          gsap.fromTo(counters, { textContent: 0 }, {
+            textContent: (_: number, element: HTMLElement) => Number(element.dataset.count),
+            snap: { textContent: 1 },
+            duration: 1.6, stagger: .1, ease: "power1.out",
+            scrollTrigger: { trigger: numbers, start: "top 94%", once: true },
+          });
+        }
         const gallery = page.querySelector(`.${s.grid}`);
         if (gallery) gsap.from(gallery.querySelectorAll(`.${s.photos} img`), {
           scale: 1.12, duration: 1.2, ease: "power3.out", clearProps: "transform",
@@ -56,7 +60,10 @@ export function CaioMotion() {
         });
         const observer = new ResizeObserver(() => ScrollTrigger.refresh(true));
         observer.observe(page);
-        return () => observer.disconnect();
+        return () => {
+          observer.disconnect();
+          counters?.forEach(element => { element.textContent = element.dataset.count ?? ""; });
+        };
       }, page);
     }
     void start();
