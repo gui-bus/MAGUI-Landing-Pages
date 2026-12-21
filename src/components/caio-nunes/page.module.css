@@ -1,5 +1,5 @@
 .page {
-  --ink:#102f28; --paper:#faf8ef; --orange:#ff743f; --line:#14382c35;
+  --ink:#102f28; --paper:var(--surface); --orange:#ff743f; --line:#14382c35;
   --edge:clamp(24px,5.6vw,100px); --space:clamp(72px,8vw,136px);
   --ease:cubic-bezier(.22,.74,.24,1);
   background:var(--paper);color:var(--ink);
@@ -13,9 +13,8 @@
 .page :focus-visible {outline:3px solid #d85013;outline-offset:4px}
 .page svg {flex:none}
 .page img {object-fit:cover}
-.page a,.page button {transition:background .25s,color .25s,border-color .25s}
-.page :is(a,button) svg {transition:transform .35s var(--ease)}
-.page :is(.link,.button):hover svg {transform:translateX(3px) rotate(-8deg)}
+.page a,.page button {transition:background-color .3s,color .3s,border-color .3s,box-shadow .35s var(--ease)}
+.page :is(a,button) svg {transition:transform .4s var(--ease),background-color .3s,color .3s}
 .sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .section,.contact,.plan,.faq {padding:var(--space) var(--edge)}
 .label,.location {display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;margin-bottom:22px}
@@ -24,11 +23,31 @@
 .actions,.button,.link,.back {display:inline-flex;align-items:center;justify-content:center}
 .actions {gap:clamp(20px,2vw,38px);flex-wrap:wrap}
 .button,.link {font-size:15px;font-weight:600;line-height:1.3;gap:12px}
-.button {border-radius:36px;padding:18px 26px;color:white;background:var(--ink)}
-.page .button:hover:not(:disabled) {color:var(--ink);background:var(--orange)}
+.button {
+  --wash:#235447;
+  position:relative;isolation:isolate;overflow:hidden;
+  border-radius:36px;padding:18px 26px;color:white;background:var(--ink);
+}
+.button::before {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:var(--wash);clip-path:ellipse(65% 0% at 50% 100%);
+  transition:clip-path .42s var(--ease);
+}
+.button:active:not(:disabled) {box-shadow:inset 0 0 0 2px #ffffff50}
 .button:disabled {opacity:.42;cursor:not-allowed}
-.link {padding-block:5px;border-bottom:1px solid currentColor}
-.page .link:hover {border-color:var(--orange)}
+.link {position:relative;padding-block:5px;border-bottom:1px solid currentColor}
+.link::after {
+  content:"";position:absolute;inset:auto 0 -1px;height:2px;background:currentColor;
+  transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease);
+}
+@media(hover:hover) and (pointer:fine) {
+  .button:not(:disabled):hover::before {clip-path:ellipse(65% 165% at 50% 100%)}
+  button.button:not(:disabled):hover svg {transform:translateX(4px)}
+  .hero .button:hover svg,.bio .link:hover svg {transform:translate(3px,3px)}
+  .page .button[href^="https://wa.me"]:hover svg {transform:rotate(-10deg) scale(1.12)}
+  .link:hover::after {transform:scaleX(1);transform-origin:left}
+  .link:hover svg {transform:translate(3px,-3px)}
+}
 .header {display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5;padding:24px var(--edge)}
 .brand {width:clamp(166px,14vw,224px);height:auto}
 .header nav {display:flex;gap:clamp(18px,2.7vw,48px);font-size:15px;font-weight:500}
@@ -71,7 +90,9 @@
   display:flex;align-items:center;gap:10px;
 }
 .favorites {border:1px solid var(--line);padding:12px 20px;border-radius:40px;font-weight:500}
-.favorites[aria-pressed=true],.favorites:hover {background:var(--ink);color:var(--paper)}
+.favorites:hover {background:#e6ecde}
+.favorites:hover svg,.save:hover svg {transform:scale(1.14)}
+.favorites[aria-pressed=true] {background:var(--ink);color:var(--paper)}
 .favorites[aria-pressed=true] svg {color:var(--orange)}
 .filters {
   display:grid;grid-template-columns:1.6fr 1fr minmax(230px,1fr);gap:20px;
@@ -94,7 +115,8 @@
 .order {position:relative;font-size:14px;font-weight:500}
 .filters input::-webkit-search-cancel-button {display:none}
 .filters span button {display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:#e6ecde}
-.filters span button:hover {background:var(--orange)}
+.filters span button:hover {background:#d3dfcd}
+.filters span button:hover svg {transform:rotate(45deg)}
 .filters span b {color:#496054}
 .order summary {cursor:pointer;list-style:none;border-radius:32px;padding:11px 16px;border:1px solid var(--line)}
 .order summary::-webkit-details-marker {display:none}
@@ -105,7 +127,7 @@
 .order button:hover {background:#e6ecde}
 .order button[aria-pressed=true] {background:var(--ink);color:white}
 .specs button svg {border-radius:50%;background:#e6ecde;padding:5px;font-size:28px}
-.specs button:hover svg {background:var(--orange);transform:rotate(45deg)}
+.specs button:hover svg {background:#d3dfcd;transform:translate(2px,-2px)}
 html:has(.detail[open]) {overflow:hidden}
 .detail {
   position:fixed;inset:0;margin:auto;width:min(94%,1280px);max-height:92dvh;
@@ -115,7 +137,7 @@ html:has(.detail[open]) {overflow:hidden}
 .detail::backdrop {background:#081e1bba;backdrop-filter:blur(9px)}
 .sheet {display:grid;grid-template-columns:56% 44%;position:relative}
 .dismiss {position:absolute;right:18px;top:18px;display:grid;place-items:center;width:44px;height:44px;z-index:2;background:var(--ink);color:white;border-radius:50%}
-.dismiss:hover {background:var(--orange);color:var(--ink)}
+.dismiss:hover {background:#235447}
 .dismiss:hover svg {transform:rotate(90deg)}
 .sheet .photos {height:100%;aspect-ratio:auto;border-radius:0}
 .sheet .save {left:18px;right:auto}
@@ -184,7 +206,8 @@ html:has(.detail[open]) {overflow:hidden}
 .photos>div {right:18px;gap:6px}
 .photos button,.back,.menu {width:44px;height:44px;place-items:center;border-radius:50%;background:var(--paper)}
 .photos button {display:grid;font-size:21px}
-.photos button:hover,.back:hover {background:var(--orange)}
+.photos button:not(.save):hover,.back:hover,.menu:hover,.save[aria-pressed=false]:hover {background:#e6ecde;box-shadow:0 3px 14px #102f2826}
+.back:hover svg {transform:translateX(-3px)}
 .name {margin:24px 0;gap:10px}
 .name p {font-size:14px;color:#4f655d;margin-bottom:6px}
 .name strong {font-size:clamp(19px,1.65vw,30px);letter-spacing:-.05em;white-space:nowrap}
@@ -300,10 +323,9 @@ html:has(.detail[open]) {overflow:hidden}
 .sunset img {width:100%;height:auto}
 .sunset h2 {font-size:6.5rem;line-height:.94;letter-spacing:-.075em}
 .sunset p {margin:24px 0;color:#c2d7c9;font-size:clamp(15px,1.25vw,21px)}
-.sunset .button {background:var(--orange);color:var(--ink)}
-.page .sunset .button:hover {background:var(--paper)}
+.sunset .button {--wash:#ff9d72;background:var(--orange);color:var(--ink)}
 .end,.end nav,.credits,.credits>a {display:flex;align-items:center;gap:24px;justify-content:space-between}
-.end {border-block:1px solid #faf8ef38;padding:36px 0}
+.end {border-block:1px solid #ffffff38;padding:36px 0}
 .end img {width:clamp(170px,16vw,260px);height:auto}
 .end nav {gap:clamp(18px,3vw,58px);font-weight:500}
 .end nav a:hover,.credits a:hover {color:#ff9867}
