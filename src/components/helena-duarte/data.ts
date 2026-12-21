@@ -2,9 +2,9 @@ export const helenaWhatsappNumber = "5500000000000";
 export const helenaWhatsappMessage = "Olá, Helena! Gostaria de conversar sobre um imóvel que combine com o meu momento de vida.";
 export const helenaWhatsappHref = (message = helenaWhatsappMessage) => `https://wa.me/${helenaWhatsappNumber}?text=${encodeURIComponent(message)}`;
 export const helenaNav = [
-    { href: "#imoveis", label: "Imóveis" },
     { href: "#sobre", label: "Sobre Helena" },
-    { href: "#regioes", label: "Onde viver" },
+    { href: "#imoveis", label: "Imóveis" },
+    { href: "#regioes", label: "Bairros" },
     { href: "#processo", label: "Como funciona" },
 ];
 export const properties = [
