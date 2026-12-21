@@ -1,11 +1,4 @@
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Manrope, Plus_Jakarta_Sans } from "next/font/google";
 
-export const havenDisplay = Cormorant_Garamond({
-  subsets: ["latin"], weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  display: "swap", variable: "--font-haven-display",
-});
-export const havenText = DM_Sans({
-  subsets: ["latin"], weight: ["400", "500", "600", "700"],
-  display: "swap", variable: "--font-haven-text",
-});
+export const havenDisplay = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--hn-display" });
+export const havenText = Manrope({ subsets: ["latin"], variable: "--hn-text" });

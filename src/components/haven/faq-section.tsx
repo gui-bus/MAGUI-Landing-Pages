@@ -11,8 +11,8 @@ const faqs = [
 
 export function HavenFaqSection() {
   return (
-    <section id="duvidas" className="hn-faq hn-section">
-      <div><p className="hn-eyebrow">Perguntar faz parte.</p><h2 data-hn-heading>Vamos deixar<br />mais claro?</h2><p data-hn-reveal>Algumas respostas para ajudar você a chegar com mais previsibilidade.</p></div>
+    <section id="duvidas" className="hn-faq hn-wrap">
+      <h2>Dúvidas antes<br /> do corte?</h2>
       <HavenAccordion items={faqs} />
     </section>
   );

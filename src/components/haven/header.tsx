@@ -1,53 +1,53 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { havenImages, havenNav } from "./data";
-import { useScrollHeader } from "../use-scroll-header";
-import { HavenMobileMenu } from "./mobile-menu";
+import { ArrowUpRight, X } from "@phosphor-icons/react";
+import { havenNav } from "./data";
+import { HavenMotionToggle } from "./motion-toggle";
 
 export function HavenHeader() {
-  const [open, setOpen] = useState(false);
-  const [present, setPresent] = useState(false);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
-  const header = useScrollHeader(present);
-
-  useEffect(() => {
-    if (!present) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    panel.current?.querySelector<HTMLElement>("button, a")?.focus({ preventScroll: true });
-    const keydown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-      if (event.key !== "Tab") return;
-      const elements = panel.current?.querySelectorAll<HTMLElement>("button, a[href]");
-      if (!elements?.length) return;
-      const first = elements[0];
-      const last = elements[elements.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    };
-    document.addEventListener("keydown", keydown);
-    return () => {
-      document.body.style.overflow = previous;
-      document.removeEventListener("keydown", keydown);
-      trigger.current?.focus({ preventScroll: true });
-      window.dispatchEvent(new Event("haven:menu-closed"));
-    };
-  }, [present]);
-
+  const menu = useRef<HTMLDialogElement>(null);
+  const close = () => menu.current?.close();
   return (
-    <>
-      <header {...header} className="hn-header">
-        <Link href="#inicio" aria-label="Haven, início" className="hn-logo"><Image src={havenImages.logoBlack} width={1038} height={355} sizes="164px" alt="Haven" /></Link>
-        <span className="hn-header-divider" aria-hidden="true">|</span>
-        <nav className="hn-nav" aria-label="Navegação principal">{havenNav.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}</nav>
-        <Link href="#conversar" className="hn-header-contact"><span>Agendar visita</span><span aria-hidden="true">↗</span></Link>
-        <button ref={trigger} type="button" onClick={() => { setPresent(true); setOpen(true); }} className="hn-menu-toggle" aria-label="Abrir menu" aria-expanded={open} aria-controls="haven-mobile-menu"><span /><span /></button>
-      </header>
-      <HavenMobileMenu open={open} panelRef={panel} onClose={() => setOpen(false)} onExitComplete={() => setPresent(false)} />
-    </>
+    <header className="hn-header">
+      <div className="hn-wrap">
+        <Link href="#inicio"><Image src="/images/haven/haven-light.svg" alt="Haven" width={152} height={39} /></Link>
+        <nav aria-label="Principal">{havenNav.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}</nav>
+        <Link href="#conversar" className="hn-btn hn-glass">Agendar visita <ArrowUpRight /></Link>
+        <button className="hn-round hn-menu" aria-haspopup="dialog" aria-controls="hn-drawer" aria-label="Abrir menu"
+          onClick={() => { menu.current?.showModal(); menu.current?.scrollTo(0, 0); }}>
+          <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
+            <path d="M3 9h18M7 15h14" />
+          </svg>
+        </button>
+      </div>
+      <dialog ref={menu} id="hn-drawer" aria-label="Menu da Haven"
+        onClick={event => { if (event.target === event.currentTarget) close(); }}>
+        <div className="hn-drawer-body">
+          <div className="hn-drawer-top">
+            <button className="hn-round" aria-label="Fechar menu" onClick={close}><X /></button>
+            <Link href="#inicio" onClick={close} aria-label="Haven, início">
+              <Image src="/images/haven/haven-dark.svg" alt="Haven" width={128} height={33} />
+            </Link>
+          </div>
+          <svg className="hn-petals" viewBox="-46 -46 92 92" fill="none" stroke="currentColor" strokeWidth="7.5" strokeLinecap="round" aria-hidden>
+            {[0,60,120,180,240,300].map(angle =>
+              <path key={angle} transform={`rotate(${angle})`} d="M-5 -12C-26 -49 26 -49 5 -12" />
+            )}
+          </svg>
+          <nav aria-label="Menu móvel">{havenNav.map((item, index) => (
+            <Link key={item.href} href={item.href} onClick={close}>
+              <span style={{animationDelay: `${70+index*35}ms`}}>{item.label}</span>
+            </Link>
+          ))}</nav>
+          <div className="hn-drawer-actions">
+            <Link className="hn-btn" href="#conversar" onClick={close}>Planejar minha visita <ArrowUpRight /></Link>
+            <HavenMotionToggle />
+          </div>
+        </div>
+      </dialog>
+    </header>
   );
 }

@@ -37,9 +37,9 @@ export const havenWhatsappHref = `https://wa.me/${havenWhatsappNumber}?text=${en
 
 export const havenNav = [
   { label: "Nosso jeito", href: "#sobre" },
-  { label: "Atendimentos", href: "#atendimentos" },
+  { label: "Serviços", href: "#servicos" },
   { label: "Primeira visita", href: "#primeira-visita" },
-  { label: "O espaço", href: "#espaco" },
+  { label: "O salão", href: "#espaco" },
   { label: "Dúvidas", href: "#duvidas" },
 ];
 

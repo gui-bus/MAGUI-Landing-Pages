@@ -1,22 +1,33 @@
 import "@/components/haven/haven.css";
-import { HavenAnchorNavigation } from "@/components/haven/anchor-navigation";
-import { HavenBrandSection } from "@/components/haven/brand-section";
-import { HavenFaqSection } from "@/components/haven/faq-section";
-import { HavenFirstVisitSection } from "@/components/haven/first-visit-section";
-import { HavenFooter } from "@/components/haven/footer";
-import { havenDisplay, havenText } from "@/components/haven/fonts";
 import { HavenHeader } from "@/components/haven/header";
 import { HavenHeroSection } from "@/components/haven/hero-section";
-import { HavenMotion } from "@/components/haven/motion";
+import { HavenBrandSection } from "@/components/haven/brand-section";
 import { HavenServicesSection } from "@/components/haven/services-section";
-import { HavenVisitSection } from "@/components/haven/visit-section";
+import { HavenSelection, HavenServiceMenu } from "@/components/haven/service-menu";
+import { HavenComfort } from "@/components/haven/comfort-section";
+import { HavenGallery } from "@/components/haven/salon-gallery";
+import { HavenFirstVisitSection } from "@/components/haven/first-visit-section";
+import { HavenFaqSection } from "@/components/haven/faq-section";
+import { HavenVisitPlanner } from "@/components/haven/visit-planner";
+import { HavenFooter } from "@/components/haven/footer";
+import { havenDisplay, havenText } from "@/components/haven/fonts";
 
 export default function HavenLanding() {
   return (
-    <div data-haven-page className={`hn-page ${havenDisplay.variable} ${havenText.variable}`}>
-      <HavenMotion /><HavenAnchorNavigation /><HavenHeader /><HavenHeroSection /><HavenBrandSection />
-      <HavenServicesSection /><HavenFirstVisitSection /><HavenVisitSection />
-      <HavenFaqSection /><HavenFooter />
+    <div id="inicio" data-haven-page className={`hn-page ${havenDisplay.variable} ${havenText.variable}`}>
+      <HavenHeader />
+      <HavenHeroSection />
+      <HavenBrandSection />
+      <HavenSelection>
+        <HavenServiceMenu />
+        <HavenServicesSection />
+        <HavenFirstVisitSection />
+        <HavenComfort />
+        <HavenGallery />
+        <HavenFaqSection />
+        <HavenVisitPlanner />
+      </HavenSelection>
+      <HavenFooter />
     </div>
   );
 }
