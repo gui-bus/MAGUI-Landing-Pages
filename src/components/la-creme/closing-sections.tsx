@@ -29,7 +29,6 @@ export function LaCremeClosingSections() {
                       <motion.div
                         key={item}
                         variants={itemReveal}
-                        whileHover={{ x: 8 }}
                         className="group flex items-center justify-between border-b border-[#2b1714]/10 py-5 text-sm text-[#2b1714]/80 font-medium cursor-default transition-colors duration-300 hover:text-[#2b1714]"
                       >
                         <span className="pr-4 leading-relaxed">{item}</span>
@@ -52,7 +51,7 @@ export function LaCremeClosingSections() {
                       fill
                       quality={74}
                       sizes="(min-width: 1024px) 62vw, 100vw"
-                      className="object-cover transition duration-1000 group-hover:scale-[1.02]"
+                      className="object-cover"
                     />
                   </figure>
                   <figure className="absolute -bottom-12 -left-4 md:-bottom-20 md:left-12 w-[42%] aspect-[3/4] overflow-hidden rounded-[20px] border-8 border-[#F3F3F3] hidden sm:block group pastry-drift">
@@ -62,7 +61,7 @@ export function LaCremeClosingSections() {
                       fill
                       quality={72}
                       sizes="25vw"
-                      className="object-cover transition duration-700 group-hover:scale-[1.05]"
+                      className="object-cover"
                     />
                   </figure>
                 </motion.div>
@@ -93,7 +92,6 @@ export function LaCremeClosingSections() {
                     <motion.div
                       key={item}
                       variants={itemReveal}
-                      whileHover={{ x: 8 }}
                       className="group flex items-baseline justify-between border-b border-[#2b1714]/10 py-6 cursor-default transition-colors duration-300"
                     >
                       <div className="flex items-baseline justify-between w-full gap-6 pr-4">
@@ -169,7 +167,7 @@ export function LaCremeClosingSections() {
                   </p>
 
                   <div className="mt-10 flex flex-col sm:flex-row gap-4 w-full">
-                    <WhatsAppCTA className="w-full" light />
+                    <WhatsAppCTA className="w-full" light hover="Consultar pelo WhatsApp">Ver se a data está livre</WhatsAppCTA>
                   </div>
                 </motion.div>
               </div>

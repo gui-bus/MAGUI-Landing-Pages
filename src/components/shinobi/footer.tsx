@@ -31,7 +31,7 @@ export function ShinobiFooter() {
               />
             </Link>
 
-            <h2 className="mt-10 max-w-3xl text-5xl font-black uppercase leading-[0.9] [font-family:var(--font-shinobi-display)]">
+            <h2 data-sn-heading className="mt-10 max-w-3xl text-5xl font-black uppercase leading-[0.9] [font-family:var(--font-shinobi-display)]">
               Energia não é barulho.
             </h2>
             <p className="mt-6 max-w-2xl text-base leading-8 text-white/56">

@@ -36,7 +36,7 @@ export function LaCremeProductsSection() {
 
             <motion.div className="overflow-hidden" variants={itemReveal}>
               <div
-                className="sweet-carousel flex w-max gap-6 hover:[animation-play-state:paused] cursor-pointer"
+                className="sweet-carousel flex w-max gap-6 hover:[animation-play-state:paused]"
                 style={{ animation: "pastry-carousel 42s linear infinite" }}
               >
                 {[...sweets, ...sweets].map((item, index) => (
@@ -50,16 +50,16 @@ export function LaCremeProductsSection() {
                       delay: (index % sweets.length) * 0.03,
                       ease,
                     }}
-                    className="w-82.5 shrink-0 overflow-hidden rounded-none bg-white md:w-96"
+                    className="lc-card w-82.5 shrink-0 overflow-hidden rounded-none bg-white md:w-96"
                   >
-                    <div className="relative h-90">
+                    <div className="relative overflow-hidden h-90">
                       <Image
                         src={item.image}
                         alt={item.title}
                         fill
                         quality={72}
                         sizes="390px"
-                        className="object-cover transition duration-700 hover:scale-[1.04]"
+                        className="object-cover"
                       />
                     </div>
                     <figcaption className="p-6">

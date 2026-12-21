@@ -92,7 +92,7 @@ export default async function ProjectPage(props: PageProps) {
       {previousEntry && nextEntry ? (
         <nav
           aria-label="Navegação entre projetos"
-          className="fixed inset-x-0 bottom-8 z-80 flex justify-center px-4"
+          className="fixed bottom-8 left-1/2 z-80 w-fit -translate-x-1/2"
         >
           <div className="flex w-fit items-center gap-1 rounded-lg border border-black/10 bg-white px-3 py-2 shadow-sm">
             <Link

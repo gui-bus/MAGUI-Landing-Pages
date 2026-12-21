@@ -5,6 +5,50 @@ import { ease } from "./motion";
 export function LaCremePageStyles() {
   return (
 <style>{`
+        .lc-label {
+          display: inline-grid;
+          vertical-align: middle;
+        }
+        .lc-label > [aria-hidden] {
+          grid-area: 1 / 1;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-wrap: wrap;
+          column-gap: .3em;
+        }
+        .lc-word { overflow: hidden; }
+        .lc-word > span { display: block; }
+        .lc-label > :last-child .lc-word > span { transform: translateY(100%); }
+        .la-creme a:is(:hover, :focus-visible) .lc-word > span {
+          transform: translateY(-100%);
+        }
+        .la-creme a:is(:hover, :focus-visible) .lc-label > :last-child .lc-word > span {
+          transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          .lc-word > span, .lc-label + svg {
+            transition: transform .42s cubic-bezier(.22,.75,.2,1);
+          }
+          .la-creme a:not(footer a):is(:hover, :focus-visible) .lc-label + svg {
+            transform: rotate(12deg) scale(1.12);
+          }
+          .la-creme a:is(:hover, :focus-visible) .lc-label + .lc-arrow {
+            transform: translateX(4px);
+          }
+          .la-creme a:is(:hover, :focus-visible) .lc-label + .lc-arrow-up {
+            transform: translate(3px,-3px);
+          }
+        }
+
+        .la-creme footer nav a:hover { text-decoration: underline; }
+        .la-creme ~ .fixed a[href*="wa.me"] { translate: none; }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .la-creme .lc-card img { transition: scale .65s ease-out; }
+          .la-creme .lc-card:is(:hover, :focus-within) img { scale: 1.03; }
+        }
+
         @keyframes pastry-marquee {
           from { transform: translateX(0); }
           to { transform: translateX(-50%); }

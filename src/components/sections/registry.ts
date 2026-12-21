@@ -111,7 +111,7 @@ export const sections: SectionEntry[] = [
       "Landing page do Nacho Libre com tacos, burritos, nachos, drinks, rodízio e uma experiência digital vibrante para restaurante mexicano.",
     goal: "Transformar cardápio, atendimento e atmosfera em uma experiência digital vibrante.",
     tags: ["Cardápio", "Pedidos", "Experiência de marca"],
-    visible: true,
+    visible: false,
     component: Landing02NachoLibre,
   },
   {
@@ -225,7 +225,7 @@ export const sections: SectionEntry[] = [
       "Landing page da BITES para salgados premium, com comfort food, visual apetitoso e proposta moderna focada em delivery e marca.",
     goal: "Transformar clássicos fritos em uma experiência moderna, crocante e desejável.",
     tags: ["Comfort food", "Delivery", "Marca premium"],
-    visible: true,
+    visible: false,
     component: BitesLanding,
   },
   {
@@ -318,7 +318,7 @@ export const sections: SectionEntry[] = [
       "Landing page da Dragon Tattoo para estúdio premium de tatuagem oriental e japonesa autoral, com foco em exclusividade e consultas qualificadas.",
     goal: "Comunicar exclusividade, tradicao oriental e excelencia tecnica para gerar consultas qualificadas.",
     tags: ["Tatuagem oriental", "Arte japonesa", "Projetos autorais"],
-    visible: true,
+    visible: false,
     component: DragonTattooLanding,
   },
   {
@@ -390,7 +390,7 @@ export const sections: SectionEntry[] = [
       "Landing page da Flora para um garden center premium, com foco em plantas ornamentais, espécies tropicais, vasos, arquitetura verde e bem-estar.",
     goal: "Inspirar ambientes vivos e sofisticados através de plantas, curadoria e experiências de cultivo.",
     tags: ["Plantas ornamentais", "Garden center", "Decoração natural"],
-    visible: true,
+    visible: false,
     component: FloraLanding,
   },
   {

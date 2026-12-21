@@ -100,13 +100,17 @@ export default async function Home(props: HomePageProps) {
     }));
 
   const priorityPortfolioOrder = [
-    "aurora",
-    "lucas-martins",
     "helena-duarte",
-    "sayeg-beauty-studio",
     "vitta",
+    "lucas-martins",
+    "sayeg-beauty-studio",
+    "aurora",
     "haven",
-    "flora",
+    "la-creme",
+    "shinobi",
+    "flow",
+    "kroma",
+    "step",
   ];
   const otherPortfolioProjects = portfolioProjects
     .filter((project) => !(project.slug in featuredCoverBySlug))

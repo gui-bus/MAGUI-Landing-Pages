@@ -80,6 +80,7 @@ export function ShinobiHeroBannerSection() {
       <div className="absolute inset-x-0 bottom-0 z-20 h-96 bg-linear-to-t from-black via-black/80 to-transparent" />
 
       <Image
+        data-sn-symbol
         src="/images/shinobi/logo-icon.webp"
         alt=""
         width={420}
@@ -98,12 +99,12 @@ export function ShinobiHeroBannerSection() {
             <span className="text-neutral-400">O samurai acorda.</span>
           </h1>
 
-          <p className="mt-8 max-w-xl text-base leading-relaxed text-neutral-400 md:text-lg">
+          <p data-sn-hero-copy className="mt-8 max-w-xl text-base leading-relaxed text-neutral-400 md:text-lg">
             SHINOBI transforma o instante em ritual: energia intensa, presença
             escura e uma fórmula milimetricamente desenhada para foco absoluto.
           </p>
 
-          <div className="mt-10 flex flex-wrap gap-4">
+          <div data-sn-hero-actions className="mt-10 flex flex-wrap gap-4">
             <Link
               href="#sabores"
               className="btn-clip-glass-fill group/btn relative inline-flex items-center gap-3 border border-white/20 bg-black/20 backdrop-blur-md px-8 py-4 text-xs font-bold uppercase tracking-wider text-white transition-all duration-300 [font-family:var(--font-shinobi-display)] hover:border-white"
@@ -129,7 +130,7 @@ export function ShinobiHeroBannerSection() {
           </div>
         </div>
 
-        <div className="mt-8 flex gap-12">
+        <div data-sn-metrics className="mt-8 flex gap-12">
           {[
             ["06", "sabores complexos"],
             ["100%", "modo shinobi"],

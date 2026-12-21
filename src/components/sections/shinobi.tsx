@@ -1,3 +1,4 @@
+import { ShinobiMotion } from "@/components/shinobi/motion";
 import { ShinobiFlavorsSection } from "@/components/shinobi/flavors-section";
 import { ShinobiFooter } from "@/components/shinobi/footer";
 import { shinobiDisplay, shinobiText } from "@/components/shinobi/fonts";
@@ -9,9 +10,10 @@ import { ShinobiManifestoSection } from "../shinobi/manifest-section";
 
 export default function Landing21Shinobi() {
   return (
-    <main
+    <main data-shinobi-page
       className={`${shinobiDisplay.variable} ${shinobiText.variable} overflow-x-hidden bg-[#0A0A0A] text-white [font-family:var(--font-shinobi-text)]`}
     >
+      <ShinobiMotion />
       <div className="relative">
         <ShinobiHeader />
         <ShinobiHeroBannerSection />

@@ -1,5 +1,6 @@
 "use client";
 
+import { ButtonLabel } from "./actions";
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence } from "framer-motion";
@@ -60,15 +61,15 @@ export function LaCremeHeader() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Instagram
+            <ButtonLabel hover="Abrir Instagram">Instagram</ButtonLabel>
           </Link>
           <Link
             href={whatsapp}
-            className="inline-flex items-center gap-3 rounded-full bg-[#2b1714] px-5 py-3 text-sm font-semibold text-white shadow-[0_16px_38px_rgba(43,23,20,0.18)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#9d2d40] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0094C8] focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-3 rounded-full bg-[#2b1714] hover:bg-[#843044] px-5 py-3 text-sm font-semibold text-white shadow-[0_16px_38px_rgba(43,23,20,0.18)] transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0094C8] focus-visible:ring-offset-2"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Encomendar
+            <ButtonLabel hover="Pedir agora">Encomendar</ButtonLabel>
             <ShoppingBagIcon size={16} aria-hidden="true" />
           </Link>
         </div>
@@ -186,9 +187,9 @@ export function LaCremeHeader() {
                   onClick={closeMenu}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-3 rounded-full bg-[#2b1714] px-6 py-4 text-sm font-semibold text-white transition duration-300 hover:bg-[#9d2d40] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0094C8] focus-visible:ring-offset-2"
+                  className="inline-flex items-center justify-center gap-3 rounded-full bg-[#2b1714] hover:bg-[#843044] px-6 py-4 text-sm font-semibold text-white transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0094C8] focus-visible:ring-offset-2"
                 >
-                  Pedir no WhatsApp
+                  <ButtonLabel hover="Falar com o ateliê">Pedir pelo WhatsApp</ButtonLabel>
                   <ShoppingBag size={16} aria-hidden="true" />
                 </Link>
                 <Link
@@ -198,7 +199,7 @@ export function LaCremeHeader() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center rounded-full border border-[#2b1714]/12 px-6 py-4 text-xs font-bold uppercase tracking-[0.18em] text-[#2b1714] transition duration-300 hover:border-[#9d2d40] hover:text-[#9d2d40] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0094C8] focus-visible:ring-offset-2"
                 >
-                  Instagram
+                  <ButtonLabel hover="Abrir Instagram">Instagram</ButtonLabel>
                 </Link>
               </div>
             </motion.div>

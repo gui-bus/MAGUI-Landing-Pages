@@ -1,5 +1,6 @@
 "use client";
 
+import { ButtonLabel } from "./actions";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -41,8 +42,7 @@ export function LaCremeShowcaseSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.28 }}
                   transition={{ duration: 0.5, delay: index * 0.06, ease }}
-                  whileHover={{ y: -6, transition: { duration: 0.35, ease } }}
-                  className="group overflow-hidden rounded-none bg-white shadow-[0_24px_80px_rgba(43,23,20,0.07)]"
+                  className="lc-card group overflow-hidden rounded-none bg-white shadow-[0_24px_80px_rgba(43,23,20,0.07)]"
                 >
                   <div className="relative h-82.5 overflow-hidden">
                     <Image
@@ -51,7 +51,7 @@ export function LaCremeShowcaseSection() {
                       fill
                       quality={74}
                       sizes="(min-width: 768px) 31vw, 100vw"
-                      className="object-cover transition duration-700 group-hover:scale-105"
+                      className="object-cover"
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-[#2b1714]/58 via-transparent to-transparent" />
                   </div>
@@ -63,18 +63,18 @@ export function LaCremeShowcaseSection() {
                     <p className="mt-5 text-sm leading-7 text-black/50">
                       {item.detail}
                     </p>
-                    <div className="mt-10 flex items-center justify-between gap-4 border-t border-[#2b1714]/10 pt-6">
+                    <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#2b1714]/10 pt-6">
                       <p className="text-4xl font-semibold text-[#9d2d40]">
                         {item.price}
                       </p>
                       <Link
                         href={whatsapp}
-                        className="group/button inline-flex items-center gap-2 rounded-full bg-[#2b1714] px-4 py-3 text-xs font-semibold text-white transition duration-300 hover:bg-[#9d2d40]"
+                        className="group/button inline-flex items-center gap-2 rounded-full bg-[#2b1714] hover:bg-[#843044] px-4 py-3 text-xs font-semibold text-white transition duration-300 "
                       >
-                        Encomendar
+                        <ButtonLabel hover="Quero essa!">Encomendar</ButtonLabel>
                         <ArrowRightIcon
                           size={15}
-                          className="transition duration-300 group-hover/button:translate-x-1"
+                          className="lc-arrow"
                         />
                       </Link>
                     </div>

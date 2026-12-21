@@ -3,11 +3,15 @@
 import { ArrowUpRight, List, X } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+
+const MenuLink = motion.create(Link);
+
 import { shinobiBrand, shinobiWhatsappHref } from "./data";
 
 const shinobiHeaderNav = [
-  { label: "Inicio", href: "#inicio" },
+  { label: "Início", href: "#inicio" },
   { label: "Sabores", href: "#sabores" },
   { label: "Pedido", href: "#pedido" },
 ];
@@ -15,6 +19,28 @@ const shinobiHeaderNav = [
 export function ShinobiHeader() {
   const [isOpen, setIsOpen] = useState(false);
 
+  const reduced = useReducedMotion();
+  const panel = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!isOpen) return;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    panel.current?.querySelector<HTMLElement>("button")?.focus();
+    const keydown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+      if (event.key !== "Tab") return;
+      const items = panel.current?.querySelectorAll<HTMLElement>("a[href],button");
+      if (!items?.length) return;
+      const first = items[0]; const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    const media = window.matchMedia("(min-width:1024px)");
+    const resize = () => { if (media.matches) setIsOpen(false); };
+    document.addEventListener("keydown", keydown); media.addEventListener("change", resize);
+    return () => { document.body.style.overflow = overflow; document.removeEventListener("keydown", keydown); media.removeEventListener("change", resize); toggle.current?.focus(); };
+  }, [isOpen]);
   const closeMenu = () => setIsOpen(false);
 
   return (
@@ -63,6 +89,8 @@ export function ShinobiHeader() {
 
         <button
           type="button"
+          ref={toggle}
+          aria-controls="shinobi-mobile-menu"
           aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
           aria-expanded={isOpen}
           onClick={() => setIsOpen((current) => !current)}
@@ -72,12 +100,15 @@ export function ShinobiHeader() {
         </button>
       </div>
 
-      <div
+      <motion.div
+        ref={panel} id="shinobi-mobile-menu" role="dialog" aria-modal="true" aria-label="Menu de navegação" inert={!isOpen}
+        initial={false} animate={isOpen ? "open" : "closed"}
+        variants={{ open: { opacity: 1, y: 0, transition: { duration: reduced ? 0 : 0.55, ease: [0.22,1,0.36,1], staggerChildren: 0.075, delayChildren: 0.08 } }, closed: { opacity: 0, y: -10, transition: { duration: reduced ? 0 : 0.3 } } }}
         aria-hidden={!isOpen}
-        className={`fixed inset-0 z-50 bg-black transition duration-300 lg:hidden ${
+        className={`fixed inset-0 z-50 bg-black overflow-y-auto lg:hidden ${
           isOpen
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none opacity-0"
+            ? "pointer-events-auto"
+            : "pointer-events-none"
         }`}
       >
         <div className="flex min-h-full flex-col bg-[#050302] text-white">
@@ -116,7 +147,8 @@ export function ShinobiHeader() {
 
           <nav className="grid flex-1 content-center px-5">
             {shinobiHeaderNav.map((item, index) => (
-              <Link
+              <MenuLink
+                variants={{ open: { opacity: 1, y: 0, transition: { duration: reduced ? 0 : 0.6, ease: [0.22,1,0.36,1] } }, closed: { opacity: 0, y: 16 } }}
                 key={item.href}
                 href={item.href}
                 onClick={closeMenu}
@@ -133,7 +165,7 @@ export function ShinobiHeader() {
                   weight="bold"
                   className="text-white/36 transition group-hover:text-[#5D9601]"
                 />
-              </Link>
+              </MenuLink>
             ))}
           </nav>
 
@@ -153,7 +185,7 @@ export function ShinobiHeader() {
             </Link>
           </div>
         </div>
-      </div>
+      </motion.div>
     </header>
   );
 }

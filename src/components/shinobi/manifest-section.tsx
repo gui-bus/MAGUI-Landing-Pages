@@ -47,7 +47,7 @@ export function ShinobiManifestoSection() {
           <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-neutral-400 [font-family:var(--font-shinobi-display)]">
             nosso manifesto
           </p>
-          <h2 className="mt-4 text-4xl font-extrabold uppercase tracking-tight leading-[0.9] [font-family:var(--font-shinobi-display)] sm:text-5xl md:text-6xl">
+          <h2 data-sn-heading className="mt-4 text-4xl font-extrabold uppercase tracking-tight leading-[0.9] [font-family:var(--font-shinobi-display)] sm:text-5xl md:text-6xl">
             Energia não é barulho. <br />
             <span className="text-neutral-500">Energia é silêncio.</span>
           </h2>

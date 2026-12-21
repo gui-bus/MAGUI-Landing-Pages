@@ -1,5 +1,7 @@
 "use client";
 
+import { ShinobiDialog } from "./dialog";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, WhatsappLogo, X } from "@phosphor-icons/react";
@@ -96,12 +98,12 @@ export function ShinobiOrderSection() {
         <div className="relative grid gap-8 lg:grid-cols-[0.42fr_0.58fr] lg:items-stretch">
 
 
-          <div className="animate-reveal-up flex flex-col justify-between  bg-neutral-950/40 p-8 md:p-12">
+          <div data-sn-reveal className="animate-reveal-up flex flex-col justify-between  bg-neutral-950/40 p-8 md:p-12">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-neutral-500 [font-family:var(--font-shinobi-display)]">
                 pedido rápido
               </p>
-              <h2 className="mt-6 text-4xl font-extrabold uppercase leading-[0.95] [font-family:var(--font-shinobi-display)] md:text-5xl lg:text-6xl">
+              <h2 data-sn-heading className="mt-6 text-4xl font-extrabold uppercase leading-[0.95] [font-family:var(--font-shinobi-display)] md:text-5xl lg:text-6xl">
                 Escolha seu sabor. Peça por lata.
               </h2>
               <p className="mt-8 max-w-lg text-base leading-relaxed text-neutral-400">
@@ -141,13 +143,13 @@ export function ShinobiOrderSection() {
             </div>
           </div>
 
-          <article className="animate-reveal-down group relative min-h-[520px] overflow-hidden bg-neutral-950">
+          <article data-sn-kit data-sn-reveal className="animate-reveal-down group relative min-h-[520px] overflow-hidden bg-neutral-950">
             <Image
               src="/images/shinobi/degustacao.webp"
               alt="Kit degustação SHINOBI com sabores variados"
               fill
               sizes="(min-width: 1024px) 60vw, 100vw"
-              className="object-cover transition-all duration-1000 ease-out group-hover:scale-103 group-hover:opacity-80"
+              className="object-cover"
             />
             <div className="absolute inset-0 bg-linear-to-r from-black/90 via-black/40 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-black to-transparent" />
@@ -210,6 +212,7 @@ export function ShinobiOrderSection() {
         <div className="relative mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {shinobiFlavors.map((flavor, index) => (
             <article
+              data-sn-product
               key={flavor.slug}
               className="animate-reveal-center group relative overflow-hidden border border-neutral-800 bg-neutral-950/40 transition-all duration-300 hover:border-neutral-600 hover:bg-neutral-950"
               style={{ animationDelay: `${index * 100}ms`, animationFillMode: 'both' }}
@@ -220,7 +223,7 @@ export function ShinobiOrderSection() {
                   alt={`Lata SHINOBI sabor ${flavor.name}`}
                   fill
                   sizes="(min-width: 1280px) 30vw, (min-width: 768px) 50vw, 100vw"
-                  className="object-cover opacity-75 transition-all duration-700 ease-out group-hover:scale-103 group-hover:opacity-100"
+                  className="object-cover opacity-75"
                 />
                 <div className="absolute inset-0 bg-linear-to-b from-black/10 via-transparent to-black/80" />
 
@@ -286,20 +289,8 @@ export function ShinobiOrderSection() {
       </div>
 
 
-      {activeLabelFlavor ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="shinobi-label-gallery-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
-        >
-          <button
-            type="button"
-            aria-label="Fechar tabela nutricional"
-            onClick={() => setActiveLabelIndex(null)}
-            className="absolute inset-0 cursor-zoom-out"
-          />
-
+      <ShinobiDialog open={Boolean(activeLabelFlavor)} onClose={() => setActiveLabelIndex(null)} labelledBy="shinobi-label-gallery-title">
+        {activeLabelFlavor ? (
           <div className="relative z-10 flex h-[90svh] w-full max-w-5xl flex-col overflow-hidden border border-neutral-800 bg-black shadow-[0_30px_120px_rgba(0,0,0,1)]">
             <div className="flex items-center justify-between gap-4 border-b border-neutral-800 px-5 py-5 md:px-8">
               <div>
@@ -342,8 +333,8 @@ export function ShinobiOrderSection() {
               <span>Clique fora da imagem ou no X para fechar.</span>
             </div>
           </div>
-        </div>
-      ) : null}
+        ) : null}
+      </ShinobiDialog>
     </section>
   );
 }

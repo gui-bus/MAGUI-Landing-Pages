@@ -3,7 +3,7 @@
 import { CakeIcon, ClockIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
-import { CTA, WhatsAppCTA } from "./actions";
+import { ButtonLabel, CTA, WhatsAppCTA } from "./actions";
 import { heroBadges, images, whatsapp } from "./data";
 import { ease, motion } from "./motion";
 
@@ -63,7 +63,7 @@ export function LaCremeHeroSection() {
                 initial={{ opacity: 0, y: 18, rotate: 1 }}
                 animate={{ opacity: 1, y: 0, rotate: 0 }}
                 transition={{ duration: 0.8, delay: 0.18, ease }}
-                className="hidden border border-white/14 bg-[#F3F3F3] p-5 text-[#2b1714] shadow-[0_28px_80px_rgba(0,0,0,0.22)] lg:block scale-80"
+                className="lc-card hidden border border-white/14 bg-[#F3F3F3] p-5 text-[#2b1714] shadow-[0_28px_80px_rgba(0,0,0,0.22)] lg:block scale-80"
                 style={{ animation: "pastry-float 7s ease-in-out infinite" }}
               >
                 <div className="relative aspect-4/5 overflow-hidden">
@@ -102,8 +102,8 @@ export function LaCremeHeroSection() {
                 className="max-w-2xl lg:col-span-7 xl:col-span-6"
               >
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                  <CTA light>Ver menu de encomendas</CTA>
-                  <WhatsAppCTA light />
+                  <CTA light href="#menu" hover="Escolher meus doces">Ver cardápio</CTA>
+                  <WhatsAppCTA light hover="Falar com o ateliê">Pedir pelo WhatsApp</WhatsAppCTA>
                 </div>
 
                 <div className="mt-12 grid max-w-xl grid-cols-3 border-y border-white/15 py-5">
@@ -165,10 +165,10 @@ export function LaCremeHeroSection() {
               </p>
               <Link
                 href={whatsapp}
-                className="inline-flex items-center gap-3 self-start text-[10px] font-bold uppercase tracking-[0.25em] text-white transition-colors hover: sm:self-auto"
+                className="inline-flex items-center gap-3 self-start text-[10px] font-bold uppercase tracking-[0.25em] text-white transition-colors sm:self-auto"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-[#25d366] animate-pulse" />
-                reservar sua data via whatsapp
+                <ButtonLabel hover="Perguntar pelo WhatsApp">Consultar datas livres</ButtonLabel>
               </Link>
             </motion.div>
           </div>

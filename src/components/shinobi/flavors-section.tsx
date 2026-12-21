@@ -1,7 +1,9 @@
 "use client";
 
-import { ArrowRight } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "framer-motion";
+import { ShinobiDialog } from "./dialog";
+
+import { ArrowLeft, ArrowRight } from "@phosphor-icons/react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ShinobiFlavor, shinobiFlavors } from "./data";
@@ -14,6 +16,8 @@ type ShinobiFlavorsSectionProps = {
 export function ShinobiFlavorsSection({
   onFlavorChange,
 }: ShinobiFlavorsSectionProps) {
+  const reducedMotion = useReducedMotion();
+  const [paused, setPaused] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [nutritionFlavor, setNutritionFlavor] =
     useState<ShinobiFlavor | null>(null);
@@ -21,20 +25,23 @@ export function ShinobiFlavorsSection({
   const activeFlavor = shinobiFlavors[activeIndex];
 
   useEffect(() => {
+    if (reducedMotion || paused || nutritionFlavor) return;
     const interval = setInterval(() => {
       setActiveIndex((current) => {
         const nextIndex = (current + 1) % shinobiFlavors.length;
         onFlavorChange?.(shinobiFlavors[nextIndex]);
         return nextIndex;
       });
-    }, 4200);
+    }, 6500);
 
     return () => clearInterval(interval);
-  }, [onFlavorChange]);
+  }, [onFlavorChange, reducedMotion, paused, nutritionFlavor]);
 
   return (
     <section
       id="sabores"
+      onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }}
       className="relative overflow-hidden bg-black text-white"
     >
       <style dangerouslySetInnerHTML={{ __html: `
@@ -67,22 +74,20 @@ export function ShinobiFlavorsSection({
         }
       `}} />
 
-      <Image
-        key={activeFlavor.fundo}
-        src={activeFlavor.fundo}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover transition-all duration-700"
-      />
+      <AnimatePresence initial={false}>
+        <motion.div key={activeFlavor.fundo} className="absolute inset-0"
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          transition={{ duration: reducedMotion ? 0 : 1.1, ease: "easeInOut" }}>
+          <Image src={activeFlavor.fundo} alt="" fill sizes="100vw" className="object-cover" />
+        </motion.div>
+      </AnimatePresence>
 
       <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/40 to-transparent" />
       <div className="absolute inset-0 bg-linear-to-t from-black via-transparent to-black/50" />
 
       <div className="relative z-10 mx-auto max-w-[1540px] items-center gap-10 px-5 py-24 md:px-8 lg:px-10">
 
-        <h2 className="text-5xl font-extrabold uppercase tracking-tight leading-[0.9] [font-family:var(--font-shinobi-display)] sm:text-7xl md:text-8xl lg:text-[100px]">
+        <h2 data-sn-heading className="text-5xl font-extrabold uppercase tracking-tight leading-[0.9] [font-family:var(--font-shinobi-display)] sm:text-7xl md:text-8xl lg:text-[100px]">
           Seis sabores. <br />
           <span className="text-neutral-500">Um só destino.</span>
         </h2>
@@ -121,15 +126,20 @@ export function ShinobiFlavorsSection({
         </div>
 
 
+        <div className="mt-8 flex items-center gap-5" aria-label="Selecionar sabor">
+          <button type="button" aria-label="Sabor anterior" className="grid size-11 place-items-center border border-white/25 transition-colors hover:bg-white/10" onClick={() => { const next = (activeIndex + shinobiFlavors.length - 1) % shinobiFlavors.length; setActiveIndex(next); onFlavorChange?.(shinobiFlavors[next]); }}><ArrowLeft size={18} /></button>
+          <span className="min-w-40 text-center text-xs uppercase tracking-wider" aria-live="polite">{activeFlavor.name}</span>
+          <button type="button" aria-label="Próximo sabor" className="grid size-11 place-items-center border border-white/25 transition-colors hover:bg-white/10" onClick={() => { const next = (activeIndex + 1) % shinobiFlavors.length; setActiveIndex(next); onFlavorChange?.(shinobiFlavors[next]); }}><ArrowRight size={18} /></button>
+        </div>
         <div className="relative z-20 h-[760px] w-full overflow-hidden">
           <AnimatePresence initial={false}>
             <motion.div
               key={activeFlavor.slug}
-              initial={{ opacity: 0, x: "-115%", rotate: -10, scale: 0.9 }}
-              animate={{ opacity: 1, x: "0%", rotate: 0, scale: 1 }}
-              exit={{ opacity: 0, x: "115%", rotate: 10, scale: 0.9 }}
+              initial={{ opacity: 0, x: reducedMotion ? 0 : -50, rotate: reducedMotion ? 0 : -3 }}
+              animate={{ opacity: 1, x: 0, rotate: 0 }}
+              exit={{ opacity: 0, x: reducedMotion ? 0 : 50, rotate: reducedMotion ? 0 : 3 }}
               transition={{
-                duration: 0.95,
+                duration: reducedMotion ? 0 : 0.85,
                 ease: [0.16, 1, 0.3, 1],
               }}
               className="absolute inset-0"
@@ -148,20 +158,8 @@ export function ShinobiFlavorsSection({
       </div>
 
 
-      {nutritionFlavor ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="shinobi-nutrition-title"
-          className="fixed inset-0 z-50 grid place-items-center bg-black/90 p-4 backdrop-blur-md"
-        >
-          <button
-            type="button"
-            aria-label="Fechar tabela nutricional"
-            onClick={() => setNutritionFlavor(null)}
-            className="absolute inset-0 cursor-default"
-          />
-
+      <ShinobiDialog open={Boolean(nutritionFlavor)} onClose={() => setNutritionFlavor(null)} labelledBy="shinobi-nutrition-title">
+        {nutritionFlavor ? (
           <div className="relative z-10 grid max-h-[92svh] w-full max-w-5xl overflow-hidden border border-neutral-800 bg-black shadow-[0_30px_120px_rgba(0,0,0,1)] lg:grid-cols-[0.36fr_0.64fr]">
             <div className="flex flex-col justify-between p-6  lg:p-8">
               <div>
@@ -200,8 +198,8 @@ export function ShinobiFlavorsSection({
               </div>
             </div>
           </div>
-        </div>
-      ) : null}
+        ) : null}
+      </ShinobiDialog>
     </section>
   );
 }

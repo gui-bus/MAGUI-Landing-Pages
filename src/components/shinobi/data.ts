@@ -12,7 +12,7 @@ export type ShinobiFlavor = {
 
 export const shinobiBrand = {
   logo: "/images/shinobi/logo.webp",
-  icon: "/images/shinobi/logo_icon.webp",
+  icon: "/images/shinobi/logo-icon.webp",
 };
 
 export const shinobiWhatsappHref =

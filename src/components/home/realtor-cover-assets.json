@@ -1,0 +1,15 @@
+{
+  "tool": "ImageGen built-in edit",
+  "assets": [
+    {
+      "slug": "lucas-martins",
+      "source": "C:/Users/guilh/.codex/generated_images/01a2426c-ee68-75d0-a0ff-7f4b40f57270/exec-203df4d1-a064-482d-b696-7c5278d6587b.png",
+      "prompt": "Edit this existing professional realtor portrait into a tall vertical portfolio photograph, aspect ratio 1:2. Preserve exactly the same man in the navy shirt: same identity, facial features, expression, hairstyle, clothing and natural lighting. Recompose by extending the existing interior ABOVE the subject. The entire upper 30 percent of the output must contain ONLY attractive softly lit interior architecture/background, without any part of a person's head. Place the TOP OF THE HAIR at 34 percent of image height, and face between 36 and 53 percent height, centered horizontally; lower body may be cropped at thighs. This empty upper third is essential for a large white website logo to be overlaid later. Extend the natural room background seamlessly with window frames and subdued walls, slightly darker neutral tones in the top for white logo contrast. Keep the subject large and recognizable, authentic editorial real estate photography. No text, no logo, no watermark, no distortion, no other people."
+    },
+    {
+      "slug": "helena-duarte",
+      "source": "C:/Users/guilh/.codex/generated_images/01a2426c-ee68-75d0-a0ff-7f4b40f57270/exec-b6430b52-bb3e-4cd4-b53b-4fc9b78106a8.png",
+      "prompt": "Edit this existing professional realtor portrait into a tall vertical portfolio photograph, aspect ratio 1:2. Preserve exactly the same woman in the charcoal suit: same identity, facial features, expression, hairstyle, clothing and natural lighting. Recompose by extending the existing interior ABOVE the subject. The entire upper 30 percent of the output must contain ONLY attractive softly lit interior architecture/background, without any part of a person's head. Place the TOP OF THE HAIR at 34 percent of image height, and face between 36 and 53 percent height, centered horizontally; lower body may be cropped at thighs. This empty upper third is essential for a large white website logo to be overlaid later. Extend the natural room background seamlessly with window frames and subdued walls, slightly darker neutral tones in the top for white logo contrast. Keep the subject large and recognizable, authentic editorial real estate photography. No text, no logo, no watermark, no distortion, no other people."
+    }
+  ]
+}

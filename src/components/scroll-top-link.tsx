@@ -40,7 +40,7 @@ export function ScrollTopLink({
   }
 
   return (
-    <Link href={`#${targetId}`} onClick={handleClick} {...props}>
+    <Link href={`#${targetId}`} onClick={handleClick} {...props} data-scroll-top-link>
       {children}
     </Link>
   );

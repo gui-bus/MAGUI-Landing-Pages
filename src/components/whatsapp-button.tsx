@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { WhatsappLogoIcon } from "@phosphor-icons/react/ssr";
 
 type WhatsappButtonProps = {
@@ -13,8 +17,26 @@ export function buildWhatsappHref(phoneNumber: string, message: string) {
 }
 
 export function WhatsappButton({ phoneNumber, message }: WhatsappButtonProps) {
+  const pathname = usePathname();
+  const [footerVisible, setFooterVisible] = useState(false);
+  useEffect(() => {
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      });
+      setFooterVisible(visible.size > 0);
+    });
+    document.querySelectorAll("[data-scroll-top-link]").forEach((link) => observer.observe(link));
+    return () => observer.disconnect();
+  }, [pathname]);
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-5 z-70 mx-auto flex w-full max-w-440 justify-end px-5 md:bottom-7 md:px-7">
+    <div
+      data-whatsapp-float
+      className="pointer-events-none fixed inset-x-0 bottom-5 z-70 mx-auto flex w-full max-w-440 justify-end px-5 transition-[bottom] duration-300 motion-reduce:transition-none md:bottom-7 md:px-7"
+      style={footerVisible ? { bottom: "calc(7rem + env(safe-area-inset-bottom, 0px))" } : undefined}
+    >
       <Link
         href={buildWhatsappHref(phoneNumber, message)}
         target="_blank"

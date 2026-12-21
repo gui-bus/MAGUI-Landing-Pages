@@ -1,7 +1,9 @@
 "use client";
 
+import { ButtonLabel } from "./actions";
 import Image from "next/image";
-import { images, nav } from "./data";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
+import { images, nav, whatsapp } from "./data";
 import { logoFont, maguiFont } from "./fonts";
 import {
   imageReveal,
@@ -58,12 +60,11 @@ export function LaCremeFooter() {
             images.embalagem_doce,
             images.embalagem_docinhos,
             images.embalagem_sobremesa,
-          ].map((img, index) => (
+          ].map((img) => (
             <motion.div
               key={img}
               variants={imageReveal}
-              whileHover={{ y: -10, rotate: index % 2 === 0 ? -1 : 1 }}
-              className="relative aspect-[3/4] w-full overflow-hidden bg-[#2b1714]/5 transition-all duration-500 hover:opacity-90"
+              className="relative aspect-[3/4] w-full overflow-hidden bg-[#2b1714]/5"
             >
               <Image
                 src={img}
@@ -71,140 +72,104 @@ export function LaCremeFooter() {
                 fill
                 quality={72}
                 sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 45vw"
-                className="object-cover transition-transform duration-700 ease-out hover:scale-103"
+                className="object-cover"
               />
             </motion.div>
           ))}
         </div>
       </motion.div>
 
-      <div className="border-t border-[#2b1714]/10 bg-[#2b1714] text-white">
-        <motion.div
-          className="mx-auto grid max-w-[1540px] gap-12 px-5 py-16 md:px-8 lg:grid-cols-[0.40fr_0.22fr_0.19fr_0.19fr] lg:px-10 lg:py-20"
-          variants={staggerReveal}
-        >
-          <motion.div
-            className="flex flex-col justify-between"
-            variants={itemReveal}
-          >
-            <div>
-              <span
-                className={`${logoFont.className} text-4xl font-normal leading-none tracking-tight text-[#ffd8df]`}
-              >
-                La Crème
-              </span>
-              <p className="mt-4 max-w-xs text-xs leading-relaxed">
-                Ateliê de confeitaria artesanal especializado em bolos festivos,
-                doces finos e sobremesas autorais para celebrações.
-              </p>
-            </div>
-            <p className="mt-8 hidden text-[10px]  lg:block">
-              © {new Date().getFullYear()} La Crème. Todos os direitos
-              reservados.
-            </p>
-          </motion.div>
+      <div className="relative isolate bg-[radial-gradient(ellipse_at_50%_100%,#84283e,#501623_65%,#43131f)] text-[#fffdfa]">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 -top-px h-6 bg-[radial-gradient(ellipse_at_top,#fffdfa_69%,transparent_71%)] bg-size-[48px_100%] bg-repeat-x md:h-9 md:bg-size-[72px_100%]"
+        />
 
-          <motion.div variants={itemReveal}>
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#ffd8df]">
-              Ateliê & Retiradas
+        <div className="mx-auto grid max-w-[1540px] gap-x-6 gap-y-12 px-5 pt-24 sm:grid-cols-2 md:px-8 lg:grid-cols-[1.6fr_1fr_0.6fr] lg:px-10 lg:pt-36">
+          <div className="sm:col-span-2 lg:col-span-1">
+            <h2 className="text-[clamp(3rem,6vw,6rem)] leading-[1.02] font-semibold tracking-[-0.06em]">
+              Vamos celebrar?
+            </h2>
+            <p className="mt-5 max-w-sm text-base leading-relaxed text-[#ffe8ed]">
+              Conte o que você quer comemorar. A gente ajuda a escolher o bolo
+              e os doces para a sua mesa.
             </p>
-            <div className="mt-6 space-y-4 text-xs font-medium">
-              <div>
-                <span className="block  text-[10px] font-bold uppercase tracking-wider text-[#ffd8df]">
-                  Endereço
-                </span>
-                <p className="mt-1">Rua das Flores, 128 — Ateliê Central</p>
-              </div>
-              <div>
-                <span className="block  text-[10px] font-bold uppercase tracking-wider text-[#ffd8df]">
-                  Horário de Retirada
-                </span>
-                <p className="mt-1">Terça a Sábado, das 10h às 18h</p>
-              </div>
-              <div>
-                <span className="block  text-[10px] font-bold uppercase tracking-wider text-[#ffd8df]">
-                  Encomendas
-                </span>
-                <p className="mt-1">
-                  Produção limitada mediante agendamento prévio
-                </p>
-              </div>
-            </div>
-          </motion.div>
+            <Link
+              href={whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-5 rounded-full bg-[#ffd8df] px-6 py-4 text-sm font-semibold text-[#43131f] focus-visible:outline-offset-4"
+            >
+              <ButtonLabel hover="Falar com o ateliê">Chamar no WhatsApp</ButtonLabel>
+              <ArrowUpRightIcon
+                aria-hidden="true"
+                size={20}
+              />
+            </Link>
+          </div>
 
-          <motion.div variants={itemReveal}>
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#ffd8df]">
-              Navegação
+          <div className="lg:pt-3">
+            <h3 className="text-2xl font-semibold tracking-tight text-[#ffd8df]">
+              Retiradas no ateliê
+            </h3>
+            <address className="mt-5 leading-relaxed not-italic">
+              Rua das Flores, 128<br />
+              Ateliê Central
+            </address>
+            <p className="mt-5 leading-relaxed">
+              De terça a sábado, das 10h às 18h
+              <br />
+              <span className="text-sm text-[#ffd8df]">Com agendamento prévio</span>
             </p>
-            <div className="mt-6 flex flex-col gap-3 text-xs font-medium">
+          </div>
+
+          <nav aria-label="Rodapé da La Crème" className="lg:pt-3">
+            <h3 className="text-2xl font-semibold tracking-tight text-[#ffd8df]">
+              Explore
+            </h3>
+            <div className="mt-5 grid grid-cols-2 gap-y-2 sm:grid-cols-1">
               {nav.map((item) => (
                 <Link
-                  key={item.label}
+                  key={item.href}
                   href={item.href}
-                  className="w-fit transition-colors duration-200 hover:text-[#ffd8df] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0094C8] focus-visible:ring-offset-2"
+                  className="w-fit underline-offset-4 focus-visible:outline-offset-4"
                 >
                   {item.label}
                 </Link>
               ))}
             </div>
-          </motion.div>
+          </nav>
+        </div>
 
-          <motion.div variants={itemReveal}>
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#ffd8df]">
-              Nosso Menu
-            </p>
-            <div className="mt-6 flex flex-col gap-3 text-xs font-medium">
-              {[
-                ["#bolos", "Bolos Festivos"],
-                ["#doces", "Doces & Monoporções"],
-                ["#sazonais", "Cardápio Sazonal"],
-                ["#Corporativo", "Eventos & Corporativo"],
-              ].map(([href, label]) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className="w-fit transition-colors duration-200 hover:text-[#ffd8df] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0094C8] focus-visible:ring-offset-2"
-                >
-                  {label}
-                </Link>
-              ))}
-            </div>
-          </motion.div>
-
-          <p className="mt-4 border-t border-[#2b1714]/5 pt-6 text-[10px]  lg:hidden">
-            © {new Date().getFullYear()} La Crème.
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="mx-auto flex max-w-[1540px] flex-wrap items-center justify-end gap-3 border-t border-[#2b1714]/10 px-5 py-5 md:px-8 lg:px-10"
-          variants={itemReveal}
+        <div
+          aria-hidden="true"
+          className={`${logoFont.className} pointer-events-none relative -z-10 my-12 flex justify-center bg-linear-to-b from-[#ffd8df]/55 to-[#ffd8df]/5 bg-clip-text py-[0.22em] text-[4rem] leading-none tracking-[-0.08em] whitespace-nowrap text-transparent select-none min-[23.4375rem]:text-[5rem] min-[30rem]:text-[6rem] sm:text-[8rem] md:my-6 md:text-[10rem] lg:text-[13rem] xl:text-[17rem] min-[90rem]:text-[19rem] 2xl:text-[20rem] min-[108rem]:text-[23rem]`}
         >
-          <span className="text-xs font-medium">
+          La Crème
+        </div>
+
+        <div className="mx-auto flex max-w-[1540px] flex-wrap items-center gap-x-6 gap-y-4 border-t border-[#ffd8df]/25 px-5 pt-7 pb-24 text-xs font-medium md:px-8 lg:px-10 lg:py-9">
+          <p className="w-full text-[#ffd8df] md:mr-auto md:w-auto">
+            © {new Date().getFullYear()} La Crème. Todos os direitos reservados.
+          </p>
+          <span>
             Oferecido por{" "}
             <Link
               href="https://magui.studio"
               target="_blank"
               rel="noopener noreferrer"
-              className={`transition duration-300 hover:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0094C8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b1714] ${maguiFont.className}`}
+              className={`${maguiFont.className} transition-opacity hover:opacity-80 focus-visible:outline-offset-4`}
             >
               <strong className="font-black">MAGUI</strong>
               <span className="text-[#0094C8]">.</span>
               <span className="font-semibold">studio</span>
             </Link>
           </span>
-
-          <span aria-hidden="true" className="text-white/32">
-            |
-          </span>
-
-          <ScrollTopLink
-            className="inline-flex items-center gap-1 text-xs font-medium text-white transition duration-300 hover:text-[#ffd8df] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0094C8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b1714] cursor-pointer"
-          >
-            Voltar ao topo
-            <span aria-hidden="true">↑</span>
+          <ScrollTopLink className="inline-flex items-center gap-2 focus-visible:outline-offset-4 lg:mr-20">
+            <ButtonLabel>Voltar ao topo</ButtonLabel>
+            <span aria-hidden="true" className="text-lg">↑</span>
           </ScrollTopLink>
-        </motion.div>
+        </div>
       </div>
     </motion.footer>
   );
