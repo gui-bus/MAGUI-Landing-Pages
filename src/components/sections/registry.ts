@@ -1,9 +1,9 @@
 import type { ComponentType } from "react";
 import AuroraLanding from "@/components/sections/aurora";
-import lucasMartinsCover from "../../../public/images/lucas-martins/project-cover.webp";
+import caioNunesCover from "../../../public/images/caio-nunes/project-cover.webp";
 import helenaDuarteCover from "../../../public/images/helena-duarte/project-cover.webp";
 import havenCover from "../../../public/images/haven/project-cover.webp";
-import LucasMartinsLanding from "@/components/sections/lucas-martins";
+import CaioNunesLanding from "@/components/sections/caio-nunes";
 import HelenaDuarteLanding from "@/components/sections/helena-duarte";
 import Landing02NachoLibre from "@/components/sections/nacho-libre";
 import Landing03CosmeticoEssencial from "@/components/sections/vitta";
@@ -65,19 +65,19 @@ export const sections: SectionEntry[] = [
   },
   {
     index: "23",
-    slug: "lucas-martins",
-    title: "Lucas Martins",
+    slug: "caio-nunes",
+    title: "Caio Nunes",
     description: "Corretor especializado no primeiro imóvel em São Paulo e região, com orientação próxima e um caminho explicado do começo às chaves.",
     category: "Landing Pages",
-    cardImage: lucasMartinsCover.src,
+    cardImage: caioNunesCover.src,
     industry: "Imobiliário",
     projectType: "Especialista no primeiro imóvel",
-    seoTitle: "MAGUI.studio | Lucas Martins",
-    seoDescription: "Lucas Martins: seu parceiro na compra do primeiro imóvel em São Paulo e região, com opções de apartamentos, orientação sobre o Minha Casa, Minha Vida e atendimento pessoal.",
+    seoTitle: "MAGUI.studio | Caio Nunes",
+    seoDescription: "Caio Nunes: seu parceiro na compra do primeiro imóvel em São Paulo e região, com opções de apartamentos, orientação sobre o Minha Casa, Minha Vida e atendimento pessoal.",
     goal: "Aproximar a conquista do primeiro imóvel com informação clara, planejamento e atendimento acolhedor.",
     tags: ["Primeiro imóvel", "Minha Casa, Minha Vida", "Planejamento"],
     visible: true,
-    component: LucasMartinsLanding,
+    component: CaioNunesLanding,
   },
   {
     index: "22",

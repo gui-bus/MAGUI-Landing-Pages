@@ -102,7 +102,7 @@ export default async function Home(props: HomePageProps) {
   const priorityPortfolioOrder = [
     "helena-duarte",
     "vitta",
-    "lucas-martins",
+    "caio-nunes",
     "sayeg-beauty-studio",
     "aurora",
     "haven",

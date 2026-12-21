@@ -2425,9 +2425,6 @@
   object-fit:contain;
   object-position:center;
 }
-.studio-project-cover-brand[data-cover-project="lucas-martins"] {
-  top:4%; height:18%;
-}
 .studio-project-cover-vitta { gap:8px; }
 .studio-project-cover-vitta > span:first-child { width:28px; height:28px; }
 .studio-project-cover-vitta > span:last-child { font-size:clamp(22px,2.8cqw,48px); letter-spacing:.12em; }

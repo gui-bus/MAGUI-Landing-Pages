@@ -32,6 +32,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/projetos/lucas-martins",
+        destination: "/projetos/caio-nunes",
+        permanent: true,
+      },
+      {
         source: "/sections/:slug",
         destination: "/projetos/:slug",
         permanent: true,

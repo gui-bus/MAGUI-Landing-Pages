@@ -1,6 +1,6 @@
 import { WhatsappButton } from "@/components/whatsapp-button";
 import { auroraWhatsappMessage, auroraWhatsappNumber } from "@/components/aurora/data";
-import { lucasWhatsappMessage, lucasWhatsappNumber } from "@/components/lucas-martins/data";
+import { caioWhatsappMessage, caioWhatsappNumber } from "@/components/caio-nunes/data";
 import { helenaWhatsappMessage, helenaWhatsappNumber } from "@/components/helena-duarte/data";
 import { arcoWhatsappMessage, arcoWhatsappNumber } from "@/components/arco/data";
 import { bitesWhatsapp } from "@/components/bites/data";
@@ -51,9 +51,9 @@ const projectWhatsappConfig: Record<string, ProjectWhatsappConfig> = {
     phoneNumber: auroraWhatsappNumber,
     message: auroraWhatsappMessage,
   },
-  "lucas-martins": {
-    phoneNumber: lucasWhatsappNumber,
-    message: lucasWhatsappMessage,
+  "caio-nunes": {
+    phoneNumber: caioWhatsappNumber,
+    message: caioWhatsappMessage,
   },
   "helena-duarte": {
     phoneNumber: helenaWhatsappNumber,
