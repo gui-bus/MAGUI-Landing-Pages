@@ -83,8 +83,8 @@
   },
   "step": {
     "directory": "step",
-    "photo": "hero-par-de-tenis.webp",
-    "logo": "logo-white.webp"
+    "photo": "care.webp",
+    "logo": "step-light.svg"
   },
   "flora": {
     "directory": "flora",
