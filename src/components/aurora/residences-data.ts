@@ -1,6 +1,6 @@
 export type AuroraPlanMetric = { label: string; area: number; x: number; y: number };
 export type AuroraResidence = {
-  id: string; name: string; area: number; suites: string; parking: string;
+  id: "garden" | "terraco" | "horizonte"; name: string; area: number; suites: string; parking: string;
   title: string; description: string; details: string[]; outdoor: string;
   metrics: AuroraPlanMetric[];
 };
@@ -16,8 +16,8 @@ export const auroraResidences: AuroraResidence[] = [
       { label: "Suíte principal", area: 23, x: 27, y: 18 },
       { label: "Suíte 2", area: 16.5, x: 64, y: 18 },
       { label: "Living e jantar", area: 31, x: 39, y: 48 },
-      { label: "Cozinha", area: 11, x: 69, y: 48 },
-      { label: "Apoio e circulação", area: 14.5, x: 84, y: 46 },
+      { label: "Cozinha", area: 11, x: 64, y: 48 },
+      { label: "Apoio e circulação", area: 14.5, x: 59, y: 30 },
       { label: "Terraço e jardim", area: 32, x: 50, y: 81 },
     ],
   },
@@ -32,7 +32,7 @@ export const auroraResidences: AuroraResidence[] = [
       { label: "Suíte 3", area: 16, x: 62, y: 24 },
       { label: "Living e jantar", area: 38, x: 42, y: 58 },
       { label: "Cozinha", area: 13, x: 80, y: 53 },
-      { label: "Apoio e circulação", area: 18.5, x: 80, y: 25 },
+      { label: "Apoio e circulação", area: 18.5, x: 48, y: 41 },
       { label: "Terraço", area: 38, x: 50, y: 85 },
     ],
   },
@@ -48,7 +48,7 @@ export const auroraResidences: AuroraResidence[] = [
       { label: "Suíte 4", area: 17, x: 77, y: 23 },
       { label: "Living e jantar", area: 49, x: 55, y: 56 },
       { label: "Cozinha", area: 15, x: 24, y: 56 },
-      { label: "Apoio e circulação", area: 25, x: 47, y: 41 },
+      { label: "Apoio e circulação", area: 25, x: 44, y: 38 },
       { label: "Terraço", area: 46, x: 58, y: 85 },
     ],
   },

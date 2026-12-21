@@ -1,16 +1,17 @@
 export const auroraWhatsappNumber = "5512981847553";
-export const auroraWhatsappMessage = "Olá! Conheci o Aurora e gostaria de saber mais sobre as residências.";
-export const auroraWhatsappHref = `https://wa.me/${auroraWhatsappNumber}?text=${encodeURIComponent(auroraWhatsappMessage)}`;
+export const auroraWhatsappMessage = "Olá! Conheci o Aurora em Camburi e gostaria de agendar uma visita.";
+export const auroraContact = (message = auroraWhatsappMessage) =>
+  `https://wa.me/${auroraWhatsappNumber}?text=${encodeURIComponent(message)}`;
 
 export const auroraNav = [
-  { href: "#o-aurora", label: "O Aurora" },
+  { href: "#o-aurora", label: "O projeto" },
   { href: "#residencias", label: "Residências" },
-  { href: "#experiencias", label: "Experiências" },
-  { href: "#localizacao", label: "Localização" },
+  { href: "#experiencias", label: "Áreas comuns" },
+  { href: "#localizacao", label: "Camburi" },
 ];
 
-export const auroraGallery = [
-  { label: "Suíte", src: "/images/aurora/suite.webp", alt: "Suíte do Aurora com cama de linho, marcenaria de madeira e abertura para a mata", caption: "Acordar também pode ser uma pausa." },
-  { label: "Terraço", src: "/images/aurora/terraco.webp", alt: "Terraço privativo com mesa de madeira, lounge e vista para a paisagem", caption: "Do lado de fora, a vida ganha espaço." },
-  { label: "Lounge", src: "/images/aurora/lounge.webp", alt: "Pavilhão de convivência com poltronas brasileiras, espelho d’água e jardim tropical", caption: "Bons encontros encontram o seu lugar." },
+export const spaces = [
+  { image: "agua", name: "Piscina e solário", text: "Uma faixa de água entre as palmeiras. Ao lado, o deque recebe as primeiras horas de sol." },
+  { image: "pausa", name: "Espaço de bem-estar", text: "O piso de madeira se estende até a mata. Abra as portas para praticar ioga ou alongar o corpo ao ar livre." },
+  { image: "convivio", name: "Lounge e cozinha", text: "Um pavilhão aberto para o jardim, com cozinha de apoio e uma mesa para reunir os amigos no fim do dia." },
 ];

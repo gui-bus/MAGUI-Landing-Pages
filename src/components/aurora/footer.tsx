@@ -1,8 +1,26 @@
-import Image from "next/image";
 import Link from "next/link";
+import Image from "next/image";
+import { ArrowUp, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { ScrollTopLink } from "@/components/scroll-top-link";
-import { auroraNav } from "./data";
+import { auroraContact, auroraNav } from "./data";
+import { AuroraWave } from "./wave";
 
 export function AuroraFooter() {
-  return <footer className="aurora-footer"><div className="aurora-container"><div className="aurora-footer-main"><div><Link href="#aurora-inicio" aria-label="Aurora, início"><Image src="/images/aurora/logo-light-a0c7b2b1dc.svg" alt="Aurora" width={286} height={75} /></Link><p>Um novo jeito de habitar o litoral.</p></div><nav aria-label="Navegação do rodapé">{auroraNav.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}<Link href="#galeria">Galeria</Link></nav><div className="aurora-footer-place"><span>Camburi</span><p>São Sebastião <br />Litoral norte de São Paulo</p></div></div><div className="aurora-footer-bottom"><p>© {new Date().getFullYear()} Aurora</p><div><span>Oferecido por <Link href="https://magui.studio" target="_blank" rel="noopener noreferrer">MAGUI.studio</Link></span><ScrollTopLink targetId="aurora-inicio">Voltar ao topo</ScrollTopLink></div></div></div></footer>;
+  return <footer className="au-footer">
+    <AuroraWave />
+    <Image className="au-horizon" src="/images/aurora/alto.webp" alt="" fill sizes="100vw" />
+    <div className="au-wrap">
+      <div className="au-foot-head">
+        <p>Camburi<br /><span>São Sebastião, SP</span></p>
+        <nav aria-label="Rodapé">{auroraNav.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}</nav>
+        <Link className="au-btn" href={auroraContact()} target="_blank" rel="noopener noreferrer">Fale conosco <ArrowUpRight /></Link>
+      </div>
+      <Image className="au-signature" src="/images/aurora/aurora-luz.svg" alt="Aurora" width={782} height={116} sizes="90vw" />
+      <div className="au-credits">
+        <span>© {new Date().getFullYear()} Aurora Camburi</span>
+        <span>Oferecido por <Link href="https://magui.studio" target="_blank" rel="noopener noreferrer">MAGUI.studio</Link></span>
+        <ScrollTopLink>Voltar ao topo <ArrowUp /></ScrollTopLink>
+      </div>
+    </div>
+  </footer>;
 }

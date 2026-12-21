@@ -1,8 +1,6 @@
-import { Albert_Sans, Bodoni_Moda } from "next/font/google";
+import { DM_Sans, Instrument_Serif } from "next/font/google";
 
-export const auroraDisplay = Bodoni_Moda({
-  subsets: ["latin"], weight: ["400", "500"], display: "swap", variable: "--aurora-display",
+export const auroraDisplay = Instrument_Serif({
+  subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--aurora-display",
 });
-export const auroraText = Albert_Sans({
-  subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", variable: "--aurora-text",
-});
+export const auroraText = DM_Sans({ subsets: ["latin"], variable: "--aurora-text" });
