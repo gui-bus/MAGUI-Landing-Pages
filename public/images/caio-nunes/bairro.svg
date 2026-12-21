@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 490">
+  <defs>
+    <pattern id="windows" width="32" height="38" patternUnits="userSpaceOnUse">
+      <path fill="#102f28" d="M5 4h17v25H5z"/>
+      <path fill="#739681" d="M8 4h3v25H8z"/>
+    </pattern>
+    <pattern id="rails" width="7" height="20" patternUnits="userSpaceOnUse">
+      <path stroke="#102f28" stroke-width="2" d="M2 0v20"/>
+    </pattern>
+    <g id="floor">
+      <path fill="#102f28" d="M0 0h106v38H0z"/>
+      <path fill="#608974" d="M9 0h8v38H9zm24 0h5v38h-5zm48 0h6v38h-6z"/>
+      <path fill="#ff995e" d="M44 0h18v38H44zm21 0h12v38H65z"/>
+      <path fill="#f9e8c5" d="M-12 25h130v20H-12z"/>
+      <path fill="url(#rails)" d="M-12 13h130v17H-12z"/>
+      <path stroke="#102f28" stroke-width="3" d="M-12 13h130m-130 30h130"/>
+    </g>
+    <g id="tree">
+      <path fill="#65977a" d="M0 0C-50-2-40-106-1-120 29-119 55-5 0 0"/>
+      <path fill="none" stroke="#102f28" stroke-width="4" d="M0 44v-138m0 46 20-23M0-23l-21-31"/>
+    </g>
+    <path id="spark" fill="#faf8ef" d="M0-16Q1-1 12 0 1 1 0 16-1 1-12 0-1-1 0-16"/>
+  </defs>
+  <circle cx="449" cy="244" r="200" fill="#ff743f"/>
+  <g fill="none" stroke="#102f28" stroke-width="4" stroke-linecap="round">
+    <path d="M368 144q15-6 26 4 5-15 20-17m29-34q9-3 17 5 5-9 14-9m-66 77q10-2 17 5 5-8 14-9"/>
+  </g>
+  <use href="#spark" x="223" y="131"/><use href="#spark" x="674" y="84"/>
+  <use href="#spark" transform="translate(700 102) scale(.45)"/>
+  <path fill="#427865" d="M0 440l60-65v-47h41v-65h58v32h49v-54h40v-36h40v93h65v-73h40v-29h48v54h75v-99h44v122h64v-74h34v55h52v-47h48v80l62 101v102H0z"/>
+  <path fill="#235447" d="M0 490v-50l78-75 34 5 64-59 52 17 105-45 101 17 47-46 97 31 44-32 140-14 58 144v107z"/>
+  <!-- Stepped apartment block -->
+  <g transform="translate(470 155) skewY(-7)">
+    <path fill="#52836b" d="M106-13l70 35v262l-70 11z"/>
+    <path fill="#102f28" d="M121 14l9 5v222h-9zm20 10 9 5v206h-9z"/>
+    <path fill="#f9e8c5" d="M0-14h106v275H0zM24-34h49v21H24z"/>
+    <path stroke="#102f28" stroke-width="4" d="M-8-15h121M49-34v-43M34-64h31M39-72h21"/>
+    <use href="#floor"/><use href="#floor" y="47"/><use href="#floor" y="94"/>
+    <use href="#floor" y="141"/><use href="#floor" y="188"/>
+  </g>
+  <g transform="translate(185 213) skewY(8)">
+    <path fill="#f9e8c5" d="M0 0h137v212H0z"/>
+    <path fill="url(#windows)" d="M6 5h121v195H6z"/>
+    <path fill="#285849" d="M137 0l50-25v210l-50 27z"/>
+    <path stroke="#102f28" stroke-width="6" d="M-5 0h145l51-26"/>
+    <path fill="#ff9253" d="M69 42h17v25H69zm-32 38h17v25H37zm64-76h17v25h-17z"/>
+  </g>
+  <use href="#tree" x="157" y="401"/><use href="#tree" x="112" y="435"/>
+  <use href="#tree" x="646" y="378"/><use href="#tree" x="695" y="412"/>
+  <!-- Street of houses -->
+  <path fill="#102f28" d="M0 490v-56q16-30 58-13 43-59 102-3l95-73 48 26 122-98 97 78 55-22 55 55q69-21 95 12 45-43 93 4v90z"/>
+  <path fill="#ff884d" d="M173 421l82-61 40 23v80h-122z"/>
+  <path fill="#f9e8c5" d="M312 383l113-91 94 77v99H312z"/>
+  <path fill="#477861" d="M519 369l54-24 51 49v57H519z"/>
+  <path fill="#102f28" d="M402 463v-64a23 23 0 0 1 46 0v64zm-56-71h29v40h-29zm128 0h24v40h-24zm-241 12h30v38h-30zm313-17h15v37h-15zm21 0h15v37h-15z"/>
+  <circle cx="425" cy="343" r="13" fill="#102f28"/>
+  <path fill="#102f28" d="M0 490v-18q65-37 123-13 51-54 104-8 65-27 110 0 63 11 123-2 50-36 89-13 44-22 92-1 116-44 179 1v54z"/>
+  <path fill="#102f28" d="M0 444q27-62 69-33 35-31 71 39l-140 40zM820 410q-41-63-87 2-45-15-65 30l152 48z"/>
+</svg>
