@@ -14,7 +14,7 @@ export function StepPositioningSection() {
   return (
     <section
       id="posicionamento"
-      className="bg-[#FAFAFA] px-5 py-20 text-[#0A0A0A] md:px-8 md:py-24 lg:px-10"
+      className="bg-[#f1f1f1] px-5 py-20 text-[#0A0A0A] md:px-8 md:py-24 lg:px-10"
     >
       <div className="mx-auto grid w-full max-w-440 gap-6 xl:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] xl:items-start">
         <div className="xl:sticky xl:top-24">

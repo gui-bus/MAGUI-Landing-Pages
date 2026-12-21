@@ -8,7 +8,7 @@ export function SayegHeroSection() {
   return (
     <section
       id="inicio"
-      className={`${sayegText.className} relative bg-[#fafafa] px-6 pt-40 pb-20 md:px-12 lg:px-16 w-full overflow-hidden`}
+      className={`${sayegText.className} relative bg-[#f1f1f1] px-6 pt-40 pb-20 md:px-12 lg:px-16 w-full overflow-hidden`}
     >
       <div
         data-sayeg-backdrop="right"

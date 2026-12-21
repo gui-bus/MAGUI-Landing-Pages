@@ -130,7 +130,7 @@ export function NachoLibreVisitSection() {
                 <motion.div
                   key={label}
                   variants={itemReveal}
-                  className="grid gap-5 bg-[#FAFAFA] p-6 md:p-7"
+                  className="grid gap-5 bg-[#f1f1f1] p-6 md:p-7"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <p className="text-[11px] font-black uppercase tracking-[0.24em] text-[#C62828]">

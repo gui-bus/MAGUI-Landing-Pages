@@ -14,7 +14,7 @@ import { FloraTestimonialsSection } from "@/components/flora/testimonials-sectio
 export default function FloraLanding() {
   return (
     <main
-      className={`${floraDisplay.variable} ${floraText.variable} overflow-x-clip bg-[#FAFAFA] text-[#3A402C] [font-family:var(--font-flora-text)] [&_h1]:[font-family:var(--font-flora-display)] [&_h2]:[font-family:var(--font-flora-display)] [&_h3]:[font-family:var(--font-flora-display)]`}
+      className={`${floraDisplay.variable} ${floraText.variable} overflow-x-clip bg-[#f1f1f1] text-[#3A402C] [font-family:var(--font-flora-text)] [&_h1]:[font-family:var(--font-flora-display)] [&_h2]:[font-family:var(--font-flora-display)] [&_h3]:[font-family:var(--font-flora-display)]`}
     >
       <FloraHeader />
       <FloraHeroSection />

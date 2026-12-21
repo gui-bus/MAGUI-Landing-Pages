@@ -349,7 +349,7 @@
 /* Signature */
 .footer {
   background:radial-gradient(ellipse at 65% 110%,#403e39,transparent 78%),#191918;
-  color:#fafafa;overflow:hidden;isolation:isolate;padding-bottom:0
+  color:#f1f1f1;overflow:hidden;isolation:isolate;padding-bottom:0
 }
 .footer::before {
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;

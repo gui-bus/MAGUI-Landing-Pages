@@ -17,7 +17,7 @@ export function FloraServicesSection() {
   return (
     <section
       id="servicos"
-      className="overflow-hidden bg-[#FAFAFA] px-5 py-20 text-[#3A402C] md:px-8 md:py-24 lg:px-10"
+      className="overflow-hidden bg-[#f1f1f1] px-5 py-20 text-[#3A402C] md:px-8 md:py-24 lg:px-10"
     >
       <div className="grid gap-8 xl:grid-cols-[0.42fr_0.58fr] xl:items-end">
         <FloraReveal className="grid gap-5">

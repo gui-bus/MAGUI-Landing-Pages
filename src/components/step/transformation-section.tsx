@@ -9,7 +9,7 @@ export function StepTransformationSection() {
   return (
     <section
       id="resultado"
-      className="relative overflow-hidden bg-[#FAFAFA] px-5 py-20 text-[#0A0A0A] md:px-8 md:py-24 lg:px-10"
+      className="relative overflow-hidden bg-[#f1f1f1] px-5 py-20 text-[#0A0A0A] md:px-8 md:py-24 lg:px-10"
     >
       <div className="grid w-full gap-5 lg:grid-cols-[0.38fr_0.62fr]">
         <aside className="flex min-h-[680px] flex-col justify-between rounded-[40px] bg-[#0A0A0A] p-8 text-white md:p-10">

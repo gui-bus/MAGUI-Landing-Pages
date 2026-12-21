@@ -123,7 +123,7 @@ export function NachoLibreMenuSection() {
             <motion.article
               key={item.name}
               variants={imageReveal}
-              className="overflow-hidden border border-[#111111]/14 bg-[#FAFAFA]"
+              className="overflow-hidden border border-[#111111]/14 bg-[#f1f1f1]"
             >
               <figure className="relative aspect-[4/3] overflow-hidden bg-[#111111]">
                 <Image

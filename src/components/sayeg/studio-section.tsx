@@ -6,7 +6,7 @@ import { sayegDisplay } from "./fonts";
 
 export function SayegStudioSection() {
   return (
-    <section id="espaço" className="relative bg-[#fafafa] px-5 pb-32 pt-20 md:px-10 md:pb-40 md:pt-28 lg:px-14 lg:pb-44 lg:pt-36">
+    <section id="espaço" className="relative bg-[#f1f1f1] px-5 pb-32 pt-20 md:px-10 md:pb-40 md:pt-28 lg:px-14 lg:pb-44 lg:pt-36">
       <div>
         <div className="grid gap-8 pt-5 lg:grid-cols-12">
           <div className="pb-2 lg:col-span-4 lg:pt-16">
@@ -21,7 +21,7 @@ export function SayegStudioSection() {
             <div data-sayeg-photo-box className="overflow-hidden">
               <Image src={sayegImages.studio} alt="Consultório de Beatriz Sayeg" width={1672} height={941} className="h-97.5 w-full object-cover md:h-135" />
             </div>
-            <p data-sayeg-studio-caption className="absolute -bottom-5 left-5 bg-[#fafafa] px-5 py-4 text-[9px] font-bold uppercase tracking-[0.22em] text-[#8d594d] md:left-10">01 · Consultório privativo</p>
+            <p data-sayeg-studio-caption className="absolute -bottom-5 left-5 bg-[#f1f1f1] px-5 py-4 text-[9px] font-bold uppercase tracking-[0.22em] text-[#8d594d] md:left-10">01 · Consultório privativo</p>
           </div>
         </div>
         <div className="mt-16 grid gap-8 md:grid-cols-12 md:items-end">
@@ -29,7 +29,7 @@ export function SayegStudioSection() {
             <div data-sayeg-photo-box className="overflow-hidden">
               <Image src={sayegImages.reception} alt="Recepção do estúdio Beatriz Sayeg" width={1672} height={941} className="h-82.5 w-full object-cover md:h-115" />
             </div>
-            <p data-sayeg-studio-caption className="absolute -bottom-5 right-5 bg-[#fafafa] px-5 py-4 text-[9px] font-bold uppercase tracking-[0.22em] text-[#8d594d]">02 · Recepção reservada</p>
+            <p data-sayeg-studio-caption className="absolute -bottom-5 right-5 bg-[#f1f1f1] px-5 py-4 text-[9px] font-bold uppercase tracking-[0.22em] text-[#8d594d]">02 · Recepção reservada</p>
           </div>
           <div data-sayeg-stagger className="border-l border-[#262323]/14 pl-6 md:col-span-4 md:col-start-9 md:pb-7">
             <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#8d594d]">Atendimento particular</p>

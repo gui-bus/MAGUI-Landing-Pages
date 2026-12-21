@@ -15,7 +15,7 @@ export function FloraCollectionsSection() {
   return (
     <section
       id="colecao"
-      className="overflow-hidden bg-[#FAFAFA] px-5 py-20 text-[#3A402C] md:px-8 md:py-24 lg:px-10"
+      className="overflow-hidden bg-[#f1f1f1] px-5 py-20 text-[#3A402C] md:px-8 md:py-24 lg:px-10"
     >
       <div className="flex flex-col items-center justify-center gap-8 text-center">
         <FloraReveal>

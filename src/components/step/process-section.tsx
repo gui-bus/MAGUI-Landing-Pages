@@ -6,7 +6,7 @@ export function StepProcessSection() {
   return (
     <section
       id="processo"
-      className="bg-[#FAFAFA] px-5 py-20 text-black md:px-8 md:py-24 lg:px-10"
+      className="bg-[#f1f1f1] px-5 py-20 text-black md:px-8 md:py-24 lg:px-10"
     >
       <div className="mx-auto w-full max-w-440">
         <div className="grid gap-6 md:grid-cols-[0.44fr_0.56fr] md:items-end">

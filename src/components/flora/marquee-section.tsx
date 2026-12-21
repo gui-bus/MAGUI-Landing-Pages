@@ -11,7 +11,7 @@ export function FloraMarqueeSection() {
   const repeated = [...items, ...items];
 
   return (
-    <section className="overflow-hidden bg-[#FAFAFA] py-0 text-[#3A402C]">
+    <section className="overflow-hidden bg-[#f1f1f1] py-0 text-[#3A402C]">
       <style>{`
         @keyframes flora-marquee {
           from { transform: translateX(0); }
@@ -31,7 +31,7 @@ export function FloraMarqueeSection() {
         }
       `}</style>
 
-      <div className="bg-[#FAFAFA] py-5 md:py-6">
+      <div className="bg-[#f1f1f1] py-5 md:py-6">
         <div className="flora-marquee-track flex w-max items-center">
           {repeated.map((item, index) => (
             <div key={`${item}-${index}`} className="flex items-center">

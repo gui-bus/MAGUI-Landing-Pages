@@ -33,7 +33,7 @@ export function SayegMethodSection() {
           </div>
         </div>
       </div>
-      <div className="pointer-events-none absolute -inset-x-2 -bottom-px h-16 bg-[#fafafa] [clip-path:polygon(0_100%,100%_36%,100%_100%)] md:h-24" />
+      <div className="pointer-events-none absolute -inset-x-2 -bottom-px h-16 bg-[#f1f1f1] [clip-path:polygon(0_100%,100%_36%,100%_100%)] md:h-24" />
     </section>
   );
 }

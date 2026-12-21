@@ -6,7 +6,7 @@ import { sayegDisplay } from "./fonts";
 
 export function SayegAboutSection() {
   return (
-    <section id="beatriz" className="relative overflow-hidden bg-[#fafafa] px-5 py-20 md:px-10 md:py-28 lg:px-14 lg:py-36">
+    <section id="beatriz" className="relative overflow-hidden bg-[#f1f1f1] px-5 py-20 md:px-10 md:py-28 lg:px-14 lg:py-36">
       <div
         data-sayeg-backdrop="left"
         className="pointer-events-none absolute left-[-2vw] top-10 z-0 hidden select-none xl:block"
@@ -22,7 +22,7 @@ export function SayegAboutSection() {
             <div data-sayeg-photo-box className="overflow-hidden bg-[#e4e4e4]">
               <Image src={sayegImages.cover} alt="Beatriz Sayeg, especialista em visagismo avançado" width={1254} height={1254} className="aspect-[0.9] w-full object-cover" />
             </div>
-            <figcaption className="absolute -bottom-6 -right-4 w-[74%]  bg-[#fafafa] p-5 md:-right-8">
+            <figcaption className="absolute -bottom-6 -right-4 w-[74%]  bg-[#f1f1f1] p-5 md:-right-8">
               <p className={`${sayegDisplay.className} text-3xl italic leading-none text-[#673d35]`}>“Sofisticação é respeitar a essência.”</p>
             </figcaption>
           </figure>

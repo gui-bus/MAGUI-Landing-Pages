@@ -6,7 +6,7 @@ import { sayegDisplay } from "./fonts";
 
 export function SayegServicesSection() {
   return (
-    <section id="especialidades" className="relative bg-[#fafafa] px-5 pb-28 pt-20 md:px-10 md:pb-36 md:pt-28 lg:px-14 lg:pb-44 lg:pt-36">
+    <section id="especialidades" className="relative bg-[#f1f1f1] px-5 pb-28 pt-20 md:px-10 md:pb-36 md:pt-28 lg:px-14 lg:pb-44 lg:pt-36">
       <div>
         <div className="grid gap-7 lg:grid-cols-[0.62fr_0.38fr] lg:items-end">
           <div>
@@ -25,7 +25,7 @@ export function SayegServicesSection() {
                 <div data-sayeg-photo-frame className="relative aspect-[1.16] overflow-hidden bg-[#dedede]">
                   <Image src={service.image} alt={service.label} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.035]" />
                 </div>
-                <div data-sayeg-service-body className="relative z-10 -mt-7 ml-4 bg-[#fafafa] p-5 md:ml-3 md:p-4 lg:ml-5 lg:p-6">
+                <div data-sayeg-service-body className="relative z-10 -mt-7 ml-4 bg-[#f1f1f1] p-5 md:ml-3 md:p-4 lg:ml-5 lg:p-6">
                   <div className="flex items-start justify-between gap-4">
                     <span className={`${sayegDisplay.className} text-5xl italic text-[#8d594d]`}>{service.number}</span>
                     <p className="pt-2 text-right text-[9px] font-bold uppercase leading-4 tracking-[0.22em] text-[#8d594d]">{service.label}</p>

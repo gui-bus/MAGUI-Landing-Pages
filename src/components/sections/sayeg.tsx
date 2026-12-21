@@ -13,7 +13,7 @@ export default function SayegLanding() {
   return (
     <main
       data-sayeg-page
-      className={`${sayegText.className} ${sayegText.variable} ${sayegDisplay.variable} overflow-hidden bg-[#fafafa]! text-[#262323]`}
+      className={`${sayegText.className} ${sayegText.variable} ${sayegDisplay.variable} overflow-hidden bg-[#f1f1f1]! text-[#262323]`}
     >
       <SayegMotion />
       <div className="relative">

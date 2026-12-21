@@ -53,7 +53,7 @@ export function FloraLocationSection() {
         </FloraReveal>
 
         <FloraImageReveal className="justify-self-end">
-          <div className="w-full overflow-hidden rounded-[2rem] bg-[#FAFAFA] text-[#24301C] shadow-[0_24px_80px_rgba(0,0,0,0.2)] transition-transform duration-300 hover:-translate-y-1 xl:w-[28rem]">
+          <div className="w-full overflow-hidden rounded-[2rem] bg-[#f1f1f1] text-[#24301C] shadow-[0_24px_80px_rgba(0,0,0,0.2)] transition-transform duration-300 hover:-translate-y-1 xl:w-[28rem]">
             <Image
               src={floraImages.map}
               alt="Mapa com as informações de visita da Flora"
