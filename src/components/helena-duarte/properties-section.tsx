@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin } from "@phosphor-icons/react";
 import { HelenaSelectField } from "./select-field";
-import { properties, money, helenaWhatsappHref } from "./data";
+import { properties, money } from "./data";
+import { PropertyDetails } from "./property-details";
 import s from "./page.module.css";
 type Property = typeof properties[number];
 const neighborhoods = ["Todos os bairros", ...new Set(properties.map(p => p.neighborhood))];
@@ -88,9 +89,7 @@ export function HelenaPropertiesSection() {
             exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: reducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
-            <button type="button" autoFocus className={s.dialogClose} aria-label="Fechar detalhes do imóvel" onClick={() => setSelected(null)}>×</button>
-            <div className={s.dialogImage}><Image src={selected.image} alt={selected.alt} fill sizes="(max-width: 1080px) 95vw, 1080px"/></div>
-            <div className={s.dialogBody}><p className={s.eyebrow}>{selected.id} · {selected.status}</p><h3 id="helena-property-title">{selected.name}</h3><p>{selected.neighborhood} · Curitiba</p><p>{selected.description}</p><div className={s.propertySpecs}><span>{selected.area} m² privativos</span><span>{selected.bedrooms} quartos</span><span>{selected.parking} vagas</span></div><ul>{selected.features.map(f => <li key={f}>{f}</li>)}</ul><strong className={s.dialogPrice}>{money(selected.price)}</strong><Link className={s.button} target="_blank" rel="noopener noreferrer" href={helenaWhatsappHref(`Olá, Helena! Tenho interesse no imóvel ${selected.name} (${selected.id}), em ${selected.neighborhood}. Gostaria de receber mais informações e conversar sobre uma visita.`)}>Conversar sobre este imóvel</Link><small>{selected.note}</small></div>
+            <PropertyDetails property={selected} onClose={() => setSelected(null)} />
           </motion.div>
         )}
       </AnimatePresence>

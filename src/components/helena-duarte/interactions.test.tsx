@@ -36,6 +36,12 @@ describe("Curadoria de Helena Duarte", () => {
     render(<HelenaPropertiesSection />);
     fireEvent.click(screen.getByRole("button", { name: "Ver detalhes de Casa do Jardim" }));
     expect(screen.getByRole("dialog", { name: "Casa do Jardim" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Próxima foto" }));
+    expect(screen.getByRole("button", { name: "Ver foto 2 de 3" })).toHaveAttribute("aria-current", "true");
+    fireEvent.keyDown(screen.getByRole("button", { name: "Próxima foto" }), { key: "ArrowRight" });
+    expect(screen.getByRole("button", { name: "Ver foto 3 de 3" })).toHaveAttribute("aria-current", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Próxima foto" }));
+    expect(screen.getByRole("button", { name: "Ver foto 1 de 3" })).toHaveAttribute("aria-current", "true");
     const href = screen.getByRole("link", { name: "Conversar sobre este imóvel" }).getAttribute("href")!;
     expect(new URL(href).searchParams.get("text")).toContain("Casa do Jardim (HD-102)");
     expect(document.body.style.overflow).toBe("hidden");

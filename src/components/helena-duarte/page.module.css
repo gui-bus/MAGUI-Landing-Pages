@@ -117,14 +117,57 @@
 .priceRow button:hover span {rotate:90deg}
 .textLink,.placesDetail a {color:var(--graphite);border-bottom:1px solid var(--line);font-weight:600}
 .empty {display:grid;justify-items:center;text-align:center;gap:22px;padding:48px 0}
-.propertyDialog {width:min(92%,780px);max-height:90dvh}
-.dialogPanel {position:relative;display:grid;grid-template-columns:1fr;background:var(--paper)}
-.dialogClose {position:absolute;right:15px;top:15px;z-index:2;background:var(--ink);color:white}
-.dialogImage {position:relative;height:clamp(180px,35vh,420px)}
-.dialogBody {padding:36px 7% 44px;display:grid;gap:16px;font-size:14px}
-.dialogBody .eyebrow,.dialogBody .propertySpecs {margin:0}
-.dialogBody ul {list-style:disc;padding-left:20px}
-.dialogPrice {font:600 32px var(--type)}
+.propertyDialog {width:min(94%,1420px);max-height:94dvh;overflow:hidden;border-radius:22px;box-shadow:0 24px 90px #0004}
+.dialogPanel {background:var(--paper)}
+.details {position:relative}
+.detailsScroll {display:grid;grid-template-columns:1fr max(42%,420px);height:min(90dvh,820px)}
+.gallery {position:relative;isolation:isolate;background:#252421;touch-action:pan-y pinch-zoom}
+.galleryPhoto {transition:opacity .42s;pointer-events:none}
+.galleryPhoto[aria-hidden=true] {opacity:0}
+.gallery::after {content:"";position:absolute;inset:65% 0 0;background:linear-gradient(transparent,#0007);pointer-events:none}
+.gallery .previous,.gallery .next,.photoCount,.page .details .dialogClose {
+  display:grid;place-items:center;position:absolute;z-index:2;width:46px;height:46px;
+  border-radius:50%;border:1px solid #ffffff80;background:#16161682;backdrop-filter:blur(15px);
+  color:white;box-shadow:0 3px 14px #0002;transition:background .25s;
+}
+.gallery .previous,.gallery .next {top:50%;translate:0 -50%}
+.gallery .previous,.photoCount {left:18px}
+.gallery .next,.details .dialogClose {right:18px}
+.details .dialogClose,.photoCount {top:18px}
+.photoCount {width:auto;border-radius:24px;padding:0 15px;height:34px;font-size:13px;font-variant-numeric:tabular-nums}
+.page .details .dialogClose {background:#262522e6;color:white}
+.page .details :is(.previous,.next,.dialogClose):hover {background:#101010}
+.thumbnails {position:absolute;z-index:1;bottom:22px;left:50%;translate:-50% 0;display:flex;gap:9px}
+.thumbnails button {position:relative;width:clamp(58px,5vw,76px);aspect-ratio:1.3;border-radius:9px;overflow:hidden;opacity:.72;transition:opacity .25s}
+.thumbnails button:is(:hover,[aria-current=true]) {opacity:1}
+.thumbnails button[aria-current=true] {outline:2px solid white;outline-offset:2px}
+.dialogBody {
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  padding:clamp(26px,3vw,52px);display:flex;flex-direction:column;gap:clamp(16px,2.3dvh,26px);
+  font-size:clamp(14px,1vw,16px);color:var(--graphite);
+}
+.dialogBody .eyebrow {margin:0 0 6px;font-size:10px}
+.dialogBody>div:first-child {padding-right:34px}
+.dialogBody h3 {font-size:clamp(40px,3.7vw,64px);line-height:1;color:var(--ink);margin:10px 0}
+.location,.facts span,.dialogBody li {display:flex;align-items:center;gap:9px}
+.facts {display:flex;justify-content:space-between;padding:18px 0;border-block:1px solid var(--line);font-weight:600;color:var(--ink)}
+.dialogBody ul {display:grid;gap:5px}
+.dialogContact {margin-top:auto;border-top:1px solid var(--line);padding-top:18px}
+.dialogContact strong {font-size:clamp(26px,2vw,34px);line-height:1.2;color:var(--ink);letter-spacing:-.04em}
+.dialogContact .button {width:100%;padding:15px 8px;gap:10px;margin:18px 0 10px}
+.dialogContact small {display:block;line-height:1.45}
+@media(max-width:850px) {
+  .propertyDialog {border-radius:16px}
+  .detailsScroll {display:block;overflow:auto;overscroll-behavior:contain;height:auto;max-height:94dvh}
+  .gallery {height:clamp(260px,43dvh,480px)}
+  .dialogBody {overflow:visible;padding:24px 5%}
+  .gallery .previous,.photoCount {left:12px}
+  .gallery .next,.details .dialogClose {right:12px}
+  .details .dialogClose,.photoCount {top:12px}
+  .thumbnails {bottom:16px}
+  .facts span {flex-direction:column;gap:5px;font-size:13px}
+  .dialogContact .button {font-size:13px}
+}
 
 .faqEditorialList {display:grid;gap:12px}
 .faqEditorialItem {min-width:0}
@@ -267,10 +310,6 @@
 .priceRow strong {font-size:clamp(17px,1.55vw,26px);font-weight:500}
 .priceRow button {pointer-events:auto;color:var(--ink);background:var(--paper);padding:11px 15px;text-shadow:none;transition:background .32s,color .32s}
 .propertyImageButton:focus-visible {outline-offset:-6px}
-.dialogPanel {display:block}
-.dialogClose {background:var(--ink);color:white}
-.dialogImage img {object-position:center}
-.dialogBody h3 {font-size:42px}
 
 /* Two equal runs keep the seam outside the visible area. */
 .marquee {overflow:hidden;background:var(--silver);padding-block:clamp(9px,.85vw,14px)}
@@ -447,7 +486,7 @@
   backdrop-filter:blur(18px) saturate(125%);
   transition:background-color .32s,border-color .32s,box-shadow .32s;
 }
-.page :is(.header .button,.heroLinks .button,.footerCta,.menuButton,.menuClose,.dialogClose,
+.page :is(.header .button,.heroLinks .button,.footerCta,.menuButton,.menuClose,
   .priceRow button,.placesOptions button,.placesDetail a,.tabs .activeTab,.formSubmit,
   .formResult .button,.dialogBody .button,.faqEditorialItemOpen .faqPlusWrap,.propertyBadge),
 .page ~ [data-whatsapp-float] a {
