@@ -21,12 +21,13 @@ describe("Curadoria de Helena Duarte", () => {
   it("combina tipo e bairro, exibe estado vazio e permite limpar filtros", () => {
     render(<HelenaPropertiesSection />);
     fireEvent.click(screen.getByRole("button", { name: "Casas" }));
-    expect(screen.getByText("1 imóvel nesta seleção")).toBeInTheDocument();
+    expect(screen.getByText("2 imóveis nesta seleção")).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Horizonte Botânico" })).not.toBeInTheDocument();
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "Cabral" } });
+    fireEvent.click(screen.getByRole("combobox", { name: /Filtrar por bairro/ }));
+    fireEvent.click(screen.getByRole("option", { name: "Cabral" }));
     expect(screen.getByText("0 imóveis nesta seleção")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Limpar filtros" }));
-    expect(screen.getByText("3 imóveis nesta seleção")).toBeInTheDocument();
+    expect(screen.getByText("6 imóveis nesta seleção")).toBeInTheDocument();
   });
 
   it("abre a ficha com contato específico e restaura a rolagem ao fechar", () => {
