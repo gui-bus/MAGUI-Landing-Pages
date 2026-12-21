@@ -53,7 +53,7 @@ export const sections: SectionEntry[] = [
     title: "Aurora",
     description: "Um residencial em Camburi apresentado por uma experiência digital imersiva, com identidade própria, plantas humanizadas e arquitetura integrada à paisagem.",
     category: "Landing Pages",
-    cardImage: "/images/aurora/project-cover-e554638840.webp",
+    cardImage: "/images/aurora/project-cover.webp",
     industry: "Imobiliário",
     projectType: "Empreendimento residencial",
     seoTitle: "MAGUI.studio | Aurora",
