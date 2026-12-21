@@ -26,7 +26,14 @@ function Apartment({ home, saved, toggle }: {
         <Image key={photo.src} src={`/images/caio-nunes/${photo.src}.webp`} alt={photo.alt}
           fill sizes={expanded ? "(max-width: 900px) 96vw, 56vw" : "(max-width: 760px) 95vw, (max-width: 1240px) 44vw, 29vw"} aria-hidden={i !== index} />
       ))}
-      <button className={s.save} aria-label={`Favoritar ${home.name}`} aria-pressed={saved} onClick={toggle}>
+      <button className={s.save} aria-label={`Favoritar ${home.name}`} aria-pressed={saved}
+        onClick={event => {
+          event.currentTarget.dataset.feedback = saved ? "remove" : "save";
+          toggle();
+        }}
+        onAnimationEnd={event => {
+          if (event.target !== event.currentTarget) delete event.currentTarget.dataset.feedback;
+        }}>
         <Heart weight={saved ? "fill" : "regular"} />
       </button>
       <span aria-live="polite">{index + 1} / {home.photos.length}</span>

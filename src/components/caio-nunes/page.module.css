@@ -169,7 +169,32 @@ html:has(.detail[open]) {overflow:hidden}
 .empty p {margin:16px auto 24px;max-width:44ch}
 .photos .save {position:absolute;right:16px;top:16px}
 .photos .save[aria-pressed=true] {background:var(--ink);color:#ff9867}
-.photos .save[aria-pressed=true] svg {animation:turn .35s var(--ease)}
+.save::after {
+  content:"";position:absolute;inset:-12px;border-radius:50%;pointer-events:none;opacity:0;
+  background:repeating-conic-gradient(from -3deg,var(--orange) 0deg 6deg,transparent 6deg 45deg);
+  mask:radial-gradient(circle,transparent 52%,black 54% 68%,transparent 70%);
+}
+.save[data-feedback=save]::after {animation:rays .48s ease-out}
+.save[data-feedback=save] svg {animation:heartbeat .56s var(--ease)}
+.save[data-feedback=remove] svg {animation:releaseHeart .42s ease-out}
+@keyframes heartbeat {
+  0% {scale:.6}
+  32% {scale:1.35;rotate:-9deg}
+  57% {scale:.91;rotate:4deg}
+  78% {scale:1.08}
+  100% {scale:1;rotate:0deg}
+}
+@keyframes rays {
+  0% {opacity:0;transform:scale(.45)}
+  34% {opacity:1}
+  100% {opacity:0;transform:scale(1.15) rotate(12deg)}
+}
+@keyframes releaseHeart {
+  0% {scale:1}
+  35% {scale:.64;rotate:12deg}
+  72% {scale:1.05;rotate:-4deg}
+  100% {scale:1;rotate:0deg}
+}
 .listing {container-type:inline-size}
 .listing:not(:only-child)>.name h3 {font-size:clamp(26px,7cqw,40px)}
 .listing:not(:only-child)>.name strong {font-size:clamp(18px,5cqw,27px)}
