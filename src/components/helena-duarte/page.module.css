@@ -295,8 +295,15 @@
 .processGrid p {font-size:15px}
 /* Signature */
 .footer {
-  background:radial-gradient(ellipse at 50% 104%,#595959 0%,#303030 54%,#191919 100%);
+  background:radial-gradient(ellipse at 65% 110%,#403e39,transparent 78%),#191918;
   color:#fafafa;overflow:hidden;isolation:isolate;padding-bottom:0
+}
+.footer::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:repeating-radial-gradient(ellipse 80% 100% at 100% 100%,
+    transparent 0 15px,#f5e4c929 16px,transparent 17px);
+  mask-image:radial-gradient(ellipse 80% 100% at 100% 100%,
+    transparent 72%,#0004 90%,#000 106%,transparent 135%);
 }
 .footerMain {display:grid;grid-template-columns:1.5fr 1fr .5fr;gap:6%;align-items:start}
 .footerMain h2 {font-size:clamp(54px,5.8vw,102px);line-height:.94}
