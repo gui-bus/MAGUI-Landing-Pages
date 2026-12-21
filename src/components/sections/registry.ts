@@ -350,9 +350,9 @@ export const sections: SectionEntry[] = [
     cardImage: "/images/step/project-cover.webp",
     industry: "Serviços",
     projectType: "Sneaker care premium",
-    seoTitle: "MAGUI.studio | Sneaker care studio | STEP",
+    seoTitle: "MAGUI.studio | STEP",
     seoDescription:
-      "Landing page da STEP para um estúdio técnico de sneaker care, com foco em preservação, processo, restauração visual e posicionamento premium.",
+      "Conheça o estúdio STEP, compare o antes e depois da limpeza e solicite uma avaliação para higienizar, restaurar ou conservar seu tênis.",
     goal: "Comunicar precisão técnica, conservação e resultado premium para sneakers de valor.",
     tags: ["Sneaker care", "Restauração", "Premium"],
     visible: true,

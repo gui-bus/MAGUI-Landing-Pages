@@ -1,68 +1,19 @@
 "use client";
 
-import { motion } from "framer-motion";
-import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import { useId, useState } from "react";
+import { Plus } from "@phosphor-icons/react";
 
-const ease = [0.22, 1, 0.36, 1] as const;
-
-export function StepReveal({
-  children,
-  className,
-  delay = 0,
-  amount = 0.2,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-  amount?: number;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount }}
-      transition={{ duration: 0.8, delay, ease }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-export function StepHoverCard({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <motion.div
-      whileHover={{ y: -6, scale: 1.01 }}
-      transition={{ duration: 0.34, ease }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-type HoverLinkProps = ComponentProps<typeof Link> & {
-  className?: string;
-  children: ReactNode;
-};
-
-export function StepHoverLink({
-  children,
-  className,
-  ...props
-}: HoverLinkProps) {
-  return (
-    <motion.div whileHover={{ y: -2 }} transition={{ duration: 0.28, ease }}>
-      <Link {...props} className={className}>
-        {children}
-      </Link>
-    </motion.div>
-  );
+export function StepAccordion({ items, initial = -1 }: { items: string[][]; initial?: number }) {
+  const [open, setOpen] = useState(initial);
+  const id = useId();
+  return <div className="st-list">
+    {items.map(([title, body], i) => (
+      <div key={title}>
+        <h3><button aria-expanded={open === i} aria-controls={id+i} onClick={() => setOpen(open === i ? -1 : i)}>
+          {title}<Plus />
+        </button></h3>
+        <div id={id+i} className="st-answer" aria-hidden={open !== i}><div><p>{body}</p></div></div>
+      </div>
+    ))}
+  </div>;
 }
