@@ -78,8 +78,8 @@
   },
   "haven": {
     "directory": "haven",
-    "photo": "haven-portfolio-acolhimento.webp",
-    "logo": "logo-branco.webp"
+    "photo": "retrato.webp",
+    "logo": "haven-light.svg"
   },
   "step": {
     "directory": "step",
