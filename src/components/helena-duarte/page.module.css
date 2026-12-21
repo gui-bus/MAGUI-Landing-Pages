@@ -203,8 +203,8 @@
   border-radius:inherit;
 }
 .personalSection {padding-top:clamp(78px,7vw,120px)}
-.hero>img,.placesPhotos,.placesPhoto,.placesPhotoInner {position:absolute;inset:0;z-index:-2}
-.hero>img {object-position:42% 6%;animation:focusPortrait 1.8s var(--ease)}
+.heroPhoto,.placesPhotos,.placesPhoto,.placesPhotoInner {position:absolute;inset:0;z-index:-2}
+.heroPhoto img {object-position:42% 6%;animation:focusPortrait 1.8s var(--ease)}
 .hero:before,.placesExperience:before,.propertyImageButton:after {
   position:absolute;content:"";inset:0;pointer-events:none;z-index:-1;
   background:linear-gradient(#1010109c,transparent 28%,#10101014 41%,#111111bf 87%,#111111b3)
@@ -288,7 +288,8 @@
 
 /* Consultation */
 .processGrid {margin-top:54px;text-align:left;gap:36px}
-.processGrid article {flex:1;border-top:1px solid var(--line);padding-top:22px}
+.processGrid article {flex:1}
+.processLine {display:block;height:1px;background:var(--line);transform-origin:left;margin-bottom:22px}
 .processMark {display:block;color:var(--graphite);font:italic 500 40px var(--display)}
 .processGrid h3 {margin:24px 0 14px}
 .processGrid p {font-size:15px}
@@ -367,7 +368,7 @@
 @media(max-width:760px) {
   .page {--edge:5.5vw;--space:68px;font-size:15px}
   .hero {padding:295px 14px 112px;min-height:clamp(670px,94svh,860px)}
-  .hero>img {object-position:24% top}
+  .heroPhoto img {object-position:24% top}
   .heroContent>p {font-size:10px;letter-spacing:.14em}
   .hero h1 {font-size:15vw;margin:18px 0 30px}
   .heroLinks {gap:8px}

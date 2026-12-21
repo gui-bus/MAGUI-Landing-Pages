@@ -18,6 +18,36 @@ export function HelenaMotion() {
       media.add("(prefers-reduced-motion: no-preference)", () => {
         const removers: (() => void)[] = [];
 
+        const hero = page.querySelector(`.${s.hero}`);
+        const cover = hero?.querySelector(`.${s.heroPhoto}`);
+        if (hero && cover) gsap.to(cover, {
+          yPercent: 14,
+          ease: "none",
+          scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
+        });
+
+        const portrait = page.querySelector(`.${s.personalPortrait}`);
+        if (portrait && portrait.getBoundingClientRect().top >= window.innerHeight) {
+          // A single mask crosses the gaps only after the center portrait opens.
+          gsap.timeline({
+            scrollTrigger: { trigger: portrait, start: "top 80%", once: true },
+          })
+            .fromTo(portrait,
+              { clipPath: "inset(0% 50% 0% 50%)" },
+              {
+                clipPath: "inset(0% 0% 0% 0%)",
+                duration: 1.15,
+                ease: "power2.inOut",
+                clearProps: "clipPath",
+              },
+            )
+            .fromTo(portrait.querySelectorAll("img"),
+              { scale: 1.07 },
+              { scale: 1, duration: 1.45, ease: "power2.out", clearProps: "transform" },
+              0,
+            );
+        }
+
         page.querySelectorAll<HTMLElement>("[data-helena-count]").forEach(number => {
           const finalValue = Number(number.dataset.helenaCount);
           const original = number.textContent;
@@ -34,17 +64,21 @@ export function HelenaMotion() {
           });
           removers.push(() => { number.textContent = original; });
         });
-        const portrait = page.querySelector(`.${s.personalPortrait}`);
-        if (portrait) gsap.timeline({
-          defaults: { ease: "power3.out" },
-          scrollTrigger: { trigger: portrait, start: "top 88%", once: true },
-        })
-          .fromTo(portrait.children, { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: .9, stagger: .13, clearProps: "clipPath" });
+        const listings = page.querySelector(`.${s.propertyGrid}`);
+        if (listings?.childElementCount) gsap.from(listings.querySelectorAll("img"), {
+          scale: 1.09, duration: 1.1, stagger: .12, ease: "power3.out", clearProps: "transform",
+          scrollTrigger: { trigger: listings, start: "top 88%", once: true },
+        });
 
         const steps = page.querySelector(`.${s.processGrid}`);
-        if (steps) gsap.from(steps.querySelectorAll(`.${s.processMark}`), {
-          clipPath: "inset(0 100% 0 0)", duration: .75, stagger: .14, ease: "power2.out",
-          scrollTrigger: { trigger: steps, start: "top 88%", once: true },
+        steps?.querySelectorAll("article").forEach((step, index) => {
+          const delay = index * .1;
+          gsap.timeline({
+            defaults: { ease: "power2.out", clearProps: "transform,opacity" },
+            scrollTrigger: { trigger: step, start: "top 88%", once: true },
+          })
+            .from(step.querySelector(`.${s.processLine}`), { scaleX: 0, duration: .65 }, delay)
+            .from(step.querySelector(`.${s.processMark}`), { opacity: 0, x: -12, duration: .45 }, delay + .08);
         });
 
         const signature = page.querySelector(`.${s.signature}`);

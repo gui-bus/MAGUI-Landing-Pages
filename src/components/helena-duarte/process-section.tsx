@@ -18,6 +18,7 @@ export function HelenaProcessSection() {
       <div className={s.processGrid}>
         {stages.map(([title, text], index) => (
           <article key={title}>
+            <span className={s.processLine} aria-hidden="true" />
             <span className={s.processMark}>0{index + 1}</span>
             <h3>{title}</h3><p>{text}</p>
           </article>
