@@ -34,7 +34,6 @@ const mockEntry: SectionEntry = {
   goal: "Transformar cardápio em experiência vibrante.",
   tags: ["Cardápio", "Pedidos"],
   visible: true,
-  component: () => null,
 };
 
 describe('SEO & Metadata Utils', () => {

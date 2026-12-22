@@ -1,38 +1,12 @@
-import type { ComponentType } from "react";
-import AuroraLanding from "@/components/sections/aurora";
+import type { projectComponents } from "./project-components";
 import caioNunesCover from "../../../public/images/caio-nunes/project-cover.webp";
 import helenaDuarteCover from "../../../public/images/helena-duarte/project-cover.webp";
 import havenCover from "../../../public/images/haven/project-cover.webp";
-import CaioNunesLanding from "@/components/sections/caio-nunes";
-import HelenaDuarteLanding from "@/components/sections/helena-duarte";
-import Landing02NachoLibre from "@/components/sections/nacho-libre";
-import Landing03CosmeticoEssencial from "@/components/sections/vitta";
-import Landing05Pulse from "@/components/sections/pulse";
-import FlowLanding from "@/components/sections/flow";
-import BitesLanding from "@/components/sections/bites";
-import KromaLanding from "@/components/sections/kroma";
-import Landing13LogisticaFria from "@/components/sections/landing-13-logistica-fria";
-import CazeTVLanding from "@/components/sections/cazetv";
-import Landing15Ciberseguranca from "@/components/sections/landing-15-ciberseguranca";
-import Landing16ConfeitariaLaCreme from "@/components/sections/la-creme";
-import Landing17ModaCircular from "@/components/sections/landing-17-moda-circular";
-import Landing18VinhoAltitude from "@/components/sections/landing-18-vinho-altitude";
-import Landing19LaboratorioFarmaceutico from "@/components/sections/landing-19-laboratorio-farmaceutico";
-import Landing20InfraestruturaPortuaria from "@/components/sections/landing-20-infraestrutura-portuaria";
-import Landing21Shinobi from "@/components/sections/shinobi";
-import SayegLanding from "@/components/sections/sayeg";
-import PowervetLanding from "@/components/sections/powervet";
-import ArcoLanding from "@/components/sections/arco";
-import DragonTattooLanding from "@/components/sections/dragon-tattoo";
-import FloraLanding from "@/components/sections/flora";
-import HavenLanding from "@/components/sections/haven";
-import StepLanding from "@/components/sections/step";
 
 export type SectionEntry = {
   aliases?: string[];
   category: string;
   cardImage?: string;
-  component: ComponentType;
   description: string;
   goal: string;
   index: string;
@@ -40,7 +14,7 @@ export type SectionEntry = {
   projectType: string;
   seoDescription?: string;
   seoTitle?: string;
-  slug: string;
+  slug: keyof typeof projectComponents;
   tags: string[];
   title: string;
   visible: boolean;
@@ -61,7 +35,6 @@ export const sections: SectionEntry[] = [
     goal: "Apresentar um empreendimento residencial com narrativa visual, exploração de plantas e navegação fluida entre arquitetura, espaços e localização.",
     tags: ["Empreendimento", "Arquitetura", "Experiência digital"],
     visible: true,
-    component: AuroraLanding,
   },
   {
     index: "23",
@@ -77,7 +50,6 @@ export const sections: SectionEntry[] = [
     goal: "Aproximar a conquista do primeiro imóvel com informação clara, planejamento e atendimento acolhedor.",
     tags: ["Primeiro imóvel", "Minha Casa, Minha Vida", "Planejamento"],
     visible: true,
-    component: CaioNunesLanding,
   },
   {
     index: "22",
@@ -93,7 +65,6 @@ export const sections: SectionEntry[] = [
     goal: "Transformar a busca por um imóvel em uma experiência de curadoria, confiança e contato personalizado.",
     tags: ["Curadoria imobiliária", "Imóveis", "Atendimento pessoal"],
     visible: true,
-    component: HelenaDuarteLanding,
   },
   {
     index: "01",
@@ -112,7 +83,6 @@ export const sections: SectionEntry[] = [
     goal: "Transformar cardápio, atendimento e atmosfera em uma experiência digital vibrante.",
     tags: ["Cardápio", "Pedidos", "Experiência de marca"],
     visible: false,
-    component: Landing02NachoLibre,
   },
   {
     index: "02",
@@ -131,7 +101,6 @@ export const sections: SectionEntry[] = [
     goal: "Comunicar confiança, cuidado e protocolos personalizados para consultas de alto valor.",
     tags: ["Clínica", "Tratamentos", "Autoridade"],
     visible: true,
-    component: Landing03CosmeticoEssencial,
   },
   {
     index: "03",
@@ -150,7 +119,6 @@ export const sections: SectionEntry[] = [
     goal: "Apresentar coleções, tecnologia têxtil e compra assistida com visual editorial.",
     tags: ["Lookbook", "E-commerce", "Performance"],
     visible: false,
-    component: Landing05Pulse,
   },
   {
     index: "04",
@@ -169,7 +137,6 @@ export const sections: SectionEntry[] = [
     goal: "Explicar projetos completos de energia solar para residências, empresas e indústrias.",
     tags: ["Energia solar", "B2B", "Sustentabilidade"],
     visible: true,
-    component: KromaLanding,
   },
   {
     index: "05",
@@ -188,7 +155,6 @@ export const sections: SectionEntry[] = [
     goal: "Valorizar vitrine, encomendas e doces autorais com apelo sensorial.",
     tags: ["Confeitaria", "Encomendas", "Produtos autorais"],
     visible: true,
-    component: Landing16ConfeitariaLaCreme,
   },
   {
     index: "06",
@@ -207,7 +173,6 @@ export const sections: SectionEntry[] = [
     goal: "Construir universo de marca, sabores e compra direta para um público jovem.",
     tags: ["Lançamento", "Produto", "Marca conceitual"],
     visible: true,
-    component: Landing21Shinobi,
   },
   {
     index: "07",
@@ -226,7 +191,6 @@ export const sections: SectionEntry[] = [
     goal: "Transformar clássicos fritos em uma experiência moderna, crocante e desejável.",
     tags: ["Comfort food", "Delivery", "Marca premium"],
     visible: false,
-    component: BitesLanding,
   },
   {
     index: "08",
@@ -245,7 +209,6 @@ export const sections: SectionEntry[] = [
     goal: "Apresentar autoridade, especialidades e atendimento personalizado para gerar agendamentos.",
     tags: ["Visagismo", "Micropigmentação", "Marca pessoal"],
     visible: true,
-    component: SayegLanding,
   },
   {
     index: "09",
@@ -263,7 +226,6 @@ export const sections: SectionEntry[] = [
     goal: "Transmitir autoridade médica, acolhimento e estrutura para gerar agendamentos.",
     tags: ["Veterinária", "Animais exóticos", "Agendamento"],
     visible: true,
-    component: PowervetLanding,
   },
   {
     index: "10",
@@ -281,7 +243,6 @@ export const sections: SectionEntry[] = [
     goal: "Apresentar tecnologia, vida marinha e consultoria para montagem e evolução de reefs.",
     tags: ["Aquarismo marinho", "Reef", "Corais"],
     visible: true,
-    component: FlowLanding,
   },
   {
     index: "11",
@@ -300,7 +261,6 @@ export const sections: SectionEntry[] = [
     goal: "Comunicar cuidado humano, tecnologia e tratamentos odontológicos para gerar agendamentos.",
     tags: ["Odontologia", "Sorriso", "Agendamento"],
     visible: true,
-    component: ArcoLanding,
   },
   {
     index: "12",
@@ -319,7 +279,6 @@ export const sections: SectionEntry[] = [
     goal: "Comunicar exclusividade, tradicao oriental e excelencia tecnica para gerar consultas qualificadas.",
     tags: ["Tatuagem oriental", "Arte japonesa", "Projetos autorais"],
     visible: false,
-    component: DragonTattooLanding,
   },
   {
     index: "13",
@@ -337,7 +296,6 @@ export const sections: SectionEntry[] = [
     goal: "Comunicar acolhimento, previsibilidade e atendimento humanizado para gerar confiança e agendamentos.",
     tags: ["Inclusão", "Autismo", "Atendimento humanizado"],
     visible: true,
-    component: HavenLanding,
   },
   {
     index: "14",
@@ -356,7 +314,6 @@ export const sections: SectionEntry[] = [
     goal: "Comunicar precisão técnica, conservação e resultado premium para sneakers de valor.",
     tags: ["Sneaker care", "Restauração", "Premium"],
     visible: true,
-    component: StepLanding,
   },
   {
     index: "15",
@@ -371,7 +328,6 @@ export const sections: SectionEntry[] = [
     goal: "Comunicar controle operacional, rastreabilidade e confiança para cargas sensíveis.",
     tags: ["SLA", "Rastreabilidade", "Operação"],
     visible: false,
-    component: Landing13LogisticaFria,
   },
   {
     index: "15",
@@ -391,7 +347,6 @@ export const sections: SectionEntry[] = [
     goal: "Inspirar ambientes vivos e sofisticados através de plantas, curadoria e experiências de cultivo.",
     tags: ["Plantas ornamentais", "Garden center", "Decoração natural"],
     visible: false,
-    component: FloraLanding,
   },
   {
     index: "16",
@@ -407,7 +362,6 @@ export const sections: SectionEntry[] = [
     goal: "Engajar fãs com transmissões esportivas ao vivo e entretenimento.",
     tags: ["Streaming", "Esportes", "Entretenimento"],
     visible: false,
-    component: CazeTVLanding,
   },
   {
     index: "17",
@@ -422,7 +376,6 @@ export const sections: SectionEntry[] = [
     goal: "Traduzir proteção, governança e resposta para times executivos.",
     tags: ["Segurança", "Governança", "Monitoramento"],
     visible: false,
-    component: Landing15Ciberseguranca,
   },
   {
     index: "18",
@@ -436,7 +389,6 @@ export const sections: SectionEntry[] = [
     goal: "Elevar reparo, redesign e curadoria como serviço de moda premium.",
     tags: ["Circularidade", "Atelier", "Sustentabilidade"],
     visible: false,
-    component: Landing17ModaCircular,
   },
   {
     index: "19",
@@ -451,7 +403,6 @@ export const sections: SectionEntry[] = [
     goal: "Apresentar origem, portfólio e clube de vinhos com narrativa sensorial.",
     tags: ["Vinhos", "Clube", "Experiência"],
     visible: false,
-    component: Landing18VinhoAltitude,
   },
   {
     index: "20",
@@ -465,7 +416,6 @@ export const sections: SectionEntry[] = [
     goal: "Comunicar pesquisa, qualidade e transferência tecnológica com rigor institucional.",
     tags: ["P&D", "Qualidade", "Indústria"],
     visible: false,
-    component: Landing19LaboratorioFarmaceutico,
   },
   {
     index: "21",
@@ -480,7 +430,6 @@ export const sections: SectionEntry[] = [
     goal: "Mostrar previsibilidade, controle e capacidade operacional para grandes cargas.",
     tags: ["Operação", "Portos", "Controle"],
     visible: false,
-    component: Landing20InfraestruturaPortuaria,
   },
 ];
 
