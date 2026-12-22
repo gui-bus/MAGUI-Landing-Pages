@@ -15,6 +15,7 @@ export function VittaHeader() {
 
   useEffect(() => {
     if (!open) return;
+    const opener = trigger.current;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const first = panel.current?.querySelector<HTMLElement>("button, a");
@@ -33,7 +34,7 @@ export function VittaHeader() {
     return () => {
       document.body.style.overflow = previous;
       document.removeEventListener("keydown", keydown);
-      trigger.current?.focus({ preventScroll: true });
+      opener?.focus({ preventScroll: true });
     };
   }, [open]);
 
