@@ -196,14 +196,14 @@ export const sections: SectionEntry[] = [
     aliases: ["landing-21-shinobi"],
     title: "SHINOBI",
     description:
-      "Energético dark com hero interativa, sabores coloridos e narrativa completa de marca.",
+      "Conheça os seis sabores do energético Shinobi, explore os rótulos e monte seu pedido com latas individuais ou com o kit degustação.",
     category: "Landing Pages",
     cardImage: "/images/shinobi/project-cover.webp",
     industry: "Gastronomia",
     projectType: "Energético",
-    seoTitle: "SHINOBI | Energético dark e marca autoral | MAGUI.studio",
+    seoTitle: "MAGUI.studio | SHINOBI",
     seoDescription:
-      "Landing page da SHINOBI para energético dark, com hero interativa, sabores marcantes e construção completa de universo de marca.",
+      "Descubra os seis sabores do energético Shinobi, consulte os rótulos e monte seu pedido de latas de 269 ml ou do kit degustação pelo WhatsApp.",
     goal: "Construir universo de marca, sabores e compra direta para um público jovem.",
     tags: ["Lançamento", "Produto", "Marca conceitual"],
     visible: true,
