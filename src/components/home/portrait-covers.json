@@ -96,5 +96,25 @@
     "directory": "cazetv",
     "photo": "se-tem-copa-esquece-e-na-caze-tv.png",
     "logo": "logo-caze-tv-texto-branco.webp"
+  },
+  "piramide-parque-una": {
+    "directory": "piramide-parque-una",
+    "photo": "portfolio.webp",
+    "logo": "logo-white.svg"
+  },
+  "piramide-blog": {
+    "directory": "piramide-blog",
+    "photo": "portfolio.webp",
+    "logo": "logo-white.svg"
+  },
+  "piramide-prime": {
+    "directory": "piramide-prime",
+    "photo": "portfolio.webp",
+    "logo": "logo-white.svg"
+  },
+  "viverde-itaipava": {
+    "directory": "viverde-itaipava",
+    "photo": "portfolio.webp",
+    "logo": "logo-white.svg"
   }
 }

@@ -1,0 +1,71 @@
+.mg-filter-toggle { display:none; }
+.mg-catalog #projetos { padding: 4cqi var(--pad) 8cqi; }
+.mg-catalog h1 { font-size: 7.35cqi; }
+.mg-catalog h1 em { color:#007fa5; position:relative; }
+.mg-catalog .mg-heading { margin-bottom:4cqi; }
+.mg-search {
+  display:flex; align-items:center; gap:.75em; padding:1em 1.25em;
+  font-size:clamp(14px,1.12cqi,20px); width:max(31cqi,340px); background:white;
+  border-radius:50px; border:1px solid #17181736; transition:border-color .25s,box-shadow .25s;
+}
+.mg-search:focus-within { border-color:#007fa5; box-shadow:0 0 0 4px #008fb91c; }
+.mg-search input { flex:1; min-width:0; }
+.mg-search input:focus-visible { outline:none; }
+.mg-search input::placeholder { color:#5b6568; }
+.mg-search svg { font-size:1.38em; color:#007fa5; }
+.mg-filters,.mg-results { font-size:clamp(14px,1.05cqi,19px); }
+.mg-filters { display:grid; gap:1em; padding:1.8em 0; border-block:1px solid #17181730; }
+.mg-filters button svg { color:#007595; transition:transform .42s var(--ease); }
+.mg-filters button:hover svg { transform:rotate(-9deg) scale(1.12); }
+.mg-filters button[aria-pressed=true] svg { color:#8ce4fa; }
+.mg-filters > div,.mg-results { display:flex; flex-wrap:wrap; align-items:center; gap:.55em; }
+.mg-filters strong { width:6.4em; font-size:1.1em; letter-spacing:-.035em; }
+.mg-filters button,.mg-results button {
+  display:flex; align-items:center; gap:.5em; padding:.62em .92em; border-radius:60px;
+  border:1px solid #17181738; font-weight:620; transition:color .3s,background-color .3s,border-color .3s;
+}
+.mg-filters button:hover,.mg-results button:hover { border-color:#008fb9; background-color:#d8f2f8; }
+.mg-catalog #projetos button[aria-pressed=true] { background-color:var(--ink); border-color:transparent; color:white; }
+.mg-results { padding:1.45em 0 2em; }
+.mg-results strong { margin-right:auto; }
+.mg-results svg { font-size:1.35em; color:#007fa5; }
+.mg-results [aria-pressed=true] svg { color:#8ce4fa; }
+.mg-results button:not([aria-pressed]) { border:0; color:#006d8c; }
+.mg-empty { font-size:clamp(20px,2cqi,32px); text-align:center; padding:5cqi 0; }
+.mg-catalog .mg-cover:has([data-cover-project^="piramide-"],[data-cover-project="viverde-itaipava"]) .studio-project-cover-shade {
+  background:linear-gradient(0deg,#07141ace,transparent 68%);
+}
+.mg-catalog :is([data-cover-project^="piramide-"],[data-cover-project="viverde-itaipava"]) img { filter:brightness(0) invert(1); }
+.mg-catalog .mg-cover:has([data-cover-project="piramide-blog"]) > img { object-position:34% center !important; }
+@media(min-width:1100px) {
+  .mg-catalog .mg-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:3.5cqi 1.75cqi; }
+  .mg-catalog .mg-grid .mg-piece:nth-child(even) { top:auto; }
+  .mg-catalog .mg-grid .mg-piece:nth-child(3n+2) { position:relative; top:3cqi; }
+  .mg-catalog .mg-piece h3 { font-size:1.85cqi; }
+  .mg-catalog .studio-project-cover-lacreme { font-size:2.8cqi; }
+  .mg-catalog .mg-phone { border-width:.25cqi; }
+}
+@media(max-width:960px) {
+  .mg-filter-toggle { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; width:100%; padding:13px 0; border-block:1px solid #17181730; }
+  .mg-filter-toggle svg { color:#007fa5; font-size:20px; }
+  .mg-filter-toggle span { margin-left:auto; max-width:48%; text-align:right; color:#007595; font-size:12px; }
+  .mg-filters[data-expanded=false] { display:none; }
+  .mg-filters { border-top:0; animation:mg-in .4s var(--ease); }
+  .mg-filters strong { width:100%; }
+  .mg-catalog .mg-heading { flex-direction:column; align-items:start; }
+  .mg-search { width:100%; }
+  .mg-catalog h1 { font-size:10cqi; }
+}
+@media(max-width:760px) {
+  .mg-catalog #projetos { padding-block:32px 60px; }
+  .mg-catalog .mg-heading { gap:28px; margin-bottom:22px; }
+  .mg-catalog h1 { font-size:11.3cqi; }
+  .mg-filters,.mg-results { font-size:13px; }
+  .mg-filters { padding:18px 0; gap:18px; }
+  .mg-filters button,.mg-results button { padding:.6em .8em; }
+  .mg-filters button svg { width:21px; height:21px; }
+  .mg-results strong { margin-right:auto; }
+  .mg-results button:not([aria-pressed]) { padding-inline:0; margin-left:auto; }
+  .mg-search input { font-size:16px; }
+  .mg-search input::placeholder { font-size:13px; }
+}
