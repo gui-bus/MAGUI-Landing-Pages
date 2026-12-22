@@ -5,16 +5,19 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, PaperPlaneTilt, WhatsappLogo, X } from "@phosphor-icons/react/ssr";
 import { currentQuestion, formats, results, total, type Answer } from "./project-guide";
 import { ZoeRobot } from "./zoe-robot";
+import { answerQuestion, type ProjectInfo, type Turn } from "./zoe-knowledge";
 import "./zoe.css";
 
-const greeting = "Oi, sou a Zoe! O que você quer criar com a MAGUI.studio?";
+const welcome = "Oi, sou a Zoe, assistente da MAGUI.studio! 👋 Como posso te ajudar hoje?";
+const prompts = ["Quanto custa um site?", "Qual é o prazo de entrega?", "Como funciona o processo de criação?"];
+const whatsappUrl = (text: string) => `https://wa.me/5512981847553?text=${encodeURIComponent(text)}`;
 const help = "Preciso de ajuda para decidir";
 const skip = "Pular por enquanto";
 const ZOE_OPEN_EVENT = "zoe:open";
 const teasers = [
-  "Oi! Posso te ajudar a imaginar sua nova página?",
+  "Oi! 👋 Posso te ajudar a imaginar sua nova página?",
   "Bateu alguma dúvida? Em um minutinho eu te guio por aqui!",
-  "Tem uma ideia legal? Adoraria ouvir e tirar do papel com você.",
+  "Tem uma ideia legal? 💡 Adoraria ajudar você a tirá-la do papel.",
   "Vem conversar comigo! Vamos encontrar o formato ideal para o seu projeto.",
 ];
 
@@ -30,10 +33,16 @@ export function OpenZoeButton({ label = "Conversar com a Zoe" }: { label?: strin
   );
 }
 
-export function Brief() {
+export function Brief({ projects }: { projects: ProjectInfo[] }) {
   const thread = useRef<HTMLDivElement>(null);
+  const composer = useRef<HTMLDivElement>(null);
+  const focusAfterAdvance = useRef(false);
+  const currentStage = useRef<HTMLDivElement>(null);
   const follow = useRef(true);
   const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<"name" | "menu" | "questions" | "project">("menu");
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [fromQuestions, setFromQuestions] = useState(false);
   const [started, setStarted] = useState(false);
   const [teaserIndex, setTeaserIndex] = useState(0);
   const [teaserVisible, setTeaserVisible] = useState(false);
@@ -45,26 +54,37 @@ export function Brief() {
   const [format, setFormat] = useState("");
   const [values, setValues] = useState<string[]>([]);
   const [draft, setDraft] = useState("");
-  const firstName = values[0]?.split(/\s+/)[0];
+  const name = values[0] ?? "";
+  const askingName = mode === "name" || (mode !== "menu" && !name);
+  const greeting = (fromQuestions ? "" : `Prazer, ${name}! 😊 `) + "O que você quer criar com a MAGUI.studio?";
+  const intro = `Prazer, ${name}! 😊 Escreva sua dúvida ou escolha uma das perguntas abaixo.`;
   const fields = [
-    { title: "Nome", prompt: "Como posso te chamar?", placeholder: "Seu nome", limit: 80, auto: "name" },
-    { title: "Empresa ou marca", prompt: (firstName ? `Prazer, ${firstName}! ` : "") + "Qual é o nome da sua empresa ou marca?", placeholder: "Empresa ou marca", limit: 100, auto: "organization" },
+    { title: "Nome ou apelido", prompt: "Como você quer que eu te chame?", placeholder: "Seu nome ou apelido", limit: 80, auto: "nickname" },
+    { title: "Empresa ou marca", prompt: "Qual é o nome da sua empresa ou marca?", placeholder: "Empresa ou marca", limit: 100, auto: "organization" },
     { title: "Instagram", prompt: "Tem um Instagram que a gente possa conhecer?", placeholder: "@perfil ou link", limit: 160, auto: "off" },
-    { title: "Site atual", prompt: "E já tem um site? Se tiver, me manda o link.", placeholder: "www.seusite.com.br", limit: 250, auto: "url" },
+    { title: "Site atual", prompt: "E o site? Se já tiver um, pode me mandar o link.", placeholder: "www.seusite.com.br", limit: 250, auto: "url" },
     { title: "Minha ideia", prompt: guided ? "Quer acrescentar algum detalhe ou referência antes de falar com a equipe?" : "Me conta um pouco da sua ideia. O que você quer divulgar? Tem alguma referência ou prazo em mente?", placeholder: "Escreva sua ideia…", limit: 700, auto: "off" },
   ];
-  const field = format ? fields[values.length] : undefined;
+  const field = askingName ? fields[0] : format ? fields[values.length] : undefined;
   const done = !!format && !field;
   const question = guided && !format ? currentQuestion(path) : null;
   const result = guided && path.length === total ? results[path[3].next as keyof typeof results] : null;
-  const suggestion = result ? `Minha sugestão é ${result.title}. ${result.reason}` : "";
-  const message = done ? "Tudo pronto! Vou deixar nossa conversa organizada para você enviar à equipe pelo WhatsApp."
-    : field?.prompt ?? question?.text ?? (suggestion || greeting);
+  const suggestion = result ? `💡 ${name}, minha sugestão é ${result.title}. ${result.reason}` : "";
+  const last = turns.at(-1);
+  const response = (turn?: Turn) => turn?.reply ?? intro;
+  const showQuestions = mode === "questions" || fromQuestions;
+  const message = askingName ? fields[0].prompt : mode === "menu" ? welcome : mode === "questions" ? response(last)
+    : done ? `Tudo pronto, ${name}! 🎉 Organizei nossa conversa para você enviar à equipe pelo WhatsApp.`
+    : field?.prompt ?? (question ? question.text : suggestion || greeting);
   const history = [
+    ...(mode === "questions" || mode === "project" ? [[welcome, showQuestions ? "Tenho uma dúvida" : "Quero começar um projeto"]] : []),
+    ...(name && !askingName && mode !== "menu" ? [[fields[0].prompt, name]] : []),
+    ...(showQuestions ? turns.map((turn, i) => [response(turns[i - 1]), turn.text]) : []),
+    ...(fromQuestions ? [[response(last), "Começar um projeto"]] : []),
     ...(guided || format ? [[greeting, guided ? help : format]] : []),
     ...path.map(answer => [answer.question, answer.labels.join(" · ")]),
     ...(result && format ? [[suggestion, "Usar esta sugestão"]] : []),
-    ...values.map((value, i) => [fields[i].prompt, value || skip]),
+    ...values.slice(1).map((value, i) => [fields[i + 1].prompt, value || skip]),
   ];
   const writing = characters !== null;
 
@@ -115,27 +135,44 @@ export function Brief() {
     const timer = window.setInterval(() => {
       const count = Math.floor((performance.now() - start) / (message.length > 90 ? 10 : 16));
       if (count >= message.length || reduced.matches) setCharacters(null);
-      else if (count > 0) setCharacters(count);
+      else if (count > 0) {
+        // Keep emoji surrogate pairs together during the typing animation.
+        setCharacters(/[\uD800-\uDBFF]/.test(message[count - 1]) ? count + 1 : count);
+      }
     }, 32);
     return () => window.clearInterval(timer);
   }, [started, writing, message]);
 
   useLayoutEffect(() => {
     const body = thread.current;
-    if (body && follow.current) body.scrollTop = body.scrollHeight;
-  }, [history.length, characters]);
+    if (!body || !follow.current) return;
+    if (mode === "questions" && last && currentStage.current) {
+      const top = currentStage.current.getBoundingClientRect().top - body.getBoundingClientRect().top;
+      body.scrollTop += top - 12;
+    } else body.scrollTop = body.scrollHeight;
+  }, [history.length, characters, message, mode, last]);
+
+  useLayoutEffect(() => {
+    if (!focusAfterAdvance.current) return;
+    focusAfterAdvance.current = false;
+    const input = composer.current?.querySelector<HTMLInputElement | HTMLTextAreaElement>("input, textarea");
+    (input ?? thread.current)?.focus({ preventScroll: true });
+  });
 
   function advance(back = false) {
     follow.current = true;
+    focusAfterAdvance.current = true;
     setCharacters(back ? null : 0);
     setSelected([]);
     setDraft("");
-    thread.current?.focus({ preventScroll: true });
   }
 
   function goBack() {
     advance(true);
-    if (values.length) {
+    if (mode === "menu") {
+      setDraft(name);
+      setMode("name");
+    } else if (values.length > 1) {
       setDraft(values.at(-1) ?? "");
       setValues(values.slice(0, -1));
     } else if (format) setFormat("");
@@ -143,7 +180,24 @@ export function Brief() {
       const previous = path.slice(0, -1);
       if (currentQuestion(previous)?.exclusive) setSelected(path.at(-1)!.labels);
       setPath(previous);
-    } else setGuided(false);
+    } else if (guided) setGuided(false);
+    else {
+      setMode(fromQuestions ? "questions" : "menu");
+      setFromQuestions(false);
+    }
+  }
+
+  function startProject() {
+    setFromQuestions(mode === "questions");
+    setMode("project");
+    advance();
+  }
+
+  function ask(text: string) {
+    if (writing || !text.trim()) return;
+    const turn = answerQuestion(text.trim(), last, projects);
+    setTurns([...turns, turn]);
+    advance();
   }
 
   function answer(labels: string[], next: Answer["next"]) {
@@ -174,12 +228,22 @@ export function Brief() {
 
   function submitField(value: string) {
     if (!field || writing) return;
+    if (askingName && !value.trim()) return;
+    if (mode === "name") {
+      setMode("menu");
+      setValues([value.trim()]);
+      advance();
+      return;
+    }
     setValues([...values, value.trim()]);
     advance();
   }
 
+  const context = showQuestions && last?.topic && "Minha dúvida: " + [last.context, last.text].filter(Boolean).join("\n");
+  const contact = whatsappUrl(`Olá, MAGUI.studio! ${name ? `Pode me chamar de ${name}. ` : ""}${context || "Gostaria de falar com a equipe."}`);
   const whatsapp = [
     "Olá, MAGUI.studio! Gostaria de conversar sobre um projeto.",
+    context,
     values.slice(0, 4).map((value, i) => {
       const text = i === 2 && /^[\w.]+$/.test(value) ? "@" + value : value;
       return value && `*${fields[i].title}:* ${text}`;
@@ -192,18 +256,23 @@ export function Brief() {
   const options = question ? question.options.map(([label]) => label)
     : result ? ["Usar esta sugestão", "Refazer perguntas"] : [...formats, help];
   const multiple = !!question?.exclusive;
-  const stage = done ? "Tudo pronto" : field ? values.length === 4 ? "Sua ideia" : "Seu perfil"
+  const stage = mode === "menu" ? "Boas-vindas" : askingName ? "Seu nome" : mode === "questions" ? "Tire suas dúvidas"
+    : done ? "Tudo pronto" : field ? values.length === 4 ? "Sua ideia" : "Seu perfil"
     : question ? `Projeto · ${path.length + 1} de ${total}` : result ? "Minha sugestão" : "Seu projeto";
 
   return <div className="zoe-widget pointer-events-none fixed inset-x-0 bottom-5 z-70 mx-auto flex w-full max-w-440 flex-col items-end gap-3.5 px-5 md:bottom-7 md:px-7" data-open={open}>
     <div id="zoe-chat-window" className="zoe-widget-window" aria-hidden={!open}>
       <form className="mg-brief" aria-label="Conversa com a Zoe"
-        onSubmit={event => { event.preventDefault(); if (draft.trim()) submitField(draft); }}>
+        onSubmit={event => {
+          event.preventDefault();
+          if (mode === "questions" && !askingName) ask(draft);
+          else if (draft.trim()) submitField(draft);
+        }}>
         <div className="zoe-bar">
           <ZoeRobot mood={writing ? "thinking" : done || result && !format ? "celebrate" : draft || selected.length ? "happy" : history.length ? "curious" : "hello"} />
           <div><strong>Zoe</strong><span>Assistente da MAGUI.studio</span></div>
           <div className="zoe-bar-actions">
-            {!!history.length && <button type="button" aria-label="Voltar à pergunta anterior" onClick={goBack}><ArrowLeft /></button>}
+            {(mode !== "menu" || !!name) && <button type="button" aria-label={mode === "menu" ? "Alterar nome" : mode === "questions" ? "Voltar ao menu" : "Voltar à pergunta anterior"} onClick={goBack}><ArrowLeft /></button>}
             <button type="button" aria-label="Fechar conversa com a Zoe" onClick={() => setOpen(false)}><X /></button>
           </div>
         </div>
@@ -215,12 +284,29 @@ export function Brief() {
             <div className="zoe-message"><span className="sr-only">Zoe: </span>{prompt}</div>
             <div className="zoe-reply"><span className="sr-only">Você: </span>{reply}</div>
           </div>)}
-          <div className="zoe-progress">{stage}</div>
+          <div ref={currentStage} className="zoe-progress">{stage}</div>
           <div className="sr-only" role="status" id="zoe-question">{writing ? "Zoe está digitando" : message}</div>
-          <div className="zoe-message" aria-hidden="true">
+          <div className="zoe-message" data-answer={mode === "questions" && !!last} aria-hidden="true">
             {characters === 0 ? <span className="zoe-typing">Digitando <i /><i /><i /></span> : message.slice(0, characters ?? message.length)}
           </div>
-          {!writing && !field && !done && <>
+          {!writing && mode === "menu" && <div className="zoe-answers">
+            <button type="button" onClick={() => { setMode("questions"); advance(); }}>Tenho uma dúvida <ArrowRight /></button>
+            <button type="button" onClick={startProject}>Quero começar um projeto <ArrowRight /></button>
+            <Link href={contact} target="_blank" rel="noopener noreferrer">Falar com a equipe <WhatsappLogo /></Link>
+          </div>}
+          {!writing && mode === "questions" && !askingName && <>
+            {!last?.topic && <div className="zoe-answers zoe-prompts">
+              {prompts.map(prompt => <button key={prompt} type="button" onClick={() => ask(prompt)}>{prompt}<ArrowRight /></button>)}
+            </div>}
+            {last?.topic === "portfolio" && <Link className="zoe-portfolio" href={last.project?.href ?? "/projetos"}>
+              {last.project ? `Ver projeto ${last.project.title}` : "Ver portfólio"} <ArrowRight />
+            </Link>}
+            {last && <div className="zoe-next">
+              <button type="button" onClick={startProject}>Começar um projeto <ArrowRight /></button>
+              <Link href={contact} target="_blank" rel="noopener noreferrer">{last.topic ? "Levar a dúvida ao WhatsApp" : "Falar com a equipe"} <WhatsappLogo /></Link>
+            </div>}
+          </>}
+          {!writing && mode === "project" && !field && !done && <>
             {multiple && <p className="zoe-hint">Pode escolher mais de uma opção.</p>}
             <div className="zoe-answers" data-start={!guided} role="group" aria-labelledby="zoe-question">
               {options.map(label => {
@@ -235,25 +321,27 @@ export function Brief() {
             {multiple && <button className="mg-pill" type="button" disabled={!selected.length}
               onClick={() => answer(selected, path[3].next)}>Continuar {selected.length > 0 && `(${selected.length})`} <ArrowRight /></button>}
           </>}
-          {!writing && field && <div className="zoe-compose">
-            <div>
-              {values.length === 4 ?
-                <textarea rows={3} aria-label={field.title} placeholder={field.placeholder} maxLength={field.limit}
-                  value={draft} onChange={e => setDraft(e.target.value)} /> :
-                <input key={field.title} aria-label={field.title} placeholder={field.placeholder} maxLength={field.limit}
-                  autoComplete={field.auto} inputMode={field.auto === "url" ? "url" : "text"}
-                  autoCapitalize={values.length >= 2 ? "none" : "words"} enterKeyHint="send"
-                  value={draft} onChange={e => setDraft(e.target.value)} />}
-              <button type="submit" aria-label="Enviar resposta" disabled={!draft.trim()}><PaperPlaneTilt weight="fill" /></button>
-            </div>
-            <button type="button" onClick={() => submitField("")}>{skip}<ArrowRight /></button>
-          </div>}
           {!writing && done && <>
-            <Link className="mg-pill" href={`https://wa.me/5512981847553?text=${encodeURIComponent(whatsapp)}`}
+            <Link className="mg-pill" href={whatsappUrl(whatsapp)}
               target="_blank" rel="noopener noreferrer"><WhatsappLogo /> Continuar no WhatsApp</Link>
             <p className="zoe-hint">Você confirma o envio no WhatsApp.</p>
           </>}
         </div>
+        {(field || mode === "questions") && <div ref={composer} className="zoe-compose">
+          {field && !askingName && <button type="button" disabled={writing} onClick={() => submitField("")}>{skip}<ArrowRight /></button>}
+          <div>
+            {field && values.length === 4 ?
+              <textarea rows={3} aria-label={field.title} placeholder={field.placeholder} maxLength={field.limit}
+                value={draft} onChange={e => setDraft(e.target.value)} /> :
+              <input key={field?.title ?? "question"} aria-label={field?.title ?? "Sua dúvida"}
+                placeholder={field?.placeholder ?? (last ? "Faça outra pergunta…" : "Escreva sua dúvida…")}
+                maxLength={field?.limit ?? 350} autoComplete={field?.auto ?? "off"}
+                inputMode={field?.auto === "url" ? "url" : "text"} enterKeyHint="send"
+                autoCapitalize={!field ? "sentences" : values.length >= 2 ? "none" : "words"}
+                value={draft} onChange={e => setDraft(e.target.value)} />}
+            <button type="submit" aria-label={field ? "Enviar resposta" : "Enviar pergunta"} disabled={writing || !draft.trim()}><PaperPlaneTilt weight="fill" /></button>
+          </div>
+        </div>}
       </form>
     </div>
     {!open && teaserVisible && (

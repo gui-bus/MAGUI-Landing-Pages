@@ -91,7 +91,11 @@ export default async function Home(props: HomePageProps) {
       <ProcessSection />
       <FaqSection />
       <HomeFooter />
-      <Brief />
+      <Brief projects={[...featuredProjects, ...otherPortfolioProjects].map(project => ({
+        title: project.title,
+        description: project.description,
+        href: "href" in project && typeof project.href === "string" ? project.href : `/projetos/${project.slug}`,
+      }))} />
     </main>
   );
 }
