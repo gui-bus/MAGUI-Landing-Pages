@@ -12,10 +12,10 @@ const help = "Preciso de ajuda para decidir";
 const skip = "Pular por enquanto";
 const ZOE_OPEN_EVENT = "zoe:open";
 const teasers = [
-  "Oi! Quer ajuda para planejar sua página?",
-  "Posso indicar o melhor formato em 1 minuto.",
-  "Tem uma ideia? Vamos tirar do papel juntos!",
-  "Me conta o que você quer criar com a gente.",
+  "Oi! Posso te ajudar a imaginar sua nova página?",
+  "Bateu alguma dúvida? Em um minutinho eu te guio por aqui!",
+  "Tem uma ideia legal? Adoraria ouvir e tirar do papel com você.",
+  "Vem conversar comigo! Vamos encontrar o formato ideal para o seu projeto.",
 ];
 
 export function OpenZoeButton({ label = "Conversar com a Zoe" }: { label?: string }) {
