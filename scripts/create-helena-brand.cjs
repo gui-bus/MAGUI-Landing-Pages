@@ -3,7 +3,7 @@ const sharp = require(require.resolve('sharp', { paths: [require.resolve('next/p
 const directory = path.resolve(__dirname, '../public/images/helena-duarte');
 async function main() {
   // Keep identical alpha silhouettes for both production colorways.
-  const source = await sharp(path.join(directory, 'identity-green-source.png')).trim().png().toBuffer();
+  const source = await sharp(path.join(directory, 'identity-green-source.webp')).trim().png().toBuffer();
   const {width,height} = await sharp(source).metadata();
   await sharp(source).webp({lossless:true}).toFile(path.join(directory,'identity-green.webp'));
   const reversed = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><defs><filter id="white" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/></filter></defs><image width="${width}" height="${height}" href="data:image/png;base64,${source.toString('base64')}" filter="url(#white)"/></svg>`);
