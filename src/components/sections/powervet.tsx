@@ -1,31 +1,29 @@
-import { PowervetAnimationStyles } from "../powervet/animation-styles";
+import { PowervetVisitFlow } from "../powervet/booking";
 import { PowervetMotion } from "../powervet/motion";
 import { PowervetFaqSection } from "../powervet/faq-section";
 import { PowervetFooter } from "../powervet/footer";
 import { powervetDisplay, powervetText } from "../powervet/fonts";
 import { PowervetHeader } from "../powervet/header";
-import { PowervetHeroSection } from "../powervet/hero-section";
-import { PowervetSpeciesSection } from "../powervet/species-section";
 import { PowervetStructureSection } from "../powervet/structure-section";
-import { PowervetTeamServicesSection } from "../powervet/team-services-section";
+import { PowervetServices, PowervetTeam } from "../powervet/team-services-section";
+import { Visit } from "../powervet/visit";
+import { Notebook } from "../powervet/notebook";
+import "../powervet/powervet.css";
 
 export default function PowervetLanding() {
   return (
-    <main
-      data-powervet-page
-      className={`${powervetText.className} ${powervetText.variable} ${powervetDisplay.variable} overflow-x-clip bg-[#F4F1EB] text-[#021C00] [&_h1]:font-(family-name:--font-powervet-display) [&_h2]:font-(family-name:--font-powervet-display) [&_h3]:font-(family-name:--font-powervet-display)`}
-    >
-      <PowervetAnimationStyles />
+    <div id="inicio" className={`pvt ${powervetText.variable} ${powervetDisplay.variable}`}>
       <PowervetMotion />
-      <div className="relative">
-        <PowervetHeader />
-        <PowervetHeroSection />
-      </div>
-      <PowervetSpeciesSection />
-      <PowervetStructureSection />
-      <PowervetTeamServicesSection />
-      <PowervetFaqSection />
+      <PowervetHeader />
+      <PowervetVisitFlow>
+        <PowervetServices />
+        <PowervetStructureSection />
+        <PowervetTeam />
+        <Notebook />
+        <Visit />
+        <PowervetFaqSection />
+      </PowervetVisitFlow>
       <PowervetFooter />
-    </main>
+    </div>
   );
 }
