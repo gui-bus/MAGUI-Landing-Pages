@@ -68,7 +68,8 @@ export function SayegHeader() {
         aria-modal="true"
         aria-label="Menu de navegação Beatriz Sayeg"
         aria-hidden={!menuOpen}
-        className={`fixed inset-0 z-[90] grid bg-[#f0f0f0] px-5 py-5 transition-all duration-500 lg:hidden ${
+        inert={!menuOpen}
+        className={`fixed inset-0 z-[90] grid overflow-y-auto overscroll-contain bg-[#f0f0f0] px-5 pt-5 pb-[max(20px,env(safe-area-inset-bottom))] transition-opacity duration-500 lg:hidden ${
           menuOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
@@ -82,8 +83,8 @@ export function SayegHeader() {
 
           <nav className="grid flex-1 content-center">
             {sayegNav.map((item, index) => (
-              <Link key={item.href} href={item.href} onClick={closeMenu} className="group flex items-center justify-between border-b border-[#35231f]/12 py-6 transition-colors hover:text-[#8d594d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8d594d] focus-visible:ring-offset-4">
-              <span className={`${sayegDisplay.className} text-5xl text-[#262323]`}>{item.label}</span>
+              <Link key={item.href} href={item.href} onClick={closeMenu} className="group flex items-center justify-between border-b border-[#35231f]/12 py-[clamp(10px,2.5svh,24px)] transition-colors hover:text-[#8d594d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8d594d] focus-visible:ring-offset-4">
+              <span className={`${sayegDisplay.className} text-[clamp(32px,12vw,48px)] leading-none text-[#262323]`}>{item.label}</span>
                 <span className="text-xs tracking-[0.2em] text-[#8d594d]">0{index + 1}</span>
               </Link>
             ))}

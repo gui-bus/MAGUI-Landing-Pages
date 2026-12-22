@@ -20,11 +20,11 @@ export function SayegMethodSection() {
           <div data-sayeg-method-grid className="grid min-w-0 gap-px  md:grid-cols-2">
             {sayegMethod.map((step) => (
               <div key={step.number} data-sayeg-method-card>
-                <article className="group relative min-h-82.5 overflow-hidden p-6 transition-colors duration-500 hover:bg-white/[0.035] md:p-8">
+                <article className="group relative flex min-h-64 flex-col justify-between gap-16 overflow-hidden p-5 md:min-h-82.5 transition-colors duration-500 hover:bg-white/[0.035] md:p-8">
                   <span data-sayeg-method-numeral className={`${sayegDisplay.className} absolute right-5 -top-8 text-[148px] italic leading-none text-white/4.5 transition-colors group-hover:text-white/8`}>{step.number}</span>
                   <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#e4c9b9]">Etapa {step.number}</p>
-                  <div className="absolute bottom-7 left-6 right-6 md:bottom-8 md:left-8 md:right-2">
-                    <h3 className={`${sayegDisplay.className} text-5xl leading-[0.9]`}>{step.title}</h3>
+                  <div className="relative @container">
+                    <h3 className={`${sayegDisplay.className} text-[min(13cqi,48px)] leading-[1.05]`}>{step.title}</h3>
                     <p className="mt-5 text-sm leading-7 text-white/58">{step.text}</p>
                   </div>
                 </article>
