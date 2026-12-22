@@ -24,6 +24,7 @@ import { pulseWhatsapp } from "@/components/pulse/data";
 import { sayegWhatsappMessage, sayegWhatsappNumber } from "@/components/sayeg/data";
 import { shinobiWhatsappHref } from "@/components/shinobi/data";
 import { stepWhatsappMessage, stepWhatsappNumber } from "@/components/step/data";
+import { flowWhatsappMessage, flowWhatsappNumber } from "@/components/flow/data";
 import { links as vittaLinks } from "@/components/vitta/data";
 
 type ProjectWhatsappConfig = {
@@ -70,9 +71,8 @@ const projectWhatsappConfig: Record<string, ProjectWhatsappConfig> = {
   },
   bites: parseWhatsappHref(bitesWhatsapp),
   flow: {
-    phoneNumber: defaultPhoneNumber,
-    message:
-      "Oi, FLOW. Quero orientacao para montar ou evoluir meu aquario marinho.",
+    phoneNumber: flowWhatsappNumber,
+    message: flowWhatsappMessage,
   },
   flora: {
     phoneNumber: floraWhatsappNumber,
