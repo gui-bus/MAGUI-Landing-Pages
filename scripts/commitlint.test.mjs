@@ -1,6 +1,7 @@
+// @vitest-environment node
 import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test } from 'vitest';
 
 const cases = [
   ['feat(home): add real estate portal to featured projects', true],
@@ -21,6 +22,6 @@ for (const [message, valid] of cases) {
       input: message, encoding: 'utf8',
     });
     assert.equal(result.error, undefined);
-    assert.equal(result.status === 0, valid, result.stdout + result.stderr);
+    assert.equal(result.status, valid ? 0 : 1, result.stdout + result.stderr);
   });
 }

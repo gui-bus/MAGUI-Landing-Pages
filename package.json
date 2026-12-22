@@ -9,7 +9,7 @@
     "lint": "eslint",
     "test": "vitest",
     "prepare": "husky",
-    "test:commits": "node --test scripts/commitlint.test.mjs"
+    "test:commits": "vitest run scripts/commitlint.test.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
