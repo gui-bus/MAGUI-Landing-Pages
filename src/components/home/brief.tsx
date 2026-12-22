@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, PaperPlaneTilt, WhatsappLogo, X } from "@phosphor-icons/react/ssr";
 import { currentQuestion, formats, results, total, type Answer } from "./project-guide";
 import { ZoeRobot } from "./zoe-robot";
@@ -88,17 +88,19 @@ export function Brief({ projects }: { projects: ProjectInfo[] }) {
   ];
   const writing = characters !== null;
 
-  useEffect(() => {
-    const onOpen = () => setOpen(true);
-    window.addEventListener(ZOE_OPEN_EVENT, onOpen);
-    return () => window.removeEventListener(ZOE_OPEN_EVENT, onOpen);
+  const openChat = useCallback(() => {
+    setTeaserVisible(false);
+    setStarted(true);
+    setOpen(true);
   }, []);
 
   useEffect(() => {
-    if (open || teaserDismissed) {
-      setTeaserVisible(false);
-      return;
-    }
+    window.addEventListener(ZOE_OPEN_EVENT, openChat);
+    return () => window.removeEventListener(ZOE_OPEN_EVENT, openChat);
+  }, [openChat]);
+
+  useEffect(() => {
+    if (open || teaserDismissed) return;
     let hideTimer: number;
     let nextTimer: number;
     const show = (delay: number) => {
@@ -120,7 +122,6 @@ export function Brief({ projects }: { projects: ProjectInfo[] }) {
 
   useEffect(() => {
     if (!open) return;
-    setStarted(true);
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
@@ -131,15 +132,18 @@ export function Brief({ projects }: { projects: ProjectInfo[] }) {
   useEffect(() => {
     if (!started || !writing) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const start = performance.now() + 420;
+    const tick = 32;
+    let start: number | undefined;
     const timer = window.setInterval(() => {
-      const count = Math.floor((performance.now() - start) / (message.length > 90 ? 10 : 16));
+      const now = performance.now();
+      start ??= now + 420 - tick;
+      const count = Math.floor((now - start) / (message.length > 90 ? 10 : 16));
       if (count >= message.length || reduced.matches) setCharacters(null);
       else if (count > 0) {
         // Keep emoji surrogate pairs together during the typing animation.
         setCharacters(/[\uD800-\uDBFF]/.test(message[count - 1]) ? count + 1 : count);
       }
-    }, 32);
+    }, tick);
     return () => window.clearInterval(timer);
   }, [started, writing, message]);
 
@@ -344,9 +348,9 @@ export function Brief({ projects }: { projects: ProjectInfo[] }) {
         </div>}
       </form>
     </div>
-    {!open && teaserVisible && (
+    {!open && !teaserDismissed && teaserVisible && (
       <div className="zoe-teaser" role="status">
-        <button type="button" className="zoe-teaser-text" onClick={() => setOpen(true)}>
+        <button type="button" className="zoe-teaser-text" onClick={openChat}>
           {teasers[teaserIndex]}
         </button>
         <button type="button" className="zoe-teaser-close" aria-label="Dispensar aviso da Zoe" onClick={() => setTeaserDismissed(true)}>
@@ -355,7 +359,7 @@ export function Brief({ projects }: { projects: ProjectInfo[] }) {
       </div>
     )}
     <button type="button" className="zoe-launcher" aria-expanded={open} aria-controls="zoe-chat-window"
-      aria-label={open ? "Fechar assistente Zoe" : "Conversar com a Zoe"} onClick={() => setOpen(current => !current)}>
+      aria-label={open ? "Fechar assistente Zoe" : "Conversar com a Zoe"} onClick={open ? () => setOpen(false) : openChat}>
       {open ? <X weight="bold" /> : <ZoeRobot mood={teaserVisible ? "happy" : "hello"} />}
     </button>
   </div>;
