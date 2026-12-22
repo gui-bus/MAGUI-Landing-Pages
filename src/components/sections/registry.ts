@@ -257,9 +257,9 @@ export const sections: SectionEntry[] = [
     cardImage: "/images/powervet/project-cover.webp",
     industry: "Saúde",
     projectType: "Clínica veterinária especializada",
-    seoTitle: "POWERVET | Clínica veterinária de exóticos | MAGUI.studio",
+    seoTitle: "MAGUI.studio | POWERVET",
     seoDescription:
-      "Landing page da POWERVET para clínica veterinária premium, especializada em animais silvestres e exóticos, com foco em autoridade e acolhimento.",
+      "Conheça as espécies atendidas, os serviços e a estrutura da POWERVET, clínica veterinária de animais silvestres e exóticos. Solicite uma consulta pelo WhatsApp.",
     goal: "Transmitir autoridade médica, acolhimento e estrutura para gerar agendamentos.",
     tags: ["Veterinária", "Animais exóticos", "Agendamento"],
     visible: true,
