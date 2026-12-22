@@ -1,73 +1,27 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
-import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import styles from "./loading-curtain.module.css";
 
-const wordmark: Variants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.035, delayChildren: 0.05 } },
-};
-
-const letter: Variants = {
-  hidden: { opacity: 0, y: 14 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring", damping: 15, stiffness: 300 },
-  },
-};
-
 export function LoadingCurtain() {
   const pathname = usePathname();
-  const isHomePage = pathname === "/";
-  const [stage, setStage] = useState<"showing" | "revealing" | "complete">("showing");
-  const [entered, setEntered] = useState(false);
-
-  useEffect(() => {
-    if (!isHomePage) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setStage("complete");
-      return;
-    }
-    const frame = requestAnimationFrame(() => setEntered(true));
-    const reveal = window.setTimeout(() => setStage("revealing"), 1150);
-    const complete = window.setTimeout(() => setStage("complete"), 2030);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.clearTimeout(reveal);
-      window.clearTimeout(complete);
-    };
-  }, [isHomePage]);
-
-  if (!isHomePage || stage === "complete") return null;
+  if (pathname !== "/") return null;
 
   return (
-    <div
-      className={styles.curtain}
-      data-stage={stage}
-      data-entered={entered}
-      aria-hidden="true"
-    >
+    <div className={styles.curtain} aria-hidden="true">
       <div className={styles.backdrop} />
       <div className={styles.logo}>
-        <motion.div
-          className={styles.wordmark}
-          variants={wordmark}
-          initial="hidden"
-          animate={entered ? "visible" : "hidden"}
-        >
+        <div className={styles.wordmark}>
           {"MAGUI.studio".split("").map((character, index) => (
-            <motion.span
+            <span
               key={index}
-              variants={letter}
               className={index < 5 ? styles.mainLetter : index === 5 ? styles.dot : styles.studioLetter}
+              style={{ animationDelay: index * 24 + "ms" }}
             >
               {character}
-            </motion.span>
+            </span>
           ))}
-        </motion.div>
+        </div>
       </div>
     </div>
   );

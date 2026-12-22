@@ -22,6 +22,7 @@ export function HomeMotion() {
     let cleanup = () => {};
 
     async function setup() {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([
         import("gsap"), import("gsap/ScrollTrigger"),
       ]);
@@ -33,6 +34,7 @@ export function HomeMotion() {
           if (root!.querySelector(".studio-intro")) {
             gsap.to(".mg-strip textPath", {
               attr: { startOffset: -1580 }, duration: 42, ease: "none", repeat: -1,
+              scrollTrigger: { trigger: ".mg-strip", start: "top bottom", end: "bottom top", toggleActions: "play pause resume pause" },
             });
             gsap.from(".mg-stage", {
               scale: .9, clipPath: "inset(0 4% round 34px)", ease: "power1.out",
