@@ -2428,11 +2428,9 @@
 .studio-project-cover-vitta { gap:8px; }
 .studio-project-cover-vitta > span:first-child { width:28px; height:28px; }
 .studio-project-cover-vitta > span:last-child { font-size:clamp(22px,2.8cqw,48px); letter-spacing:.12em; }
-.studio-project-cover-kroma { font-size:clamp(28px,4cqw,64px); letter-spacing:.06em; }
 .studio-project-cover-lacreme { font-size:clamp(25px,3.2cqw,52px); white-space:nowrap; letter-spacing:-.08em; }
 @media(max-width:760px) {
   .studio-project-cover-vitta > span:last-child { font-size:7cqw; }
-  .studio-project-cover-kroma { font-size:10cqw; }
   .studio-project-cover-lacreme { font-size:8cqw; }
 }
 /* Mouse dragging leaves touch scrolling and keyboard navigation native. */
@@ -2451,7 +2449,6 @@
 .studio-project-cover-vitta > span:first-child { width:14cqw; height:14cqw; flex-shrink:0; }
 .studio-project-cover-vitta > span:first-child svg { width:10cqw; height:10cqw; }
 .studio-project-cover-vitta > span:last-child { font-size:18cqw; letter-spacing:.06em; }
-.studio-project-cover-kroma { font-size:24cqw; letter-spacing:.04em; }
 .studio-project-cover-lacreme { font-size:18cqw; letter-spacing:-.08em; }
 .studio-project-cover-vitta-text { font-size:23cqw; font-weight:700; letter-spacing:.06em; }
 .studio-archive .studio-projects { padding-right:4cqw; }

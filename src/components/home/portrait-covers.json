@@ -31,8 +31,8 @@
   },
   "kroma": {
     "directory": "kroma",
-    "photo": "paineis_sol.webp",
-    "logo": null
+    "photo": "portfolio.webp",
+    "logo": "kroma-light.svg"
   },
   "la-creme": {
     "directory": "lacreme",
