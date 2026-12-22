@@ -1,50 +1,56 @@
-import { HeroProjects } from "./hero-projects";
 import Link from "next/link";
+import Image from "next/image";
+import { ArrowDown, ArrowUpRight, Asterisk } from "@phosphor-icons/react/ssr";
 
 export function HeroSection() {
   return <section className="studio-hero" aria-labelledby="home-title">
     <div className="studio-hero-copy">
-      <p className="studio-label">Estúdio digital · Design sob medida</p>
-      <h1 id="home-title"><span className="studio-hero-line">Não é só</span><span className="studio-hero-line">sobre ver.</span><span className="studio-hero-line studio-hero-line-display">É sobre <span className="studio-hero-emphasis">sentir.</span></span></h1>
-      <div className="studio-hero-intro"><span className="studio-star" aria-hidden="true">✳</span><p>Páginas que traduzem a essência da sua marca, com atenção especial aos detalhes.</p></div>
-      <Link href="#destaques" className="studio-text-link studio-hero-cta">
-        <span>Conheça nossos projetos</span>
-        <svg className="studio-hero-cta-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <p className="mg-label"><Asterisk weight="bold" />Estratégia, design e desenvolvimento</p>
+      <h1 id="home-title"><span>Landing pages</span> <em>que convertem.
+        <svg className="mg-underline" viewBox="0 0 400 20" aria-hidden="true" preserveAspectRatio="none">
+          <path pathLength="1" strokeWidth="2.6" d="M3 15 Q172 -4 396 9 Q257 7 68 18" />
         </svg>
-      </Link>
+      </em></h1>
+      <p className="mg-lead">Criamos páginas sob medida para transformar visitas em pedidos de orçamento, consultas agendadas e novas oportunidades de venda.</p>
+      <div className="mg-actions">
+        <Link href={`https://wa.me/5512981847553?text=${encodeURIComponent("Olá, MAGUI.studio! Gostaria de solicitar um orçamento para uma landing page.")}`} target="_blank" rel="noopener noreferrer" className="mg-pill">Pedir orçamento <ArrowUpRight /></Link>
+        <Link href="#destaques">Ver projetos <ArrowDown /></Link>
+      </div>
     </div>
-    <HeroProjects />
+    <div className="mg-art" aria-hidden="true">
+      <div className="mg-wall">
+        {[
+          ["arco.webp", "powervet.webp", "parque-una.webp", "blog.webp"],
+          ["vitta-mobile.webp", "haven-mobile.webp", "flow-mobile.webp"]
+        ].map((screens, column) => <div key={column}>
+          {screens.map(file => <Image key={file} src={"/utils/home-projects/"+file}
+            width={column ? 390 : 1600} height={column ? 800 : 838} alt=""
+            sizes={column ? "24vw" : "(max-width:700px) 70vw, 41vw"} loading="eager" />)}
+        </div>)}
+      </div>
+    </div>
   </section>;
 }
 
-const marqueeUnits = [
-  {
-    statement: "De novos endereços a histórias de cuidado.",
-    services: "Landing pages · Sites · Design sob medida",
-  },
-  {
-    statement: "Landing pages e sites para negócios de todos os segmentos.",
-    services: "Estratégia · Design · Desenvolvimento",
-  },
-];
+const skills = ["Direção de arte", "Web design", "Desenvolvimento", "Landing pages", "Sites institucionais", "Design de interação"];
 
 export function HeroNote() {
-  return <div className="studio-marquee" role="region" aria-label="A proposta da MAGUI.studio">
-    <p className="studio-marquee-accessible sr-only">
-      {marqueeUnits.map((unit) => `${unit.statement} ${unit.services}`).join(" ")}
-    </p>
-    <div className="studio-marquee-track" aria-hidden="true">
-      {[0, 1].map((group) => <div className="studio-marquee-group" key={group}>
-        {[0, 1].map((repeat) => marqueeUnits.map((unit, index) => (
-          <div className="studio-marquee-unit" key={`${repeat}-${index}`}>
-            <span className="studio-marquee-statement">{unit.statement}</span>
-            <span className="studio-marquee-star">✳</span>
-            <span className="studio-marquee-services">{unit.services}</span>
-            <span className="studio-marquee-star">✳</span>
-          </div>
-        )))}
-      </div>)}
-    </div>
+  const wave = "M-1560 88 C-1050 -72 -600 248 0 88 S960 248 1560 88 S2520 248 3120 88";
+  return <div className="mg-strip">
+    <span className="sr-only">{skills.join(", ")}</span>
+    <svg viewBox="0 0 1440 180" aria-hidden="true">
+      <path d={wave+" V205 H-1560Z"} fill="var(--paper)" />
+      <path id="mg-wave" d={wave} stroke="var(--ink)" strokeWidth="74" fill="none" />
+      <text fill="white" fontSize="25" dy="9">
+        <textPath href="#mg-wave" startOffset="0">
+          {[0,1,2].map(group => <tspan key={group} textLength="1580" lengthAdjust="spacingAndGlyphs">
+            {skills.map((skill,i) => <tspan key={skill}>
+              <tspan fill="#62d5ef">{"　✳　"}</tspan>
+              <tspan className={i%2 ? "mg-script" : ""}>{skill}</tspan>
+            </tspan>)}
+          </tspan>)}
+        </textPath>
+      </text>
+    </svg>
   </div>;
 }

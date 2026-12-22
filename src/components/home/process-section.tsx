@@ -1,63 +1,28 @@
-import Link from "next/link";
-import styles from "./process-section.module.css";
+import Image from "next/image";
+import { Asterisk } from "@phosphor-icons/react/ssr";
+import { OpenZoeButton } from "./brief";
 
 const steps = [
-  {
-    number: "01",
-    label: "Direção",
-    title: "Entendemos sua marca.",
-    description: "Conhecemos seu negócio, seu público e seus objetivos para definir uma direção clara para a página.",
-    outcome: "Objetivos e escopo alinhados",
-  },
-  {
-    number: "02",
-    label: "Criação",
-    title: "Desenhamos a experiência.",
-    description: "Criamos o conteúdo, o visual e a navegação. Você acompanha a proposta e participa dos ajustes.",
-    outcome: "Conteúdo e visual definidos",
-  },
-  {
-    number: "03",
-    label: "Lançamento",
-    title: "Colocamos no ar.",
-    description: "Desenvolvemos, revisamos e conferimos a experiência no celular e no desktop antes da publicação.",
-    outcome: "Página revisada e publicada",
-  },
+  ["A conversa", "Você conta o que faz, quem quer alcançar e o que espera da página. Juntos, decidimos o que merece destaque e qual caminho seguir."],
+  ["O primeiro design", "Criamos a primeira versão da página com base no que combinamos. Você vê como a sua marca aparece na tela e nos conta o que quer mudar."],
+  ["Os ajustes e a estreia", "Ajustamos o design com você até a aprovação. Depois, testamos a página no celular e no computador e colocamos tudo no ar."],
 ];
 
 export function ProcessSection() {
-  const whatsappUrl = `https://wa.me/5512981847553?text=${encodeURIComponent("Olá! Conheci o processo de criação da MAGUI.studio e gostaria de conversar sobre uma página para minha marca.")}`;
-
-  return (
-    <section className={styles.section} id="processo" aria-labelledby="process-title">
-      <div className={styles.heading} data-home-reveal>
-        <div>
-          <p className={styles.eyebrow}><span aria-hidden="true" /> Como trabalhamos</p>
-          <h2 id="process-title">Da primeira conversa<br />à página no ar.</h2>
-        </div>
-        <p className={styles.lead}>Você acompanha as decisões, da direção inicial à publicação.</p>
+  return <section className="mg-process" id="processo" aria-labelledby="process-title">
+    <div className="mg-desk">
+      <Image src="/utils/home-projects/processo.webp" alt="Esboços de páginas e referências visuais na mesa da MAGUI.studio"
+        fill sizes="95vw" />
+      <div data-home-reveal>
+        <p className="mg-label"><Asterisk weight="bold" />Nosso processo</p>
+        <h2 id="process-title">Da conversa<br /><em>à página no ar.</em></h2>
+        <OpenZoeButton label="Começar meu projeto" />
       </div>
-
-      <ol className={styles.steps} data-home-stagger>
-        {steps.map((step) => (
-          <li className={styles.step} key={step.number}>
-            <div className={styles.stepTop}>
-              <span className={styles.number}>{step.number}</span>
-              <span className={styles.label}>{step.label}</span>
-            </div>
-            <h3>{step.title}</h3>
-            <p className={styles.description}>{step.description}</p>
-            <span className={styles.outcome}><span aria-hidden="true">↳</span>{step.outcome}</span>
-          </li>
-        ))}
-      </ol>
-
-      <div className={styles.bottom} data-home-reveal>
-        <p>O primeiro passo é uma boa conversa.</p>
-        <Link href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={styles.link}>
-          Vamos falar sobre sua ideia <span aria-hidden="true">↗</span>
-        </Link>
-      </div>
-    </section>
-  );
+    </div>
+    <ol data-home-stagger>
+      {steps.map(([title,text],i) => <li key={title}>
+        <span>0{i+1}</span><h3>{title}</h3><p>{text}</p>
+      </li>)}
+    </ol>
+  </section>;
 }

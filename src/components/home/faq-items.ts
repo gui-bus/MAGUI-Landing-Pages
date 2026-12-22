@@ -5,6 +5,16 @@ export type FaqItem = {
 
 export const faqItems: FaqItem[] = [
   {
+    question: "Preciso de uma landing page ou de um site completo?",
+    answer:
+      "Para divulgar uma oferta específica e levar o visitante a uma ação, como pedir um orçamento ou agendar uma visita, recomendamos uma landing page. Se você precisa apresentar vários serviços, publicar artigos ou manter um catálogo, um site com páginas próprias pode funcionar melhor.",
+  },
+  {
+    question: "Quanto custa criar uma landing page?",
+    answer:
+      "O valor depende do conteúdo, do design e das integrações. Uma página com contato pelo WhatsApp tem um escopo diferente de uma página ligada ao seu sistema de vendas. Conte o que pretende divulgar e como quer receber os contatos para prepararmos uma proposta.",
+  },
+  {
     question: "Para quais segmentos a MAGUI.studio desenvolve projetos?",
     answer:
       "Atuamos com foco especial no mercado imobiliário (lançamentos, construtoras, incorporadoras e imobiliárias) e na área da saúde (clínicas médicas, odontológicas e veterinárias), além de marcas de outros segmentos que buscam posicionamento digital de alto padrão.",
@@ -12,7 +22,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "Como funciona o processo de criação do início ao lançamento?",
     answer:
-      "Começamos com uma conversa de alinhamento para entender seu negócio, público e objetivo de conversão. Em seguida, estruturamos a direção visual, o texto estratégico e o desenvolvimento sob medida, com validações claras em cada etapa até a publicação.",
+      "Conversamos sobre o seu negócio e definimos juntos a direção da página. A partir daí, criamos o design inicial e fazemos os ajustes com você até a aprovação. Por fim, testamos e publicamos o site.",
   },
   {
     question: "Qual é o prazo médio para entrega de um projeto?",

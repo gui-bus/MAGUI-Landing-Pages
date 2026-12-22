@@ -3,221 +3,125 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, LockSimple } from "@phosphor-icons/react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Asterisk } from "@phosphor-icons/react/ssr";
 import type { PortfolioProject } from "@/app/portfolio-projects";
 
 export type FeaturedProject = PortfolioProject & { href?: string; client?: string };
 
-const projectLogos: Record<string, string> = {
-  "viverde-itaipava": "/images/viverde/logo-dark.svg",
-  powervet: "/images/powervet/logo-dark.webp",
-  "arco-odontologia": "/images/arco/logo-blue.webp",
+const highlights: Record<string, string> = {
+  "piramide-parque-una": "O visitante conhece o bairro em vídeo, explora os empreendimentos e pode falar com a equipe de vendas sem sair da página.",
+  "piramide-blog": "Quem pesquisa onde morar encontra guias e análises do mercado local. A equipe da imobiliária pode publicar novos conteúdos pelo painel editorial.",
+  "piramide-prime": "Filtros de busca ajudam o comprador a comparar imóveis. Ao encontrar uma opção, ele pode pedir mais informações diretamente na página do imóvel.",
+  "viverde-itaipava": "A galeria apresenta as casas e a vista da serra antes da visita presencial. Quem quer conhecer o condomínio pode falar com a equipe pela própria página.",
+  powervet: "A clínica atende o meu animal? O guia de espécies responde à primeira dúvida do tutor e o formulário organiza as informações para pedir uma consulta pelo WhatsApp.",
+  "arco-odontologia": "Ao escolher um tratamento, o paciente chega ao formulário com a opção já marcada. Basta indicar o dentista e o melhor horário para falar com a recepção.",
 };
 
-function ProjectName({ project, large = false }: { project: FeaturedProject; large?: boolean }) {
-  const logo = projectLogos[project.slug];
-  return logo ? (
-    <span className={`studio-featured-logo${large ? " studio-featured-logo-large" : ""}`}>
-      <Image src={logo} alt={project.title} fill sizes={large ? "220px" : "120px"} />
-    </span>
-  ) : <>{project.title}</>;
-}
-
-const SLIDE_DURATION_MS = 6000;
-const SLIDE_DURATION_SECONDS = SLIDE_DURATION_MS / 1000;
-
 export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) {
-  const reducedMotion = useReducedMotion();
   const [active, setActive] = useState(0);
-  const navRef = useRef<HTMLDivElement>(null);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const total = projects.length;
-  const safeActive = total > 0 ? active % total : 0;
-  const project = projects[safeActive];
-
+  const touch = useRef({ x: 0, y: 0 });
+  const stage = useRef<HTMLDivElement>(null);
+  const progress = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    if (total <= 1 || reducedMotion) return;
-    const timer = setInterval(() => {
-      setActive((prev) => (prev + 1) % total);
-    }, SLIDE_DURATION_MS);
-    return () => clearInterval(timer);
-  }, [safeActive, total, reducedMotion]);
-
-  useEffect(() => {
-    const nav = navRef.current;
-    const activeTab = tabRefs.current[safeActive];
-    if (!nav || !activeTab || nav.scrollWidth <= nav.clientWidth) return;
-    const targetLeft = Math.max(0, activeTab.offsetLeft - 16);
-    nav.scrollTo({ left: targetLeft, behavior: reducedMotion ? "instant" : "smooth" });
-  }, [safeActive, reducedMotion]);
-
+    const element = stage.current;
+    const fill = progress.current;
+    if (!element || !fill || projects.length < 2) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const timer = fill.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+      { duration: 7500, fill: "both" });
+    timer.pause();
+    timer.onfinish = () => setActive(i => (i + 1) % projects.length);
+    let visible = false;
+    let focused = element.matches(":focus-within");
+    function updateFocus(event: FocusEvent) {
+      focused = event.type === "focusin";
+      schedule();
+    }
+    function schedule() {
+      if (visible && !document.hidden && !motion.matches && !focused) {
+        timer.play();
+      } else timer.pause();
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    });
+    observer.observe(element);
+    document.addEventListener("visibilitychange", schedule);
+    motion.addEventListener("change", schedule);
+    element.addEventListener("focusin", updateFocus);
+    element.addEventListener("focusout", updateFocus);
+    return () => {
+      timer.cancel();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", schedule);
+      motion.removeEventListener("change", schedule);
+      element.removeEventListener("focusin", updateFocus);
+      element.removeEventListener("focusout", updateFocus);
+    };
+  }, [active, projects.length]);
+  const project = projects[active];
   if (!project) return null;
-
-  const href = project.href ?? `/projetos/${project.slug}`;
-  const isExternal = Boolean(project.href);
-  const displayUrl = project.href
-    ? project.href.replace(/^https?:\/\//, "").replace(/\/$/, "")
-    : `magui.studio/projetos/${project.slug}`;
-  const formattedIndex = String(safeActive + 1).padStart(2, "0");
-  const formattedTotal = String(total).padStart(2, "0");
-
-  return (
-    <section id="destaques" className="studio-featured" aria-labelledby="featured-title">
-      <div className="studio-section-title" data-home-reveal>
-        <div>
-          <p className="studio-label">Experiência aplicada a negócios reais</p>
-          <h2 id="featured-title">Projetos em destaque.</h2>
-        </div>
-        <p>
-          Referência no mercado imobiliário e na área da saúde.
-          <br />
-          Design estratégico a serviço de cada negócio.
-        </p>
+  function step(delta: number) {
+    setActive(current => (current + delta + projects.length) % projects.length);
+  }
+  return <section id="destaques" className="mg-work" aria-labelledby="featured-title">
+    <div className="mg-heading" data-home-reveal>
+      <h2 id="featured-title">Projetos em <em>destaque.</em></h2>
+      <div className="mg-controls">
+        <span>0{active+1} / 0{projects.length}</span>
+        <button onClick={() => step(-1)} aria-label="Projeto anterior"><ArrowLeft /></button>
+        <button onClick={() => step(1)} aria-label="Próximo projeto"><ArrowRight /></button>
       </div>
-
-      <div ref={navRef} className="studio-featured-nav" role="tablist" aria-label="Selecionar projeto em destaque">
-        <div className="studio-featured-nav-inner">
-          {projects.map((item, index) => {
-            const isActive = index === safeActive;
-            return (
-              <button
-                ref={(el) => {
-                  tabRefs.current[index] = el;
-                }}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                aria-pressed={isActive}
-                key={item.slug}
-                onClick={() => setActive(index)}
-                className="studio-featured-tab"
-              >
-                <span className="studio-featured-tab-index">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <strong className="studio-featured-tab-title">{item.title}</strong>
-                <span className="studio-featured-tab-industry">
-                  <span className="studio-featured-tab-industry-name">{item.industry}</span>
-                </span>
-              </button>
-            );
-          })}
-          <span className="studio-featured-nav-track" aria-hidden="true">
-            <motion.span
-              key={`progress-${safeActive}`}
-              className="studio-featured-nav-progress"
-              initial={{ scaleX: safeActive / total }}
-              animate={{ scaleX: (safeActive + 1) / total }}
-              transition={{ duration: reducedMotion ? 0 : SLIDE_DURATION_SECONDS, ease: "linear" }}
-            />
-          </span>
-        </div>
-      </div>
-
-      <Link
-        href={href}
-        target={isExternal ? "_blank" : undefined}
-        rel={isExternal ? "noopener noreferrer" : undefined}
-        className="studio-featured-browser" data-home-reveal
-        aria-label={`Explorar projeto ${project.title}`}
-      >
-        <div className="studio-featured-browser-bar" aria-hidden="true">
-          <span className="studio-featured-browser-dots">
-            <span className="is-red" />
-            <span className="is-yellow" />
-            <span className="is-green" />
-          </span>
-          <span className="studio-featured-browser-url">
-            <LockSimple size={11} weight="bold" />
-            <span>{displayUrl}</span>
-          </span>
-          <span className="studio-featured-browser-action">
-            <ArrowUpRight size={13} weight="bold" />
-          </span>
-        </div>
-
-        <div className="studio-featured-visual">
-          <AnimatePresence mode="sync" initial={false}>
-            <motion.div
-              key={project.slug}
-              initial={{ opacity: 0, scale: reducedMotion ? 1 : 1.035 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: reducedMotion ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }}
-              className="studio-featured-slide"
-            >
-              <Image
-                src={project.image}
-                alt={`Identidade do projeto ${project.title}`}
-                fill
-                unoptimized
-                sizes="(max-width: 760px) 92vw, 92vw"
-                priority={safeActive === 0}
-                className="studio-featured-img"
-              />
-            </motion.div>
-          </AnimatePresence>
-
-          <div className="studio-featured-vignette" aria-hidden="true" />
-
-          <span className="studio-featured-pill">
-            <span>Conhecer o projeto</span>
-            <ArrowUpRight size={15} weight="bold" className="studio-featured-pill-arrow" aria-hidden="true" />
-          </span>
-        </div>
-      </Link>
-
-      <div className="studio-featured-caption" aria-live="polite">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={`meta-${project.slug}`}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: reducedMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="studio-featured-caption-inner"
-          >
-            <div>
-              <p className="studio-label studio-featured-client">
-                {project.client ?? project.projectType}
-              </p>
-              <h3><ProjectName project={project} large /></h3>
+    </div>
+    <div ref={stage} className="mg-stage" data-site={project.slug}
+      onTouchStart={e => {
+        touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }}
+      onTouchEnd={e => {
+        const delta = touch.current.x - e.changedTouches[0].clientX;
+        const vertical = touch.current.y - e.changedTouches[0].clientY;
+        if (Math.abs(delta) > Math.max(60, Math.abs(vertical))) step(Math.sign(delta));
+      }}>
+      <div className="mg-backdrop" aria-hidden="true">
+        <div className="mg-set">
+          <Image fill unoptimized alt="" src="/utils/home-projects/responsivo.webp" />
+          {project.slug !== "powervet" && <>
+            <div className="mg-laptop" key={project.slug}>
+              <Image src={project.image.split("?")[0]} fill sizes="(max-width: 760px) 54vw, 36vw" alt="" />
             </div>
-            <p className="studio-featured-description">{project.description}</p>
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      <div className="studio-featured-context">
-        <div className="studio-featured-tags" aria-label="Características do projeto">
-          {project.tags.map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
-        </div>
-
-        <div className="studio-featured-controls">
-          <span className="studio-featured-counter" aria-label={`Projeto ${safeActive + 1} de ${total}`}>
-            <strong>{formattedIndex}</strong> / {formattedTotal}
-          </span>
-          <button
-            type="button"
-            onClick={() => setActive((safeActive + total - 1) % total)}
-            aria-label="Destaque anterior"
-          >
-            <ArrowLeft size={14} weight="bold" aria-hidden="true" />
-            <span>Anterior</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActive((safeActive + 1) % total)}
-            aria-label="Próximo destaque"
-          >
-            <span>Próximo</span>
-            <ArrowRight size={14} weight="bold" aria-hidden="true" />
-          </button>
+            <div className="mg-handset" key={project.slug+"-mobile"}>
+              <Image src={`/utils/home-projects/${project.slug}-mobile.webp`}
+                unoptimized={project.slug === "piramide-prime"}
+                fill sizes="(max-width: 760px) 18vw, 12vw" alt="" />
+            </div>
+          </>}
         </div>
       </div>
-    </section>
-  );
+      {projects.map((item, i) => (
+        <Link className="mg-case" key={item.slug} aria-hidden={i !== active}
+          aria-label={`Visitar projeto ${item.title}`}
+          href={item.href ?? `/projetos/${item.slug}`} target={item.href ? "_blank" : undefined}
+          rel={item.href ? "noopener noreferrer" : undefined}>
+          <div>
+            <p className="mg-label"><Asterisk weight="bold" />{item.industry}</p>
+            <h3>{item.title}</h3>
+            <p>{highlights[item.slug] ?? item.description}</p>
+            <span className="mg-pill">Visitar projeto <ArrowUpRight /></span>
+          </div>
+        </Link>
+      ))}
+      <div className="mg-timing" aria-hidden="true">
+        {projects.map((item, i) => (
+          <span key={item.slug}>{active === i && <span ref={progress} />}</span>
+        ))}
+      </div>
+    </div>
+    <div className="mg-film" aria-label="Escolher projeto">
+      {projects.map((item,i) => <button key={item.slug} aria-pressed={active === i} onClick={() => setActive(i)}>
+        <Image src={item.image} unoptimized alt="" width={180} height={102} />
+        <span>{item.title}</span>
+      </button>)}
+    </div>
+  </section>;
 }
