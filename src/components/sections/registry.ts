@@ -294,9 +294,9 @@ export const sections: SectionEntry[] = [
     cardImage: "/images/arco/project-cover.webp",
     industry: "Saúde",
     projectType: "Clínica odontológica",
-    seoTitle: "ARCO | Clínica odontológica moderna | MAGUI.studio",
+    seoTitle: "MAGUI.studio | ARCO",
     seoDescription:
-      "Landing page da ARCO para clínica odontológica, com diagnóstico digital, cuidado humano e tratamentos personalizados para gerar agendamentos.",
+      "Conheça os tratamentos, a equipe e os ambientes da ARCO Odontologia. Explore casos da clínica e solicite uma avaliação pelo WhatsApp.",
     goal: "Comunicar cuidado humano, tecnologia e tratamentos odontológicos para gerar agendamentos.",
     tags: ["Odontologia", "Sorriso", "Agendamento"],
     visible: true,

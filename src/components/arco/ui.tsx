@@ -1,53 +1,34 @@
+import { ArrowUpRight, Sparkle } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import type { ReactNode } from "react";
+import { whatsapp } from "./data";
 
-import { arcoWhatsapp } from "./data";
-
-export function Eyebrow({
-  children,
-  light = false,
-}: {
-  children: React.ReactNode;
-  light?: boolean;
-}) {
-  return (
-    <p
-      className={`text-xs font-bold uppercase ${
-        light ? "text-white/72" : "text-[#1F5687]"
-      }`}
-    >
-      {children}
-    </p>
-  );
+export function Eyebrow({ children }: { children: ReactNode }) {
+  return <span className="arc-kicker"><Sparkle weight="fill" size={17} />{children}</span>;
 }
 
-export function ActionLink({
-  children,
-  href = arcoWhatsapp,
-  light = false,
-}: {
-  children: React.ReactNode;
-  href?: string;
-  light?: boolean;
+export function Action({ children = "Agendar avaliação", message, href }: {
+  children?: ReactNode; message?: string; href?: string;
 }) {
-  const isExternal = href.startsWith("http");
+  return <Link href={href ?? whatsapp(message)} className="arc-action"
+    target={href ? undefined : "_blank"} rel={href ? undefined : "noreferrer"}>
+    {children}<ArrowUpRight size={20} weight="bold" />
+  </Link>;
+}
 
-  return (
-    <Link
-      href={href}
-      target={isExternal ? "_blank" : undefined}
-      rel={isExternal ? "noreferrer" : undefined}
-      className={`arco-action ${light ? "arco-action-light" : ""} group inline-flex items-center justify-center gap-2 rounded-lg px-5 py-4 text-sm font-bold ${
-        light
-          ? "bg-white text-[#1F5687]"
-          : "bg-[#1F5687] text-white"
-      }`}
-    >
-      {children}
-      <ArrowUpRight
-        size={17}
-        className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-      />
-    </Link>
-  );
+export function Curve({ reverse = false }: { reverse?: boolean }) {
+  return <svg viewBox="0 0 1440 120" className="arc-curve" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor" d={reverse
+      ? "M0 115 C340 -14 1080 -14 1440 115V120H0Z"
+      : "M0 2 Q720 206 1440 2V120H0Z"} />
+  </svg>;
+}
+
+export function Contours() {
+  return <svg className="arc-contours" viewBox="0 0 1200 500" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    {Array.from({length: 7}, (_,i) => (
+      <path key={i} d={`M-50 ${55+i*35} C320 ${540-i*23} 820 ${570+i*12} 1250 ${95-i*22}`}
+        stroke="currentColor" strokeWidth="1" pathLength="1" style={{ animationDelay: `${i * .09}s` }} />
+    ))}
+  </svg>;
 }

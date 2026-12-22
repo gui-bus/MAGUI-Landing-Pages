@@ -1,8 +1,11 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
-import { Star } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, ArrowRight } from "@phosphor-icons/react/ssr";
 
 import { arcoImages } from "./data";
-import { Eyebrow } from "./ui";
+import { Curve, Eyebrow } from "./ui";
 
 const testimonials = [
   {
@@ -23,41 +26,27 @@ const testimonials = [
 ];
 
 export function ArcoTestimonialsSection() {
-  return (
-    <section className="bg-[#F8FCFE] px-5 py-20 text-[#123A5C] md:px-10 md:py-28 lg:px-14">
-      <div className="grid gap-10 lg:grid-cols-[0.36fr_0.64fr] lg:items-end">
-        <div>
-          <Eyebrow>Pacientes</Eyebrow>
-          <h2 data-arco-heading className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
-            Atendimento que deixa o processo mais leve.
-          </h2>
-        </div>
-        <div data-arco-group className="grid gap-5 md:grid-cols-3">
-          {testimonials.map((item) => (
-            <article
-              key={item.name}
-              className="rounded-lg border border-[#1F5687]/10 bg-white p-6 shadow-[0_20px_60px_rgba(31,86,135,0.06)]"
-            >
-              <div className="flex gap-1 text-[#1F5687]" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((star) => (
-                  <Star key={star} size={15} weight="fill" />
-                ))}
-              </div>
-              <p className="mt-7 leading-7 text-[#4A6477]">{item.text}</p>
-              <div className="mt-8 flex items-center gap-3">
-                <Image
-                  src={item.image}
-                  alt={`Foto de ${item.name}`}
-                  width={56}
-                  height={56}
-                  className="size-14 rounded-lg object-cover"
-                />
-                <p className="font-bold">{item.name}</p>
-              </div>
-            </article>
-          ))}
+  const [index, set] = useState(0);
+  const { name, image } = testimonials[index];
+  const next = (step: number) => set(i => (i + step + testimonials.length) % testimonials.length);
+  return <section className="arc-stories arc-block" id="depoimentos">
+    <figure data-arc-in><Image src="/images/arco/geracoes.webp" alt="Duas mulheres sorrindo juntas" width={1536} height={1024}
+      sizes="(max-width:720px) 100vw, 50vw" /></figure>
+    <div>
+      <Eyebrow>Quem já passou por aqui</Eyebrow>
+      <div className="arc-quotes" aria-live="polite">
+        {testimonials.map((story, i) => (
+          <blockquote key={story.name} aria-hidden={i !== index}>“{story.text}”</blockquote>
+        ))}
+      </div>
+      <div className="arc-row">
+        <strong><Image src={image} width={52} height={52} alt="" />{name}</strong>
+        <div className="arc-arrows">
+          <button aria-label="Depoimento anterior" onClick={() => next(-1)}><ArrowLeft /></button>
+          <button aria-label="Próximo depoimento" onClick={() => next(1)}><ArrowRight /></button>
         </div>
       </div>
-    </section>
-  );
+    </div>
+    <Curve reverse />
+  </section>;
 }
