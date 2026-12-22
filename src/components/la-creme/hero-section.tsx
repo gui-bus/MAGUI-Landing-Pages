@@ -13,7 +13,7 @@ export function LaCremeHeroSection() {
 
         <motion.section
           id="inicio"
-          className="relative min-h-260 overflow-hidden px-6 py-14 text-white md:px-12 md:py-18 lg:px-20"
+          className="relative lg:min-h-260 overflow-hidden px-5 py-10 text-white md:px-12 md:py-18 lg:px-20"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.9, ease }}
@@ -25,19 +25,19 @@ export function LaCremeHeroSection() {
             priority
             quality={86}
             sizes="100vw"
-            className="object-cover"
+            className="object-[62%_center] object-cover lg:object-center"
           />
 
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_74%_28%,rgba(255,216,223,0.16),transparent_28%),linear-gradient(110deg,rgba(28,18,16,0.96)_0%,rgba(28,18,16,0.86)_42%,rgba(28,18,16,0.34)_100%)]" />
 
-          <div className="relative z-10 mx-auto flex min-h-230 max-w-400 flex-col justify-between pt-8">
+          <div className="relative z-10 mx-auto flex lg:min-h-230 max-w-400 flex-col justify-between gap-7 lg:gap-0 md:pt-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, ease }}
               className="grid gap-12 lg:grid-cols-[0.66fr_0.34fr] lg:items-start"
             >
-              <div className="pl-4 md:pl-8">
+              <div className="md:pl-8">
                 <div className="flex flex-wrap items-center gap-3">
                   <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 p-6 backdrop-blur-md shadow-lg px-4 py-2 text-[10px] font-bold uppercase tracking-[0.24em]">
                     <CakeIcon size={15} weight="duotone" />
@@ -49,11 +49,11 @@ export function LaCremeHeroSection() {
                   </p>
                 </div>
 
-                <h1 className="mt-14 max-w-6xl text-5xl font-light leading-[0.95] tracking-[-0.055em] sm:text-7xl md:text-8xl lg:text-[124px] xl:text-[142px]">
+                <h1 className="mt-8 md:mt-14 max-w-6xl text-[clamp(40px,12vw,56px)] font-light leading-[0.95] tracking-[-0.055em] sm:text-7xl md:text-8xl lg:text-[124px] xl:text-[142px]">
                   Sobremesas feitas para virar lembrança.
                 </h1>
 
-                <p className="mt-9 max-w-2xl text-lg font-light leading-9 text-white/76 md:text-2xl md:leading-10">
+                <p className="mt-5 md:mt-9 max-w-2xl text-base font-normal leading-7 text-white/76 md:font-light md:text-2xl md:leading-10">
                   Bolos, tortas e caixas autorais preparados em pequenas
                   fornadas, com fruta fresca, creme leve e acabamento de ateliê.
                 </p>
@@ -94,7 +94,7 @@ export function LaCremeHeroSection() {
               </motion.div>
             </motion.div>
 
-            <div className="grid grid-cols-1 gap-12 pl-4 md:pl-8 lg:grid-cols-12 lg:gap-8 lg:items-end">
+            <div className="grid grid-cols-1 gap-9 md:gap-12 md:pl-8 lg:grid-cols-12 lg:gap-8 lg:items-end">
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -106,7 +106,7 @@ export function LaCremeHeroSection() {
                   <WhatsAppCTA light hover="Falar com o ateliê">Pedir pelo WhatsApp</WhatsAppCTA>
                 </div>
 
-                <div className="mt-12 grid max-w-xl grid-cols-3 border-y border-white/15 py-5">
+                <div className="mt-8 md:mt-12 grid max-w-xl grid-cols-3 border-y border-white/15 py-5">
                   {[
                     ["24h", "pedido mínimo"],
                     ["12", "sabores sazonais"],
@@ -114,12 +114,12 @@ export function LaCremeHeroSection() {
                   ].map(([value, label]) => (
                     <div
                       key={label}
-                      className="border-r border-white/15 pl-8 last:border-r-0 first:pl-0"
+                      className="border-r border-white/15 px-1 text-center sm:text-left sm:pl-8 last:border-r-0 first:pl-0"
                     >
-                      <p className="text-3xl font-semibold tracking-tighter">
+                      <p className="text-2xl sm:text-3xl font-semibold tracking-tighter">
                         {value}
                       </p>
-                      <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white">
+                      <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.18em] text-white">
                         {label}
                       </p>
                     </div>

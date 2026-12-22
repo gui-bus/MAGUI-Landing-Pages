@@ -131,7 +131,7 @@ export function LaCremeClosingSections() {
               variants={staggerReveal}
             >
               <motion.h2
-                className="mt-8 max-w-6xl text-5xl font-semibold tracking-[-0.04em] sm:text-6xl text-white"
+                className="mt-8 max-w-6xl text-[clamp(34px,10.5vw,48px)] leading-[1.08] font-semibold tracking-[-0.04em] sm:text-6xl text-white"
                 variants={itemReveal}
               >
                 A harmonia visual que transforma grandes celebrações em memórias
