@@ -6,9 +6,9 @@ import type { SectionEntry } from "@/components/sections/registry";
 export const siteConfig = {
   name: "MAGUI.studio",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://magui.studio",
-  title: "MAGUI.studio | Estúdio digital e design sob medida",
+  title: "MAGUI.studio | Criação de landing pages e sites sob medida",
   description:
-    "Estúdio digital especializado em páginas de alto padrão para o mercado imobiliário, clínicas de saúde e marcas que buscam presença digital sob medida.",
+    "Criamos landing pages e sites para captar contatos, receber pedidos de orçamento e agendar consultas. Conheça os projetos da MAGUI.studio e peça uma proposta.",
   ogImage: "/utils/og-image.webp",
   locale: "pt_BR",
   keywords: [

@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    { url: `${siteUrl}/projetos`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     ...visibleSections
       .filter((section) => section.slug !== "cazetv")
       .map((section) => ({

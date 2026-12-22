@@ -4,6 +4,7 @@ import { vittaAssetVersion } from "./src/components/vitta/asset-version";
 const nextConfig: NextConfig = {
   reactCompiler: true,
   images: {
+    unoptimized: true,
     localPatterns: [
       { pathname: "/**", search: "" },
       { pathname: "/images/vitta/**", search: `?v=${vittaAssetVersion}` },
