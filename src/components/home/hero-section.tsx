@@ -20,12 +20,16 @@ export function HeroSection() {
     <div className="mg-art" aria-hidden="true">
       <div className="mg-wall">
         {[
-          ["arco.webp", "powervet.webp", "parque-una.webp", "blog.webp"],
-          ["vitta-mobile.webp", "haven-mobile.webp", "flow-mobile.webp"]
+          ["arco", "powervet", "parque-una", "blog"],
+          ["vitta", "haven", "flow"]
         ].map((screens, column) => <div key={column}>
-          {screens.map(file => <Image key={file} src={"/utils/home-projects/"+file}
-            width={column ? 390 : 1600} height={column ? 800 : 838} alt=""
-            sizes={column ? "24vw" : "(max-width:700px) 70vw, 41vw"} loading="eager" />)}
+          {screens.map(name => <picture key={name}>
+            <source media="(max-width: 760px)" srcSet={`/utils/home-projects/previews/${name}-${column ? 240 : 640}.webp`} />
+            <Image src={column ? `/utils/home-projects/${name}-mobile.webp` : `/utils/home-projects/previews/${name}-1280.webp`}
+              width={column ? 390 : 1280} height={column ? 800 : 670} alt=""
+              sizes={column ? "24vw" : "(max-width:760px) 70vw, 41vw"}
+              fetchPriority={name === "powervet" ? "high" : "auto"} loading="eager" />
+          </picture>)}
         </div>)}
       </div>
     </div>

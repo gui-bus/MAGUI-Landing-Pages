@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Asterisk } from "@phosphor-icons/react/ssr";
 import type { PortfolioProject } from "@/app/portfolio-projects";
+import { thumbnail } from "@/components/home/preview";
 
 export type FeaturedProject = PortfolioProject & { href?: string; client?: string };
 
@@ -88,7 +89,7 @@ export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) 
           <Image fill unoptimized alt="" src="/utils/home-projects/responsivo.webp" />
           {project.slug !== "powervet" && <>
             <div className="mg-laptop" key={project.slug}>
-              <Image src={project.image.split("?")[0]} fill sizes="(max-width: 760px) 54vw, 36vw" alt="" />
+              <Image src={project.image} fill sizes="(max-width: 760px) 54vw, 36vw" alt="" />
             </div>
             <div className="mg-handset" key={project.slug+"-mobile"}>
               <Image src={`/utils/home-projects/${project.slug}-mobile.webp`}
@@ -119,7 +120,7 @@ export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) 
     </div>
     <div className="mg-film" aria-label="Escolher projeto">
       {projects.map((item,i) => <button key={item.slug} aria-pressed={active === i} onClick={() => setActive(i)}>
-        <Image src={item.image} unoptimized alt="" width={180} height={102} />
+        <Image src={thumbnail(item.image)} alt="" width={400} height={226} sizes="(max-width:760px) 26vw, 14vw" />
         <span>{item.title}</span>
       </button>)}
     </div>

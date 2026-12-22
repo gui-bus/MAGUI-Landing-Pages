@@ -16,8 +16,8 @@ const portfolioProjects: PortfolioProject[] = visibleSections.map(
   }),
 );
 const featuredCoverBySlug: Record<string, string> = {
-  powervet: "/utils/home-projects/powervet.webp?v=653419d350",
-  "arco-odontologia": "/utils/home-projects/arco.webp?v=1846c149ee",
+  powervet: "/utils/home-projects/previews/powervet-1280.webp",
+  "arco-odontologia": "/utils/home-projects/previews/arco-1280.webp",
 };
 const featuredLocal = portfolioProjects
   .filter((project) => project.slug in featuredCoverBySlug)
