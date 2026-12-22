@@ -10,7 +10,7 @@ const heroProjects = [
   { slug: "piramide-prime", title: "Portal Imobiliário", desktop: "/utils/home-projects/prime.png" },
   { slug: "viverde-itaipava", title: "Viverde Itaipava", desktop: "/utils/home-projects/viverde.webp" },
   { slug: "powervet", title: "POWERVET", desktop: "/utils/home-projects/powervet.webp?v=653419d350" },
-  { slug: "arco-odontologia", title: "ARCO Odontologia", desktop: "/utils/home-projects/arco.webp?v=ccd88f0b7e" },
+  { slug: "arco-odontologia", title: "ARCO Odontologia", desktop: "/utils/home-projects/arco.webp?v=1846c149ee" },
 ];
 
 export function HeroProjects() {

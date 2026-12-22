@@ -90,7 +90,7 @@ export default async function Home(props: HomePageProps) {
   );
   const featuredCoverBySlug: Record<string, string> = {
     powervet: "/utils/home-projects/powervet.webp?v=653419d350",
-    "arco-odontologia": "/utils/home-projects/arco.webp?v=ccd88f0b7e",
+    "arco-odontologia": "/utils/home-projects/arco.webp?v=1846c149ee",
   };
   const featuredProjects = portfolioProjects
     .filter((project) => project.slug in featuredCoverBySlug)

@@ -68,9 +68,9 @@
   },
   "arco-odontologia": {
     "directory": "arco",
-    "photo": "hero-section-mulher-sorrindo.webp",
+    "photo": "encontro.webp",
     "logo": "logo-white.webp",
-    "position": "west"
+    "position": "east"
   },
   "dragon-tattoo": {
     "directory": "dragon-tattoo",
