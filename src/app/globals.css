@@ -61,6 +61,12 @@ img {
   display: block;
 }
 
+@media (max-width: 767px) {
+  main:has(header button[aria-expanded="true"], input:focus, textarea:focus, dialog[open]) > [data-whatsapp-float] {
+    visibility: hidden;
+  }
+}
+
 ::selection {
   background: rgba(17, 17, 17, 0.16);
   color: var(--ink-strong);
