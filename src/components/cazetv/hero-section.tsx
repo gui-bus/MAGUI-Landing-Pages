@@ -370,7 +370,7 @@ export default function HeroSection({
             <div className="relative h-130 xl:h-162.5">
 
               <Image
-                src="/images/cazetv/se-tem-copa-esquece-e-na-caze-tv.png"
+                src="/images/cazetv/se-tem-copa-esquece-e-na-caze-tv.webp"
                 alt="CazéTV"
                 fill
                 priority
