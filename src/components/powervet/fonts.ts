@@ -1,15 +1,13 @@
-import { Onest, Sora } from "next/font/google";
+import { Instrument_Serif, Onest } from "next/font/google";
 
-export const powervetDisplay = Sora({
+export const powervetDisplay = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
+  weight: "400",
+  style: ["normal", "italic"],
   variable: "--font-powervet-display",
 });
 
 export const powervetText = Onest({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
   variable: "--font-powervet-text",
 });
