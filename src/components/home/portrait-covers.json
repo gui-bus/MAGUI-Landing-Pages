@@ -41,7 +41,8 @@
   },
   "shinobi": {
     "directory": "shinobi",
-    "photo": "samurai.webp",
+    "photo": "ronin.webp",
+    "position": "west",
     "logo": "logo.webp"
   },
   "bites": {
