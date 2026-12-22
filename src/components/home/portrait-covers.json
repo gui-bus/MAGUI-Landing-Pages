@@ -34,16 +34,19 @@
     "logo": "logo.webp"
   },
   "kroma": {
+    "preview": true,
     "directory": "kroma",
     "photo": "portfolio.webp",
     "logo": "kroma-light.svg"
   },
   "la-creme": {
+    "preview": true,
     "directory": "lacreme",
     "photo": "hero.webp",
     "logo": null
   },
   "shinobi": {
+    "preview": true,
     "directory": "shinobi",
     "photo": "ronin.webp",
     "position": "west",
@@ -61,17 +64,20 @@
     "logo": "logo-white.webp"
   },
   "powervet": {
+    "preview": true,
     "directory": "powervet",
     "photo": "arara.webp",
     "logo": "logo-light.webp",
     "position": "east"
   },
   "flow": {
+    "preview": true,
     "directory": "flow",
     "photo": "portrait.webp",
     "logo": "flow-light.svg"
   },
   "arco-odontologia": {
+    "preview": true,
     "directory": "arco",
     "photo": "encontro.webp",
     "logo": "logo-white.webp",
@@ -89,6 +95,7 @@
     "logo": "haven-light.svg"
   },
   "step": {
+    "preview": true,
     "directory": "step",
     "photo": "care.webp",
     "logo": "step-light.svg"
@@ -104,21 +111,25 @@
     "logo": "logo-caze-tv-texto-branco.webp"
   },
   "piramide-parque-una": {
+    "preview": true,
     "directory": "piramide-parque-una",
     "photo": "portfolio.webp",
     "logo": "logo-white.svg"
   },
   "piramide-blog": {
+    "preview": true,
     "directory": "piramide-blog",
     "photo": "portfolio.webp",
     "logo": "logo-white.svg"
   },
   "piramide-prime": {
+    "preview": true,
     "directory": "piramide-prime",
     "photo": "portfolio.webp",
     "logo": "logo-white.svg"
   },
   "viverde-itaipava": {
+    "preview": true,
     "directory": "viverde-itaipava",
     "photo": "portfolio.webp",
     "logo": "logo-white.svg"
