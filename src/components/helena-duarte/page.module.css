@@ -66,7 +66,7 @@
 .menuButton {display:none}
 .mobileMenuDialog,.propertyDialog {margin:auto;border:0;padding:0;color:var(--ink);background:transparent}
 .mobileMenuDialog::backdrop,.propertyDialog::backdrop {background:#161616c2;backdrop-filter:blur(8px)}
-.mobileMenuDialog {max-width:none;max-height:none;width:100%}
+.mobileMenuDialog {max-width:none;max-height:100dvh;width:100%;overflow-y:auto;overscroll-behavior:contain}
 .mobileMenuPanel {background:var(--ink);color:white;padding:0 var(--edge) 26px;min-height:100dvh;display:grid;align-content:space-between;gap:50px}
 .mobileMenuTop,.mobileMenuBottom,.mobileMenuMain nav a {display:flex;align-items:center;justify-content:space-between;gap:16px}
 .mobileMenuTop {height:var(--header-height)}
@@ -424,6 +424,10 @@
   .heroPhoto img {object-position:34% center}
 }
 @media(max-width:480px) {
+  .mobileMenuPanel {gap:clamp(14px,4svh,36px);padding-bottom:max(18px,env(safe-area-inset-bottom))}
+  .mobileMenuMain nav a {font-size:clamp(26px,8.4vw,36px);padding:clamp(6px,1.5svh,12px) 0}
+  .mobileMenuMain .button {margin-top:18px}
+  .mobileMenuBottom {font-size:11px;gap:8px}
   .menuButton span,.headerCta svg {display:none}
   .menuButton {width:40px;padding:0}
   .header>.headerLogo::after {margin-inline:9px}
