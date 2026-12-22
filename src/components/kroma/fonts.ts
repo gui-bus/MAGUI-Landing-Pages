@@ -1,7 +1,4 @@
-import { Alexandria } from "next/font/google";
+import { Manrope, Plus_Jakarta_Sans } from "next/font/google";
 
-export const alexandria = Alexandria({
-  subsets: ["latin"],
-  weight: ["400", "700", "800", "900"],
-  display: "swap",
-});
+export const display = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--kr-display" });
+export const body = Manrope({ subsets: ["latin"], variable: "--kr-body" });

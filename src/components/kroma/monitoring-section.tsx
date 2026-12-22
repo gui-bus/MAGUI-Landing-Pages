@@ -1,95 +1,31 @@
-import { monitoring } from "./data";
-import { alexandria } from "./fonts";
+"use client";
 
-const indicators = [
-  ["98%", "disponibilidade acompanhada"],
-  ["24/7", "leitura de geração"],
-  ["30 dias", "rotina preventiva"],
+import { useState } from "react";
+import { CloudSun, Sun } from "@phosphor-icons/react";
+
+const weather = [
+  { label: "Ensolarado", Icon: Sun, values: [0,1,3,6,12,18,27,39,53,68,76,84,89,95,99,98,95,90,84,76,65,55,46,34,24,16,9,4,2,1,0] },
+  { label: "Nublado", Icon: CloudSun, values: [0,1,2,5,6,7,11,19,31,44,36,27,22,24,40,63,65,50,37,30,32,40,35,23,16,11,6,2,1,0,0] },
 ];
 
 export function KromaMonitoringSection() {
-  return (
-    <section
-      id="monitoramento"
-      className="bg-[#1E1E1E] text-white py-24 md:py-36"
-    >
-      <div className="mx-auto max-w-[1560px]">
-
-        <div className="kroma-reveal max-w-5xl">
-          <div className="font-mono text-[10px] uppercase tracking-[0.4em] text-[#FFBC4F]">
-            [ 04
-          </div>
-          <h2
-            className={`mt-6 text-5xl font-light tracking-[-0.03em] sm:text-7xl md:text-8xl xl:text-[100px] leading-[0.95] ${alexandria.className}`}
-          >
-            Energia medida não vira promessa.
-          </h2>
-        </div>
-
-
-        <hr className="my-20 border-white/10" />
-
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-
-          <div className="lg:col-span-5 space-y-16">
-            <p className="text-lg md:text-xl text-white/60 leading-relaxed max-w-md">
-              A KROMA acompanha de perto a economia real, mitigando desvios e
-              alarmes operacionais para manter seu ativo exatamente no
-              desempenho projetado.
-            </p>
-
-
-            <div className="space-y-8 border-l-2 border-[#FFBC4F] pl-6">
-              {indicators.map(([value, label]) => (
-                <div key={label} className="flex flex-col transition duration-300 hover:translate-x-2">
-                  <span
-                    className={`kroma-drift text-4xl md:text-5xl font-medium tracking-tight ${alexandria.className}`}
-                  >
-                    {value}
-                  </span>
-                  <span className="font-mono text-[9px] uppercase tracking-widest text-white/40 mt-1">
-                    {label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-
-          <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
-            {monitoring.map((item, index) => {
-              const Icon = item.icon;
-
-              return (
-                <article
-                  key={item.title}
-                  className="kroma-reveal group flex flex-col items-start"
-                >
-
-                  <div className="p-3 bg-white/5 border border-white/10 mb-6 text-[#FFBC4F] transition duration-300 group-hover:border-[#FFBC4F]">
-                    <Icon size={20} weight="light" />
-                  </div>
-
-                  <span className="font-mono text-[10px] text-white/30 tracking-widest block">
-                    0{index + 1} . MONITORAMENTO
-                  </span>
-
-                  <h3
-                    className={`text-2xl font-normal tracking-tight text-white mt-3 ${alexandria.className}`}
-                  >
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-4 text-sm leading-relaxed text-white/50">
-                    {item.text}
-                  </p>
-                </article>
-              );
-            })}
-          </div>
+  const [index, setIndex] = useState(0);
+  return <section className="kr-monitor" id="monitoramento">
+    <div className="kr-wrap">
+      <div>
+        <h2>O pulso do dia.</h2>
+        <p>O monitoramento mostra a geração de energia ao longo do dia. Compare dois cenários para ver como as nuvens podem mudar a curva.</p>
+        <div className="kr-picker">{weather.map(({ label, Icon }, i) =>
+          <button key={label} aria-pressed={i === index} onClick={() => setIndex(i)}><Icon />{label}</button>)}
         </div>
       </div>
-    </section>
-  );
+      <figure>
+        <figcaption>Geração relativa <span>Exemplo ilustrativo</span></figcaption>
+        <div className="kr-bars" role="img" aria-label={index === 0 ? "Geração com pico próximo ao meio-dia" : "Geração menor, com oscilações entre manhã e tarde"}>
+          {weather[index].values.map((v, i) => <i key={i} style={{height: v+"%", transitionDelay: i*12+"ms"}} />)}
+        </div>
+        <div className="kr-times">{["06","09","12","15","18"].map(hour => <span key={hour}>{hour}h</span>)}</div>
+      </figure>
+    </div>
+  </section>;
 }

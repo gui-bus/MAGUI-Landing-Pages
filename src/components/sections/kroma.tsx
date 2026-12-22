@@ -1,30 +1,27 @@
 import { KromaContactSection } from "../kroma/contact-section";
-import { KromaAnimationStyles } from "../kroma/animation-styles";
-import EcoSystemSection from "../kroma/ecosystemSection";
+import { EnergyFlow } from "../kroma/energy-flow";
+import { KromaGallery } from "../kroma/gallery-section";
+import { KromaFaq } from "../kroma/faq-section";
 import { KromaFooter } from "../kroma/footer";
 import { KromaHeader } from "../kroma/header";
 import { KromaHeroSection } from "../kroma/hero-section";
-import { KromaIndustrialSection } from "../kroma/industrial-section";
-import { KromaMarqueeSection } from "../kroma/marquee-section";
 import { KromaMonitoringSection } from "../kroma/monitoring-section";
 import { KromaProcessSection } from "../kroma/process-section";
 import { KromaSolutionsSection } from "../kroma/solutions-section";
+import { body, display } from "../kroma/fonts";
+import "../kroma/kroma.css";
 
-export default function Landing11EnergiaSolarIndustrial() {
+export default function KromaLanding() {
   return (
-    <main className="overflow-hidden bg-[#f7f3e8] text-[#2A2A2A]">
-      <KromaAnimationStyles />
-      <div className="relative">
-        <KromaHeader />
-        <KromaHeroSection />
-      </div>
-      <KromaMarqueeSection />
+    <main id="inicio" className={`kr-page ${body.variable} ${display.variable}`}>
+      <KromaHeader />
+      <KromaHeroSection />
       <KromaSolutionsSection />
-      <EcoSystemSection />
+      <EnergyFlow />
       <KromaProcessSection />
-      <KromaIndustrialSection />
+      <KromaGallery />
       <KromaMonitoringSection />
-      <KromaContactSection />
+      <KromaContactSection><KromaFaq /></KromaContactSection>
       <KromaFooter />
     </main>
   );

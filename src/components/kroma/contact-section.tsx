@@ -1,59 +1,38 @@
-import Image from "next/image";
+"use client";
+
 import Link from "next/link";
-import { ArrowRight } from "@phosphor-icons/react/ssr";
-import { images, whatsappHref } from "./data";
-import { alexandria } from "./fonts";
+import { useState, type ReactNode } from "react";
+import { Consumption } from "./consumption";
+import { WhatsappLogo } from "@phosphor-icons/react";
+import { phone, sectors } from "./data";
 
-export function KromaContactSection() {
-  return (
-    <section
-      id="contato"
-      className="relative min-h-[820px] overflow-hidden bg-[#1E1E1E] text-white"
-    >
-      <Image
-        src={images.panels}
-        alt="Paineis solares sob luz do sol"
-        fill
-        sizes="100vw"
-        className="kroma-kenburns object-cover"
-      />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(30,30,30,0.18)_0%,rgba(30,30,30,0.54)_48%,#1E1E1E_100%)]" />
+export function KromaContactSection({ children }: { children: ReactNode }) {
+  const [type, setType] = useState("Residencial");
+  const [city, setCity] = useState("");
+  const [usage, setUsage] = useState("");
+  const message = [
+    "Olá, KROMA! Quero uma proposta de energia solar para um imóvel " + type.toLowerCase() + ".",
+    city.trim() && "Local: " + city.trim(),
+    usage && "Consumo mensal aproximado: " + usage + " kWh",
+  ].filter(Boolean).join("\n");
 
-      <div className="relative z-10 flex min-h-[820px] flex-col justify-end p-5 pb-24 md:p-8 md:pb-28 lg:p-10 lg:pb-32">
-        <div className="grid gap-12 lg:grid-cols-[0.62fr_0.38fr] lg:items-end">
-          <div className="kroma-reveal">
-            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#FFBC4F]">
-              vamos dimensionar
-            </p>
-            <h2
-              className={`mt-7 text-6xl font-semibold leading-[0.92] md:text-8xl lg:text-[112px] ${alexandria.className} uppercase`}
-            >
-              Coloque a KROMA para mover o seu futuro.
-            </h2>
-          </div>
-
-          <div
-            className="kroma-card-hover kroma-reveal kroma-delay-2 border border-white/12 bg-[#1E1E1E]/42 p-7 text-white backdrop-blur-xl md:p-9"
-          >
-            <p className="mt-10 text-xl leading-9 text-white/78">
-              Envie sua conta de energia e o tipo de imóvel. A KROMA retorna com
-              uma leitura inicial de potência, economia estimada e o caminho
-              mais inteligente para gerar sua própria energia.
-            </p>
-            <div className="mt-9 grid gap-3">
-              <Link
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="kroma-cta inline-flex items-center justify-center gap-3 bg-[#FFBC4F] p-5 text-sm font-bold text-[#2A2A2A] transition duration-300 hover:-translate-y-1 hover:bg-white"
-              >
-                Chamar no WhatsApp
-                <ArrowRight size={17} weight="bold" />
-              </Link>
-            </div>
-          </div>
+  return <>
+    <Consumption usage={usage} onChange={setUsage} />
+    {children}
+    <section className="kr-contact kr-space kr-wrap" id="contato">
+    <div><h2>Vamos falar<br />do seu projeto?</h2>
+      <p>Se tiver uma conta de luz em mãos, procure o consumo em kWh. Você também pode começar a conversa só com o tipo de imóvel.</p>
+    </div>
+    <div className="kr-request">
+      <fieldset><legend>Tipo de imóvel</legend>
+        <div className="kr-picker">{sectors.map(({name}) =>
+          <button key={name} aria-pressed={type === name} onClick={() => setType(name)}>{name}</button>)}
         </div>
-      </div>
+      </fieldset>
+      <label>Cidade e estado<input placeholder="Ex.: Campinas, SP" maxLength={90} value={city} onChange={e => setCity(e.target.value)} /></label>
+      <label>Consumo mensal em kWh<input inputMode="numeric" placeholder="Ex.: 450" maxLength={9} value={usage} onChange={e => setUsage(e.target.value.replace(/\D/g,""))} /></label>
+      <Link className="kr-btn" target="_blank" rel="noopener noreferrer" href={`https://wa.me/${phone}?text=${encodeURIComponent(message)}`}><WhatsappLogo />Continuar no WhatsApp</Link>
+    </div>
     </section>
-  );
+  </>;
 }

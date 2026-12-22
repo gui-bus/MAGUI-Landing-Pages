@@ -10,7 +10,7 @@ import Landing03CosmeticoEssencial from "@/components/sections/vitta";
 import Landing05Pulse from "@/components/sections/pulse";
 import FlowLanding from "@/components/sections/flow";
 import BitesLanding from "@/components/sections/bites";
-import Landing11EnergiaSolarIndustrial from "@/components/sections/kroma";
+import KromaLanding from "@/components/sections/kroma";
 import Landing13LogisticaFria from "@/components/sections/landing-13-logistica-fria";
 import CazeTVLanding from "@/components/sections/cazetv";
 import Landing15Ciberseguranca from "@/components/sections/landing-15-ciberseguranca";
@@ -156,20 +156,20 @@ export const sections: SectionEntry[] = [
     index: "04",
     slug: "kroma",
     aliases: ["landing-11-energia-solar-industrial"],
-    title: "Kroma",
+    title: "KROMA",
     description:
       "Painéis solares, inversores, baterias e projetos completos para uso residencial, comercial e industrial.",
     category: "Landing Pages",
     cardImage: "/images/kroma/project-cover.webp",
     industry: "Serviços",
     projectType: "Soluções solares",
-    seoTitle: "Kroma | Energia solar sob medida | MAGUI.studio",
+    seoTitle: "MAGUI.studio | KROMA",
     seoDescription:
-      "Landing page da Kroma para energia solar, com painéis, inversores, baterias e projetos completos para uso residencial, comercial e industrial.",
+      "Conheça os projetos de energia solar da KROMA para casas, comércios e indústrias, da escolha dos equipamentos ao monitoramento da geração.",
     goal: "Explicar projetos completos de energia solar para residências, empresas e indústrias.",
     tags: ["Energia solar", "B2B", "Sustentabilidade"],
     visible: true,
-    component: Landing11EnergiaSolarIndustrial,
+    component: KromaLanding,
   },
   {
     index: "05",
