@@ -21,9 +21,9 @@
 .fl-btn svg {font-size:22px;transition:transform .5s var(--ease)}
 .fl-btn:hover svg {transform:translateX(3px) rotate(12deg)}
 .fl-hero,.fl-store {position:relative;isolation:isolate;background:var(--deep);color:white;display:flex;flex-direction:column;min-height:clamp(760px,102svh,1200px)}
-.fl-hero>img,.fl-store>img {object-fit:cover;z-index:-3}
-.fl-hero .fl-portrait {display:none}
-.fl-hero .fl-landscape {object-position:57% center}
+.fl-scene {position:absolute;inset:0;z-index:-3;pointer-events:none}
+.fl-scene img {object-fit:cover;object-position:57% center}
+.fl-store>img {object-fit:cover;z-index:-3}
 .fl-hero:before,.fl-store:before {content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#00121f70,transparent 70%),linear-gradient(#00141e55,transparent 25% 55%,#00121fac)}
 .fl-head,.fl-depth,.fl-choice,.fl-option button {justify-content:space-between}
 .fl-head {height:clamp(98px,8vw,142px)}
@@ -155,8 +155,7 @@ html:has(.fl-head dialog[open]) {overflow:hidden}
   .fl-head {height:86px}
   .fl-head button {width:46px;height:46px}
   .fl-hero {min-height:max(770px,100svh)}
-  .fl-hero .fl-landscape {display:none}
-  .fl-hero .fl-portrait {display:block;object-position:center 54%}
+  .fl-scene img {object-position:center 54%}
   .fl-hero:before {background:linear-gradient(#00141f55,transparent 32% 55%,#001721d9 89%)}
   .fl-lead {display:flex;align-items:center;flex-direction:column;text-align:center;flex:1;padding:14px 0 86px}
   .fl-page h1 {font-size:clamp(72px,19vw,106px);margin-bottom:auto}
@@ -199,18 +198,18 @@ html:has(.fl-head dialog[open]) {overflow:hidden}
 .fl-faq .fl-option p {max-width:65ch}
 .fl-faq .fl-option button[aria-expanded=true] svg {transform:rotate(135deg)}
 @media(min-width:761px) and (max-aspect-ratio: 7/5) {
-  .fl-hero .fl-landscape {object-position:36% center}
+  .fl-scene img {object-position:36% center}
   .fl-hero:before {background:linear-gradient(90deg,#00121fa8,transparent 76%),linear-gradient(transparent 55%,#00121fac)}
 }
 @media(max-width:760px) {
-  .fl-hero .fl-portrait {width:min(100%,490px)!important;margin:auto;object-fit:cover;mask-image:linear-gradient(to right,transparent,#000 10% 90%,transparent)}
+  .fl-scene img {width:min(100%,490px)!important;margin:auto;mask-image:linear-gradient(to right,transparent,#000 10% 90%,transparent)}
   .fl-faq h3 {font-size:21px}
 }
 @media(max-width:480px) {
-  .fl-hero .fl-portrait {object-fit:cover;mask-image:none}
+  .fl-scene img {mask-image:none}
 }
 @media(max-width:360px),(max-width:480px) and (max-aspect-ratio:9/20) {
-  .fl-hero .fl-portrait {object-fit:contain;mask-image:linear-gradient(transparent 10%,black 27% 72%,transparent 90%)}
+  .fl-scene img {object-fit:contain;mask-image:linear-gradient(transparent 10%,black 27% 72%,transparent 90%)}
 }
 
 .fl-ocean,.fl-routine,.fl-closing {background:var(--deep);color:white}
