@@ -275,9 +275,9 @@ export const sections: SectionEntry[] = [
     cardImage: "/images/flow/project-cover.webp",
     industry: "Serviços",
     projectType: "Loja de aquarismo marinho",
-    seoTitle: "FLOW | Aquarismo marinho premium | MAGUI.studio",
+    seoTitle: "MAGUI.studio | FLOW",
     seoDescription:
-      "Landing page da FLOW para aquarismo marinho premium, com corais, peixes ornamentais, equipamentos e consultoria especializada.",
+      "Explore os aquários marinhos da FLOW, conheça peixes, corais e equipamentos e planeje seu recife com orientação especializada.",
     goal: "Apresentar tecnologia, vida marinha e consultoria para montagem e evolução de reefs.",
     tags: ["Aquarismo marinho", "Reef", "Corais"],
     visible: true,

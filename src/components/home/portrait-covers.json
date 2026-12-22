@@ -62,8 +62,8 @@
   },
   "flow": {
     "directory": "flow",
-    "photo": "interior-da-loja.webp",
-    "logo": "logo-light.webp"
+    "photo": "portrait.webp",
+    "logo": "flow-light.svg"
   },
   "arco-odontologia": {
     "directory": "arco",
