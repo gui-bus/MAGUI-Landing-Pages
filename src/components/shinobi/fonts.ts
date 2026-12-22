@@ -1,15 +1,12 @@
-import { Montserrat, Rajdhani } from "next/font/google";
+import { Anton, DM_Sans } from "next/font/google";
 
-export const shinobiDisplay = Montserrat({
+export const shinobiDisplay = Anton({
+  weight: "400",
   subsets: ["latin"],
-  weight: ["700", "800", "900"],
-  display: "swap",
-  variable: "--font-shinobi-display",
+  variable: "--sn-display",
 });
 
-export const shinobiText = Rajdhani({
+export const shinobiText = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-shinobi-text",
+  variable: "--sn-text",
 });
