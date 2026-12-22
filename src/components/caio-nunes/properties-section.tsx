@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowsDownUp, Bed, CaretDown, Heart, MagnifyingGlass, ArrowUpRight, Check, MapPin, X, Ruler, WhatsappLogo } from "@phosphor-icons/react";
@@ -118,28 +118,48 @@ const cities = ["Todos", ...new Set(caioProperties.map(home => home.city))];
 const storageKey = "caio-nunes:favoritos";
 const normalize = (value: string) => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/-/g, "");
 
+function readFavorites() {
+  try { return localStorage.getItem(storageKey); }
+  catch { return null; }
+}
+
+function subscribeFavorites(notify: () => void) {
+  window.addEventListener("storage", notify);
+  window.addEventListener(storageKey, notify);
+  return () => {
+    window.removeEventListener("storage", notify);
+    window.removeEventListener(storageKey, notify);
+  };
+}
+
+function parseFavorites(raw: string | null) {
+  try {
+    const ids = JSON.parse(raw ?? "[]");
+    if (Array.isArray(ids)) return caioProperties.filter(home => ids.includes(home.id)).map(home => home.id);
+  } catch { /* Ignore invalid stored data. */ }
+  return [];
+}
+
 export function CaioPropertiesSection() {
   const [city, setCity] = useState("Todos");
   const [query, setQuery] = useState("");
   const [budget, setBudget] = useState("");
   const [rooms, setRooms] = useState(0);
   const [order, setOrder] = useState<Order>("default");
-  const [saved, setSaved] = useState<string[]>([]);
   const [onlySaved, setOnlySaved] = useState(false);
-
-  useEffect(() => {
-    try {
-      const ids = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
-      if (Array.isArray(ids)) setSaved(caioProperties.filter(home => ids.includes(home.id)).map(home => home.id));
-    } catch { /* Local storage may be disabled. */ }
-  }, []);
+  const stored = useSyncExternalStore(subscribeFavorites, readFavorites, () => null);
+  const [localSelection, setLocalSelection] = useState<string[] | null>(null);
+  const saved = localSelection ?? parseFavorites(stored);
 
   function toggle(id: string) {
     const next = saved.includes(id) ? saved.filter(item => item !== id) : [...saved, id];
-    setSaved(next);
     try {
       localStorage.setItem(storageKey, JSON.stringify(next));
-    } catch { /* Keep the selection available in memory. */ }
+      setLocalSelection(null);
+      window.dispatchEvent(new Event(storageKey));
+    } catch {
+      setLocalSelection(next);
+    }
   }
 
   function reset() {
