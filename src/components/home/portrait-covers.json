@@ -1,15 +1,18 @@
 {
   "aurora": {
+    "preview": true,
     "directory": "aurora",
     "photo": "aurHero.webp",
     "logo": "aurora-luz.svg"
   },
   "caio-nunes": {
+    "preview": true,
     "directory": "caio-nunes",
     "photo": "caio-varanda.webp",
     "logo": "logo-light.svg"
   },
   "helena-duarte": {
+    "preview": true,
     "directory": "helena-duarte",
     "photo": "portfolio-portrait-standing.webp",
     "logo": "identity-white.webp"
@@ -20,6 +23,7 @@
     "logo": "logo-white.webp"
   },
   "vitta": {
+    "preview": true,
     "directory": "vitta",
     "photo": "campaign-portrait.webp",
     "logo": "logo-light.svg"
@@ -51,6 +55,7 @@
     "logo": "logo.webp"
   },
   "sayeg-beauty-studio": {
+    "preview": true,
     "directory": "sayeg",
     "photo": "beatriz-sayeg-profile.webp",
     "logo": "logo-white.webp"
@@ -78,6 +83,7 @@
     "logo": "logo-white.webp"
   },
   "haven": {
+    "preview": true,
     "directory": "haven",
     "photo": "retrato.webp",
     "logo": "haven-light.svg"
@@ -94,7 +100,7 @@
   },
   "cazetv": {
     "directory": "cazetv",
-    "photo": "se-tem-copa-esquece-e-na-caze-tv.png",
+    "photo": "se-tem-copa-esquece-e-na-caze-tv.webp",
     "logo": "logo-caze-tv-texto-branco.webp"
   },
   "piramide-parque-una": {

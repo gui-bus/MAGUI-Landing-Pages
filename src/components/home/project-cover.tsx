@@ -3,14 +3,21 @@ import { vittaAssetVersion } from "@/components/vitta/asset-version";
 import { logoFont } from "@/components/la-creme/fonts";
 import covers from "./portrait-covers.json";
 
+export function hasPreview(slug: string) {
+  const cover = covers[slug as keyof typeof covers];
+  return cover && "preview" in cover && cover.preview;
+}
+
 export function ProjectCover({ slug, title, fallback, sizes = "(max-width: 760px) 82vw, 31vw" }: { slug: string; title: string; fallback: string; sizes?: string }) {
   const cover = covers[slug as keyof typeof covers];
   const position = cover && "position" in cover ? cover.position : "centre";
   const assetVersion = slug === "vitta" ? `?v=${vittaAssetVersion}` : "";
+  const preview = hasPreview(slug);
   return (
     <>
       <Image
-        src={cover ? `/images/${cover.directory}/${cover.photo}${assetVersion}` : fallback}
+        src={preview ? `/utils/home-projects/previews/${slug}-cover.webp`
+          : cover ? `/images/${cover.directory}/${cover.photo}${assetVersion}` : fallback}
         style={{ objectPosition: position === "east" ? "right center" : position === "west" ? "left center" : "center" }}
         alt={`Projeto ${title}`}
         fill

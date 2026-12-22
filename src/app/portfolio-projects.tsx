@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ProjectCover } from "@/components/home/project-cover";
+import { hasPreview, ProjectCover } from "@/components/home/project-cover";
 import { ArrowUpRight, ArrowRight } from "@phosphor-icons/react/ssr";
 
 export type PortfolioProject = {
@@ -34,10 +34,13 @@ export function ProjectGrid({ projects }: { projects: (PortfolioProject & { href
           target={project.href ? "_blank" : undefined} rel={project.href ? "noopener noreferrer" : undefined} aria-label={`Explorar projeto ${project.title}`}>
           <div className="mg-cover">
             <ProjectCover slug={project.slug} title={project.title} fallback={project.image} sizes="(max-width:760px) 90vw, 45vw" />
-            <div className="mg-phone">
+            <picture className="mg-phone">
+              {hasPreview(project.slug) && (
+                <source media="(max-width: 760px)" srcSet={`/utils/home-projects/previews/${project.slug}-phone.webp`} />
+              )}
               <Image src={`/utils/home-projects/${project.slug}-mobile.webp`} unoptimized={project.slug === "piramide-prime"} width={390} height={800} alt=""
                 sizes="(max-width:760px) 34vw, 16vw" />
-            </div>
+            </picture>
           </div>
           <h3>{project.title}</h3><span>{project.industry}</span><ArrowUpRight />
         </Link>
