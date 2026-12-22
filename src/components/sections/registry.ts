@@ -92,7 +92,7 @@ export const sections: SectionEntry[] = [
     description:
       "Clínica de estética focada em saúde da pele, protocolos personalizados e acompanhamento.",
     category: "Landing Pages",
-    cardImage: "/images/vitta/project-cover.webp?v=71017f4b56bd",
+    cardImage: "/images/vitta/project-cover.webp?v=c92729131483",
     industry: "Saúde",
     projectType: "Clínica de pele e estética",
     seoTitle: "MAGUI.studio | VITTA",
