@@ -89,7 +89,7 @@ export default async function Home(props: HomePageProps) {
     }),
   );
   const featuredCoverBySlug: Record<string, string> = {
-    powervet: "/utils/home-projects/powervet.webp?v=2e100d3297",
+    powervet: "/utils/home-projects/powervet.webp?v=653419d350",
     "arco-odontologia": "/utils/home-projects/arco.webp?v=ccd88f0b7e",
   };
   const featuredProjects = portfolioProjects

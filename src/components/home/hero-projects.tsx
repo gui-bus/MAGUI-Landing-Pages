@@ -9,7 +9,7 @@ const heroProjects = [
   { slug: "piramide-blog", title: "Blog Editorial", desktop: "/utils/home-projects/blog.webp?v=bfe40101c4" },
   { slug: "piramide-prime", title: "Portal Imobiliário", desktop: "/utils/home-projects/prime.png" },
   { slug: "viverde-itaipava", title: "Viverde Itaipava", desktop: "/utils/home-projects/viverde.webp" },
-  { slug: "powervet", title: "POWERVET", desktop: "/utils/home-projects/powervet.webp?v=2e100d3297" },
+  { slug: "powervet", title: "POWERVET", desktop: "/utils/home-projects/powervet.webp?v=653419d350" },
   { slug: "arco-odontologia", title: "ARCO Odontologia", desktop: "/utils/home-projects/arco.webp?v=ccd88f0b7e" },
 ];
 
