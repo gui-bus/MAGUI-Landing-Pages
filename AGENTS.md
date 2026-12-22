@@ -46,3 +46,11 @@ When the user asks to replace, retheme, or transform an existing landing page in
 - Maintain Open Graph metadata and `metadataBase` whenever SEO metadata is changed.
 - Preserve the footer pattern with `Oferecido por MAGUI.studio`, `Voltar ao topo`, and the shared scroll-to-top behavior.
 - Sempre escrever todos os textos em português do Brasil com gramática totalmente correta, prestando atenção constante à acentuação, à pontuação, à concordância e à clareza em todos os projetos atuais e futuros.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
