@@ -10,6 +10,7 @@ import { HeroSection, HeroNote } from "@/components/home/hero-section";
 import { FaqSection } from "@/components/home/faq-section";
 import { faqItems } from "@/components/home/faq-items";
 import { HomeFooter } from "@/components/home/footer";
+import { HomeScrollSpy } from "@/components/home/scroll-spy";
 import { Brief } from "@/components/home/brief";
 import { ProcessSection } from "@/components/home/process-section";
 import { Solutions } from "@/components/home/solutions";
@@ -18,10 +19,12 @@ import { homeFonts } from "@/components/home/fonts";
 import "@/components/home/home.css";
 import { sectionMap, visibleSections } from "@/components/sections/registry";
 import {
+  absoluteUrl,
   buildProjectMetadata,
   createFaqJsonLd,
   createOrganizationJsonLd,
   createPortfolioJsonLd,
+  createWebSiteJsonLd,
   getRequestSiteUrl,
   siteConfig,
 } from "@/lib/seo";
@@ -54,7 +57,7 @@ export async function generateMetadata(
       description: siteConfig.description,
       keywords: [...siteConfig.keywords, "portfólio", "projetos web"],
       alternates: {
-        canonical: "/",
+        canonical: absoluteUrl("/", baseUrl),
       },
     };
   }
@@ -76,6 +79,7 @@ export default async function Home(props: HomePageProps) {
   return (
     <main id="inicio" className="home-page" style={{ fontFamily: homeFonts.text, "--studio-display": homeFonts.display } as CSSProperties}>
       <HomeMotion />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(createWebSiteJsonLd(baseUrl)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(createOrganizationJsonLd(baseUrl)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(createPortfolioJsonLd(visibleSections, baseUrl)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(createFaqJsonLd(faqItems)) }} />
@@ -91,6 +95,7 @@ export default async function Home(props: HomePageProps) {
       <ProcessSection />
       <FaqSection />
       <HomeFooter />
+      <HomeScrollSpy />
       <Brief projects={[...featuredProjects, ...otherPortfolioProjects].map(project => ({
         title: project.title,
         description: project.description,
