@@ -78,21 +78,6 @@ const projectWhatsappConfig: Record<string, ProjectWhatsappConfig> = {
     phoneNumber: floraWhatsappNumber,
     message: floraWhatsappMessage,
   },
-  "cifrasec": {
-    phoneNumber: defaultPhoneNumber,
-    message:
-      "Oi, CifraSec. Quero falar sobre seguranca digital para minha empresa.",
-  },
-  "cume-vinhos": {
-    phoneNumber: defaultPhoneNumber,
-    message:
-      "Oi, Cume Vinhos. Quero saber mais sobre visitas, rotulos e clube de vinhos.",
-  },
-  "doca-norte": {
-    phoneNumber: defaultPhoneNumber,
-    message:
-      "Oi, Doca Norte. Quero entender melhor a solucao para operacao portuaria.",
-  },
   "dragon-tattoo": {
     phoneNumber: dragonTattooPhoneNumber,
     message: dragonTattooWhatsappMessage,
@@ -104,11 +89,6 @@ const projectWhatsappConfig: Record<string, ProjectWhatsappConfig> = {
   kroma: parseWhatsappHref(kromaWhatsapp),
   "la-creme": parseWhatsappHref(laCremeWhatsapp),
   "nacho-libre": parseWhatsappHref(nachoLibreWhatsapp),
-  "novera-labs": {
-    phoneNumber: defaultPhoneNumber,
-    message:
-      "Oi, Novera Labs. Quero conversar sobre desenvolvimento, qualidade e transferencia.",
-  },
   powervet: {
     phoneNumber: powervetWhatsappNumber,
     message: powervetWhatsappMessage,
@@ -118,11 +98,6 @@ const projectWhatsappConfig: Record<string, ProjectWhatsappConfig> = {
     message: stepWhatsappMessage,
   },
   pulse: parseWhatsappHref(pulseWhatsapp),
-  "reforma-atelier": {
-    phoneNumber: defaultPhoneNumber,
-    message:
-      "Oi, Reforma Atelier. Quero falar sobre curadoria, reparo ou redesign de pecas.",
-  },
   "sayeg-beauty-studio": {
     phoneNumber: sayegWhatsappNumber,
     message: sayegWhatsappMessage,

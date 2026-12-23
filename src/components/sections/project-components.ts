@@ -9,12 +9,7 @@ import BitesLanding from "@/components/sections/bites";
 import KromaLanding from "@/components/sections/kroma";
 import Landing13LogisticaFria from "@/components/sections/landing-13-logistica-fria";
 import CazeTVLanding from "@/components/sections/cazetv";
-import Landing15Ciberseguranca from "@/components/sections/landing-15-ciberseguranca";
 import Landing16ConfeitariaLaCreme from "@/components/sections/la-creme";
-import Landing17ModaCircular from "@/components/sections/landing-17-moda-circular";
-import Landing18VinhoAltitude from "@/components/sections/landing-18-vinho-altitude";
-import Landing19LaboratorioFarmaceutico from "@/components/sections/landing-19-laboratorio-farmaceutico";
-import Landing20InfraestruturaPortuaria from "@/components/sections/landing-20-infraestrutura-portuaria";
 import Landing21Shinobi from "@/components/sections/shinobi";
 import SayegLanding from "@/components/sections/sayeg";
 import PowervetLanding from "@/components/sections/powervet";
@@ -46,9 +41,4 @@ export const projectComponents = {
   "nivela-cold": Landing13LogisticaFria,
   "flora": FloraLanding,
   "cazetv": CazeTVLanding,
-  "cifrasec": Landing15Ciberseguranca,
-  "reforma-atelier": Landing17ModaCircular,
-  "cume-vinhos": Landing18VinhoAltitude,
-  "novera-labs": Landing19LaboratorioFarmaceutico,
-  "doca-norte": Landing20InfraestruturaPortuaria,
 };
