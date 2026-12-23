@@ -1,64 +1,12 @@
-export const nachoLibreImages = {
-  logoBlack: "/images/nacho-libre/logo-black.webp",
-  logoWhite: "/images/nacho-libre/logo-white.webp",
-  fachada: "/images/nacho-libre/fachada.webp",
-  rodizio: "/images/nacho-libre/rodizio.webp",
-  hero: "/images/nacho-libre/hero.webp",
-  casal: "/images/nacho-libre/casal.webp",
-  totem: "/images/nacho-libre/totem-auto-atendimento.webp",
-  tacos: "/images/nacho-libre/tacos.webp",
-  burritos: "/images/nacho-libre/burritos.webp",
-  quesadillas: "/images/nacho-libre/quesadillas.webp",
-  nachos: "/images/nacho-libre/nachos.webp",
-  drinks: "/images/nacho-libre/drinks.webp",
-  churros: "/images/nacho-libre/churros.webp",
-};
-
 export const nachoLibreWhatsapp =
   "https://wa.me/5500000000000?text=Oi%2C%20Nacho%20Libre.%20Quero%20visitar%20a%20casa.";
-
-export const nachoLibreAddress = "Rua Oaxaca, 118 - Centro Gastronômico";
-
-export const nachoLibreNav = [
-  { label: "Menu", href: "#menu" },
-  { label: "Rodízio", href: "#rodizio" },
-  { label: "Pedido", href: "#pedido" },
-  { label: "Visite", href: "#visite" },
-];
-
-export const menuItems = [
-  {
-    name: "Tacos",
-    tag: "4 tortillas / recheios autorais",
-    text: "Milho, carne lenta, salsa fresca e final de limão.",
-    image: nachoLibreImages.tacos,
-    color: "#E86A17",
-  },
-  {
-    name: "Burritos",
-    tag: "grande, quente, sem miséria",
-    text: "Arroz temperado, feijão, queijo fundido e proteína bem marcada.",
-    image: nachoLibreImages.burritos,
-    color: "#C62828",
-  },
-  {
-    name: "Quesadillas",
-    tag: "crosta dourada / queijo vivo",
-    text: "Tortilla tostada, recheio generoso e molhos para compartilhar.",
-    image: nachoLibreImages.quesadillas,
-    color: "#E86A17",
-  },
-  {
-    name: "Nachos",
-    tag: "a montanha da casa",
-    text: "Chips crocantes, chilli, jalapeño, cheddar, sour cream e guacamole.",
-    image: nachoLibreImages.nachos,
-    color: "#5D8C45",
-  },
-];
-
-export const visitStats = [
-  ["12h-23h", "cozinha aberta todos os dias"],
-  ["6 min", "pedido médio no totem"],
-  ["100%", "molhos feitos na casa"],
+export const address = "Rua Oaxaca, 118 — Centro Gastronômico";
+export const assets = "/images/nacho-libre/";
+export const dishes = [
+  { name: "Tacos", id: "tacos", note: "Com as mãos", text: "Tortilhas de milho quentinhas, carne, cebola e coentro. Esprema o limão e termine com a salsa da casa." },
+  { name: "Burritos", id: "burritos", note: "Peso-pesado", text: "Carne, queijo, arroz temperado e feijão bem enrolados na tortilha. Uma última passada na chapa deixa a casquinha dourada." },
+  { name: "Quesadillas", id: "quesadillas", note: "Queijo em dobro", text: "Triângulos de tortilha tostada, com queijo derretido que estica a cada mordida. Mergulhe a ponta na salsa antes de provar." },
+  { name: "Nachos", id: "nachos", note: "Para dividir", text: "Chips de milho com chili, cheddar, jalapeño, creme azedo e guacamole. Peça no começo e coloque no centro da mesa." },
+  { name: "Churros", id: "churros", note: "Último assalto", text: "Churros passados no açúcar com canela, crocantes por fora e macios por dentro. O doce de leite vem à parte." },
+  { name: "Margarita", id: "margarita", note: "Para maiores de 18 anos", text: "Tequila, limão e licor de laranja, com gelo e uma fina borda de sal. Beba com moderação." },
 ];
