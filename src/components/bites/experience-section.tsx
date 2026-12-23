@@ -1,102 +1,81 @@
-import Image from "next/image";
-import { bitesImages } from "./data";
-import { bitesHeading } from "./fonts";
+import Link from "next/link";
+import { ArrowDown } from "@phosphor-icons/react/ssr";
+import { Order, Photo } from "./ui";
 
-const experiencePoints = [
-  {
-    number: "01",
-    title: "Atendimento direto",
-    text: "Pedido simples, equipe presente e uma experiência leve do balcao ate a entrega.",
-  },
-  {
-    number: "02",
-    title: "Loja com identidade",
-    text: "Fachada, uniforme e embalagem trabalhando juntos para tornar a Bites reconhecivel.",
-  },
-  {
-    number: "03",
-    title: "Vontade de voltar",
-    text: "Sabor consistente e uma experiência facil de repetir sempre que bater a fome.",
-  },
-] as const;
+export function Kitchen() {
+  return <section className="bt-split bt-kitchen">
+    <figure><Photo name="pastel" alt="Pastel aberto com massa crocante" /></figure>
+    <div><h2>Escuta esse<br/>crec!</h2>
+      <p>O segredo do pastel está nas bolhinhas da massa. A gente frita em pequenas levas, até as bordas ficarem douradas e a primeira mordida fazer barulho.</p>
+    </div>
+  </section>;
+}
 
-export function BitesExperienceSection() {
-  return (
-    <section
-      id="sabor"
-      className="w-full bg-[#F5F5F5] text-[#030401] antialiased selection:bg-[#FB5F00] selection:text-white"
-    >
+export function Snack() {
+  return <section className="bt-snack">
+    <h2>Tem cinco minutinhos?</h2>
+    <p>Uma pausa no trabalho, um lanche depois da aula ou uma desculpa pra dividir uma porção.</p>
+    <div>
+      <Photo name="molho" alt="Coxinha mergulhada no molho" />
+      <Photo name="mordida" alt="Cliente prestes a dar a primeira mordida na coxinha" />
+      <Photo name="cone" alt="Cone de bolinhas de queijo" />
+    </div>
+    <Order label="Pedir uma porção" />
+  </section>;
+}
 
-      <div className="grid w-full md:grid-cols-3">
-        {experiencePoints.map((point) => (
-          <article
-            key={point.number}
-            className="px-5 py-8 last:border-b-0 md:border-b-0 md:border-r md:px-8 md:py-10 md:last:border-r-0"
-          >
-            <span className="text-xs font-bold text-[#FB5F00]">
-              [ {point.number} ]
-            </span>
+export function Party() {
+  return <section className="bt-party" id="encomendas">
+    <div className="bt-party-head">
+      <h2>Hoje vai ter festa!</h2>
+      <p>Do bolinho no escritório à festa de aniversário, dá pra pedir por cento. Veja os sabores e consulte a disponibilidade para a sua data na Mavelli.</p>
+      <Link className="bt-order" href="#calculadora">Calcular quantidade <ArrowDown weight="bold" /></Link>
+    </div>
+    <div className="bt-party-spread">
+      <figure className="bt-party-wide">
+        <Photo name="festa" alt="Amigos dividindo uma bandeja de salgadinhos" />
+      </figure>
+      <figure className="bt-party-side">
+        <Photo name="caixa" alt="Caixa de salgadinhos para festa" />
+      </figure>
+    </div>
+  </section>;
+}
 
-            <h3
-              className={`${bitesHeading.className} mt-7 text-3xl font-black uppercase leading-none md:text-4xl`}
-            >
-              {point.title}
-            </h3>
+const steps = [
+  { num: "01", title: "Abra a Mavelli", text: "Toque em “Fazer pedido” e procure a Bites." },
+  { num: "02", title: "Escolha os sabores", text: "Veja o cardápio e selecione a quantidade que você quer." },
+  { num: "03", title: "Confira e confirme", text: "Revise os itens, o horário e o valor antes de finalizar na Mavelli." },
+];
 
-            <p className="mt-4 max-w-sm text-sm leading-7 text-[#030401]/62">
-              {point.text}
-            </p>
-          </article>
-        ))}
-      </div>
+export function Guide() {
+  return <section className="bt-guide">
+    <div className="bt-guide-top">
+      <h2>Como pedir?</h2>
+      <Order />
+    </div>
+    <ol className="bt-timeline">
+      {steps.map(({ num, title, text }) => (
+        <li key={num}>
+          <span className="bt-timeline-num" aria-hidden="true">{num}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>;
+}
 
+const answers = [
+  ["Posso pedir para agora?", "Sim! Confira na Mavelli se a Bites está recebendo pedidos e veja a previsão de preparo."],
+  ["Como encomendo para uma festa?", "Calcule a quantidade aqui na página e abra a Mavelli. Confira os prazos e a disponibilidade para a data da festa antes de fechar o pedido."],
+  ["Quanto custa o cento?", "Os preços atualizados e as opções de sabores estão no cardápio da Bites na Mavelli."],
+  ["A Bites entrega no meu bairro?", "Informe seu endereço na Mavelli para consultar a área de entrega, o prazo e a taxa."],
+];
 
-      <div className="relative overflow-hidden">
-        <div className="relative min-h-[760px]">
-          <Image
-            src={bitesImages.atendimento}
-            alt="Equipe Bites apresentando caixa de mini salgados"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-
-
-          <div className="absolute inset-0 bg-linear-to-r from-[#030401]/82 via-[#030401]/42 to-transparent" />
-          <div className="absolute inset-0 bg-linear-to-t from-[#030401]/72 via-transparent to-transparent" />
-
-
-          <div className="relative z-10 flex min-h-[760px] flex-col justify-end px-5 py-10 md:px-10 lg:px-14">
-            <div className="max-w-5xl">
-              <div className="inline-flex items-center gap-2">
-                <span className="h-2 w-2 bg-[#FB5F00]" />
-                <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-white/62">
-                  Experiência Bites
-                </p>
-              </div>
-
-              <h2
-                className={`${bitesHeading.className} mt-6 text-5xl font-black uppercase leading-[0.86] tracking-tight text-[#F0F0F0] sm:text-6xl md:text-7xl lg:text-[7rem]`}
-              >
-                Uma mordida
-                <br />e você entende.
-              </h2>
-
-              <p className="mt-7 max-w-2xl text-base leading-8 text-white/72 md:text-lg">
-                Crocância, sabor e uma experiência feita para marcar desde o
-                primeiro pedido até a última mordida.
-              </p>
-
-              <div className="mt-10 flex items-center gap-3 text-xs font-black uppercase tracking-[0.22em] text-[#FB5F00]">
-                <span>Bites / Loja viva</span>
-                <span className="h-[1px] w-12 bg-[#FB5F00]/50" />
-                <span>Comfort food premium</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+export function Questions() {
+  return <section id="duvidas" className="bt-split bt-faq">
+    <h2>Ficou com<br/>dúvida?</h2>
+    <div>{answers.map(([q,a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </section>;
 }
