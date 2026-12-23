@@ -120,7 +120,7 @@ export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) 
     </div>
     <div className="mg-film" aria-label="Escolher projeto">
       {projects.map((item,i) => <button key={item.slug} aria-pressed={active === i} onClick={() => setActive(i)}>
-        <Image src={thumbnail(item.image)} alt="" width={400} height={226} sizes="(max-width:760px) 26vw, 14vw" />
+        <Image src={thumbnail(item.image)} alt="" width={400} height={226} sizes="(max-width:760px) 45vw, 14vw" />
         <span>{item.title}</span>
       </button>)}
     </div>

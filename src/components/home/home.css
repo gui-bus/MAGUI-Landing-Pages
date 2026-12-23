@@ -279,8 +279,8 @@
   .mg-backdrop { height: 60cqi; }
   .mg-set { width: 146.57%; }
   .mg-backdrop::after { background: linear-gradient(transparent 74%,#080f0b 99%); }
-  .mg-film { gap: 10px; padding: 8px; margin: 10px -8px 0; }
-  .mg-film img { aspect-ratio: .95; border-radius: 8px; }
+  .mg-film { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; padding: 8px; margin: 10px -8px 0; }
+  .mg-film img { height: auto; aspect-ratio: 16 / 9; border-radius: 8px; }
   .mg-film button span { position: absolute; clip-path: inset(50%); }
   .mg-grid,.mg-process ol,.mg-goals { grid-template-columns: 1fr; gap: 30px; }
   .mg-grid .mg-piece:nth-child(even) { top: 0; }
