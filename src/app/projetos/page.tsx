@@ -5,7 +5,7 @@ import { ProjectScrollReset } from "@/components/project-scroll-reset";
 import { HomeHeader } from "@/components/home/header";
 import { HomeFooter } from "@/components/home/footer";
 import { HomeMotion } from "@/components/home/home-motion";
-import { homeFonts } from "@/components/home/fonts";
+import { homeFontClassName, homeFonts } from "@/components/home/fonts";
 import { featuredProjects, otherPortfolioProjects } from "@/components/home/portfolio-data";
 import {
   absoluteUrl,
@@ -36,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ProjectsPage() {
   await connection();
   const baseUrl = await getRequestSiteUrl();
-  return <main id="inicio" className="home-page mg-catalog"
+  return <main id="inicio" className={`home-page mg-catalog ${homeFontClassName}`}
     style={{ fontFamily: homeFonts.text, "--studio-display": homeFonts.display } as CSSProperties}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(createPortfolioJsonLd(visibleSections, baseUrl)) }} />
     <ProjectScrollReset slug="projetos" />
