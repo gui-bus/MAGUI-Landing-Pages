@@ -19,7 +19,8 @@
   },
   "nacho-libre": {
     "directory": "nacho-libre",
-    "photo": "hero.webp",
+    "preview": true,
+    "photo": "cantina.webp",
     "logo": "logo-white.webp"
   },
   "vitta": {
