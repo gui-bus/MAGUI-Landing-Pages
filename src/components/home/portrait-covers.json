@@ -103,7 +103,8 @@
   },
   "flora": {
     "directory": "flora",
-    "photo": "hero-image-interior-da-loja.webp",
+    "photo": "florista.webp",
+    "preview": true,
     "logo": "logo-white.webp"
   },
   "cazetv": {
