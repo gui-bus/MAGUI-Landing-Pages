@@ -335,18 +335,17 @@ export const sections: SectionEntry[] = [
     aliases: ["nivela-cold", "landing-13-logistica-fria"],
     title: "Flora",
     description:
-      "Garden center premium com plantas ornamentais, espécies tropicais, vasos e decoração natural.",
+      "Explore as variedades do viveiro, compare vasos, escolha sementes e descubra os serviços da bancada de jardinagem.",
     category: "Landing Pages",
     cardImage: "/images/flora/project-cover.webp",
     industry: "Serviços",
     projectType: "Garden center premium",
-    seoTitle:
-      "MAGUI.studio | Flora | Garden center premium com plantas ornamentais, vasos e decoração natural",
+    seoTitle: "MAGUI.studio | Flora",
     seoDescription:
-      "Landing page da Flora para um garden center premium, com foco em plantas ornamentais, espécies tropicais, vasos, arquitetura verde e bem-estar.",
-    goal: "Inspirar ambientes vivos e sofisticados através de plantas, curadoria e experiências de cultivo.",
-    tags: ["Plantas ornamentais", "Garden center", "Decoração natural"],
-    visible: false,
+      "Visite a Flora em São Paulo. Conheça as plantas, flores, sementes, ferramentas e vasos da loja e os serviços de replantio e montagem de hortas.",
+    goal: "Apresentar os setores e incentivar visitas à loja física.",
+    tags: ["Flores", "Garden center", "Jardinagem"],
+    visible: true,
   },
   {
     index: "16",
