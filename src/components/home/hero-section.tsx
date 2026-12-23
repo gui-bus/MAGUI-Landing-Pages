@@ -28,7 +28,8 @@ export function HeroSection() {
             <Image src={column ? `/utils/home-projects/${name}-mobile.webp` : `/utils/home-projects/previews/${name}-1280.webp`}
               width={column ? 390 : 1280} height={column ? 800 : 670} alt=""
               sizes={column ? "24vw" : "(max-width:760px) 70vw, 41vw"}
-              fetchPriority={name === "powervet" ? "high" : "auto"} loading="eager" />
+              fetchPriority={name === "powervet" ? "high" : "auto"}
+              loading={name === "powervet" ? "eager" : "lazy"} />
           </picture>)}
         </div>)}
       </div>

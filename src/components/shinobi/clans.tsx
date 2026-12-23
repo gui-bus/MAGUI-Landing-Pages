@@ -32,7 +32,7 @@ export function ShinobiClans({ choose }: { choose: (index: number) => void }) {
             <div id={clan.image} className="sn-pair" hidden={i !== index}>
               {i === index && clan.pair.map(id => (
                 <Link key={id} href="#sabores" onClick={() => choose(id)}>
-                  <Image src={flavors[id].path + "/lata.webp"} alt="" width={1920} height={1080} unoptimized />
+                  <Image src={flavors[id].path + "/lata.webp"} alt="" width={1920} height={1080} sizes="(max-width: 760px) 45vw, 24vw" />
                   {flavors[id].name} <ArrowRight size={20} />
                 </Link>
               ))}

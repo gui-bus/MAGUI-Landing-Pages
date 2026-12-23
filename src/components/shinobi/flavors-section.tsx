@@ -56,8 +56,8 @@ export function ShinobiFlavorsSection({ chosen, choose, add, inspect }: Props) {
           start.current = null;
         }}>
         <div key={chosen} className="sn-product">
-          <Image src={flavor.path + "/fundo.webp"} fill alt="" unoptimized />
-          <Image src={flavor.path + "/lata.webp"} width={1920} height={1080} unoptimized
+          <Image src={flavor.path + "/fundo.webp"} fill sizes="100vw" alt="" />
+          <Image src={flavor.path + "/lata.webp"} width={1920} height={1080} sizes="(max-width: 760px) 85vw, 48vw"
             alt={`Lata de Shinobi de ${flavor.name}`} />
         </div>
         <button aria-label="Sabor anterior" onClick={() => move(-1)}><ArrowLeft size={24} /></button>
@@ -76,7 +76,7 @@ export function ShinobiFlavorsSection({ chosen, choose, add, inspect }: Props) {
           {flavors.map((item, i) => (
             <button key={item.slug} onClick={() => choose(i)} aria-label={item.name}
               title={item.name} aria-pressed={chosen === i} style={{ "--swatch": item.accent } as CSSProperties}>
-              <Image src={item.path + "/lata.webp"} alt="" width={1920} height={1080} unoptimized />
+              <Image src={item.path + "/lata.webp"} alt="" width={1920} height={1080} sizes="180px" />
             </button>
           ))}
         </div>

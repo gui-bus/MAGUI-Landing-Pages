@@ -10,7 +10,7 @@ export function ShinobiOrderSection({ addKit }: { addKit: () => void }) {
       <figure>
         {flavors.map(item => (
           <Image key={item.slug} src={item.path + "/lata.webp"} width={1920} height={1080}
-            alt={item.name} unoptimized />
+            alt={item.name} sizes="120px" />
         ))}
       </figure>
       <div>

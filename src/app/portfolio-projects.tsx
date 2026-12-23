@@ -29,7 +29,7 @@ export function PortfolioProjects({ projects }: { projects: PortfolioProject[] }
 
 export function ProjectGrid({ projects }: { projects: (PortfolioProject & { href?: string })[] }) {
   return <div className="mg-grid">
-      {projects.map((project) => (
+      {projects.map((project, index) => (
         <Link key={project.slug} className="mg-piece" href={project.href ?? `/projetos/${project.slug}`}
           target={project.href ? "_blank" : undefined} rel={project.href ? "noopener noreferrer" : undefined} aria-label={`Explorar projeto ${project.title}`}>
           <div className="mg-cover">
@@ -39,7 +39,7 @@ export function ProjectGrid({ projects }: { projects: (PortfolioProject & { href
                 <source media="(max-width: 760px)" srcSet={`/utils/home-projects/previews/${project.slug}-phone.webp`} />
               )}
               <Image src={`/utils/home-projects/${project.slug}-mobile.webp`} unoptimized={project.slug === "piramide-prime"} width={390} height={800} alt=""
-                sizes="(max-width:760px) 34vw, 16vw" />
+                sizes="(max-width:760px) 34vw, 16vw" loading={index < 6 ? "eager" : "lazy"} />
             </picture>
           </div>
           <h3>{project.title}</h3><span>{project.industry}</span><ArrowUpRight />

@@ -41,7 +41,7 @@ export function LabelPanel({ flavor, close }: { flavor: Flavor; close: () => voi
   return (
     <ShinobiDialog title={flavor.name} close={close}>
       <div className="sn-print" data-zoom={zoom}>
-        <Image src={flavor.path + "/rotulo.webp"} width={1774} height={887} unoptimized
+        <Image src={flavor.path + "/rotulo.webp"} width={1774} height={887} sizes="(max-width: 760px) 92vw, 760px"
           alt={`Rótulo de ${flavor.name} com ingredientes e tabela nutricional`} />
       </div>
       <button className="sn-zoom" onClick={() => setZoom(!zoom)}>

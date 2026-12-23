@@ -18,7 +18,7 @@ export function VittaHeroSection() {
           <div className="vv-orbit vv-orbit-one" aria-hidden="true" />
           <div className="vv-orbit vv-orbit-two" aria-hidden="true" />
           <div className="vv-portrait">
-            <Image src={images.hero} alt="Retrato editorial sobre o cuidado e a saúde da pele" fill sizes="(max-width: 760px) 82vw, 40vw" priority className="vv-image" />
+            <Image src={images.hero} alt="Retrato editorial sobre o cuidado e a saúde da pele" fill sizes="(max-width: 760px) 82vw, 40vw" preload className="vv-image" />
           </div>
           <div className="vv-hero-seal"><span>Cada pele,</span><strong>um caminho.</strong><span className="vv-seal-symbol" aria-hidden="true">✳</span></div>
           <p className="vv-portrait-note">Beleza em todas as suas fases.</p>

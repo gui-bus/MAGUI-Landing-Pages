@@ -7,7 +7,7 @@ import { Action, Curve, Eyebrow } from "./ui";
 export function ArcoHeroSection() {
   return (
     <section className="arc-hero">
-      <Image src="/images/arco/encontro.webp" className="arc-face" fill unoptimized fetchPriority="high"
+      <Image src="/images/arco/encontro.webp" className="arc-face" fill sizes="100vw" preload
         loading="eager" alt="Mulher sorrindo para a câmera" />
       <div className="arc-intro">
         <Eyebrow>ARCO Odontologia</Eyebrow>

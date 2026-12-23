@@ -20,7 +20,7 @@ export function NachoHero() {
           <Link className="nl-ticket" href="#menu">Ver cardápio <ArrowDownRight weight="bold" /></Link>
         </div>
         <div className="nl-fighter">
-          <Image src={assets + "luchador.webp"} width={1050} height={1312} alt="Lutador mascarado com os punhos erguidos em um cartaz de lucha libre" loading="eager" fetchPriority="high" />
+          <Image src={assets + "luchador.webp"} width={1050} height={1312} sizes="(max-width: 760px) 92vw, 48vw" alt="Lutador mascarado com os punhos erguidos em um cartaz de lucha libre" preload />
         </div>
       </section>
       <div className="nl-ribbon" aria-hidden="true">

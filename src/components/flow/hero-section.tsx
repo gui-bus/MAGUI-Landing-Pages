@@ -9,7 +9,7 @@ export function FlowHeroSection() {
     <FlowHeader />
     <picture className="fl-scene">
       <source media="(max-width:760px)" srcSet="/images/flow/portrait.webp" />
-      <Image src="/images/flow/reef.webp" alt="Peixe-palhaço sobre uma anêmona rosada" fill unoptimized loading="eager" fetchPriority="high" />
+      <Image src="/images/flow/reef.webp" alt="Peixe-palhaço sobre uma anêmona rosada" fill sizes="100vw" preload />
     </picture>
     <div className="fl-plankton" aria-hidden>
       {Array.from({length: 22}, (_, i) => <i key={i} style={{left: (i*37)%99+"%", animationDelay: -i*1.7+"s", animationDuration: 12+i%9+"s"}} />)}

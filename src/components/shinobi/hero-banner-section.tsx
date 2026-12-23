@@ -8,7 +8,7 @@ export function ShinobiHeroBannerSection() {
     <>
       <section className="sn-duel">
         <Image className="sn-warrior" src="/images/shinobi/kabuto.webp" alt="Samurai de armadura negra diante do sol vermelho"
-          width={1881} height={836} unoptimized fetchPriority="high" loading="eager" />
+          width={1881} height={836} sizes="(max-width: 760px) 96vw, 80vw" preload />
         <div className="sn-wind" aria-hidden="true">
           {Array.from({ length: 9 }, (_, i) => (
             <Leaf key={i} weight="fill" style={{ left: (i * 23 % 56 + 48) + "%",
@@ -23,7 +23,7 @@ export function ShinobiHeroBannerSection() {
         </div>
         <div className="sn-blade" aria-hidden />
         <div className="sn-hero-can">
-          <Image src={flavors[1].path + "/lata.webp"} width={1920} height={1080} unoptimized loading="eager"
+          <Image src={flavors[1].path + "/lata.webp"} width={1920} height={1080} sizes="(max-width: 760px) 80vw, 48vw" preload
             alt="Lata de Shinobi de morango" />
         </div>
       </section>

@@ -86,7 +86,7 @@ export function FeaturedProjects({ projects }: { projects: FeaturedProject[] }) 
       }}>
       <div className="mg-backdrop" aria-hidden="true">
         <div className="mg-set">
-          <Image fill unoptimized alt="" src="/utils/home-projects/responsivo.webp" />
+          <Image fill sizes="(max-width: 760px) 100vw, 50vw" alt="" src="/utils/home-projects/responsivo.webp" />
           {project.slug !== "powervet" && <>
             <div className="mg-laptop" key={project.slug}>
               <Image src={project.image} fill sizes="(max-width: 760px) 54vw, 36vw" alt="" />

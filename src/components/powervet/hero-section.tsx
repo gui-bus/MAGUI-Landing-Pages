@@ -26,7 +26,7 @@ export function PowervetHeroSection({ select }: { select: (index: number) => voi
     <section className="pvt-hero" aria-labelledby="pvt-title">
       <div className="pvt-habitat">
         {portraits.map((item, i) => (
-          <Image key={item.image} src={`/images/powervet/${item.image}.webp`} fill unoptimized
+          <Image key={item.image} src={`/images/powervet/${item.image}.webp`} fill sizes="100vw"
             alt={i === current ? item.name : ""} data-active={i === current}
             fetchPriority={i === 0 ? "high" : "low"} loading={i === 0 ? "eager" : "lazy"} />
         ))}
