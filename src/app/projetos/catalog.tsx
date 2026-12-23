@@ -37,11 +37,23 @@ function normalize(value: string) {
   return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 }
 
-export function Catalog({ projects }: { projects: FeaturedProject[] }) {
+type CatalogProps = {
+  projects: FeaturedProject[];
+  heading?: string;
+  emphasis?: string;
+  lockedIndustry?: string;
+};
+
+export function Catalog({
+  projects,
+  heading = "Todos os",
+  emphasis = "projetos.",
+  lockedIndustry,
+}: CatalogProps) {
   const [expanded, setExpanded] = useState(false);
   const params = useSearchParams();
   const industries = [...new Set(projects.map(p => p.industry))].sort((a,b) => a.localeCompare(b,"pt-BR"));
-  const industry = industries.find(item => item === params.get("segmento"));
+  const industry = lockedIndustry ?? industries.find(item => item === params.get("segmento"));
   const goal = goals.find(item => item.label === params.get("objetivo"));
   const alphabetical = params.has("az");
   const [query, setQuery] = useState(params.get("busca") ?? "");
@@ -66,7 +78,7 @@ export function Catalog({ projects }: { projects: FeaturedProject[] }) {
 
   return <section id="projetos" aria-labelledby="catalog-title">
     <div className="mg-heading" data-home-reveal>
-      <h1 id="catalog-title">Todos os <em>projetos.
+      <h1 id="catalog-title">{heading} <em>{emphasis}
         <svg className="mg-underline" viewBox="0 0 400 20" aria-hidden="true" preserveAspectRatio="none">
           <path pathLength="1" strokeWidth="2.6" d="M3 15 Q172 -4 396 9 Q257 7 68 18" />
         </svg>
@@ -84,12 +96,14 @@ export function Catalog({ projects }: { projects: FeaturedProject[] }) {
       <span>{[industry, goal?.label].filter(Boolean).join(" · ")}</span>
     </button>
     <div id="catalog-filters" className="mg-filters" data-expanded={expanded}>
-      <div role="group" aria-label="Segmento">
-        <strong>Segmento</strong>
-        {["", ...industries].map(item =>
-          <button key={item} aria-pressed={(industry ?? "") === item}
-            onClick={() => update("segmento", item === industry ? "" : item)}><FilterIcon label={item} />{item || "Todos"}</button>)}
-      </div>
+      {!lockedIndustry && (
+        <div role="group" aria-label="Segmento">
+          <strong>Segmento</strong>
+          {["", ...industries].map(item =>
+            <button key={item} aria-pressed={(industry ?? "") === item}
+              onClick={() => update("segmento", item === industry ? "" : item)}><FilterIcon label={item} />{item || "Todos"}</button>)}
+        </div>
+      )}
       <div role="group" aria-label="Objetivo">
         <strong>Objetivo</strong>
         {["", ...goals.map(g => g.label)].map(item =>
@@ -100,8 +114,8 @@ export function Catalog({ projects }: { projects: FeaturedProject[] }) {
     <div className="mg-results">
       <strong role="status">{results.length} {results.length === 1 ? "projeto" : "projetos"}</strong>
       <button aria-pressed={alphabetical} onClick={() => update("az", alphabetical ? "" : "1")}><SortAscending />A–Z</button>
-      {(industry || goal || alphabetical || query) &&
-        <button onClick={() => { setQuery(""); window.history.replaceState(null, "", "/projetos"); }}><ArrowCounterClockwise />Limpar filtros</button>}
+      {((!lockedIndustry && industry) || goal || alphabetical || query) &&
+        <button onClick={() => { setQuery(""); window.history.replaceState(null, "", window.location.pathname); }}><ArrowCounterClockwise />Limpar filtros</button>}
     </div>
     {results.length ? <ProjectGrid projects={results} /> :
       <p className="mg-empty">Nenhum projeto encontrado. Tente outra busca ou remova um filtro.</p>}

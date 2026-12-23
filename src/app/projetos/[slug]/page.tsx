@@ -10,6 +10,7 @@ import {
   sectionMap,
   visibleSections,
 } from "@/components/sections/registry";
+import { getNicheByIndustry } from "@/lib/niches";
 import {
   buildProjectMetadata,
   createBreadcrumbJsonLd,
@@ -66,6 +67,10 @@ export default async function ProjectPage(props: PageProps) {
     currentIndex >= 0
       ? visibleSections[(currentIndex + 1) % visibleSections.length]
       : null;
+  const niche = getNicheByIndustry(entry.industry);
+  const relatedProjects = visibleSections
+    .filter((section) => section.industry === entry.industry && section.slug !== entry.slug)
+    .slice(0, 3);
 
   return (
     <main className="bg-[var(--canvas)]">
@@ -85,6 +90,42 @@ export default async function ProjectPage(props: PageProps) {
         }}
       />
       <SectionComponent />
+      {relatedProjects.length > 0 && (
+        <aside
+          aria-label="Projetos relacionados"
+          className="border-t border-black/10 bg-[#f6f5f1] px-6 py-12 pb-28 text-[#171817]"
+        >
+          <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#007fa5]">
+                Mais em {entry.industry}
+              </p>
+              <h2 className="mt-1 text-xl font-semibold">
+                Explore outros projetos da MAGUI.studio
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              {relatedProjects.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/projetos/${item.slug}`}
+                  className="rounded-full border border-black/15 bg-white px-4 py-2 text-sm font-semibold text-[#171817] transition-colors hover:border-[#008fb9] hover:text-[#008fb9]"
+                >
+                  {sanitizeText(item.title)}
+                </Link>
+              ))}
+              {niche && (
+                <Link
+                  href={`/${niche.slug}`}
+                  className="rounded-full bg-[#171817] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#008fb9]"
+                >
+                  Ver todos de {niche.industry}
+                </Link>
+              )}
+            </div>
+          </div>
+        </aside>
+      )}
       {entry.slug !== "cazetv" && (
         <ProjectWhatsappButton
           projectSlug={entry.slug}

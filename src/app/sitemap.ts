@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { visibleSections } from "@/components/sections/registry";
+import { niches } from "@/lib/niches";
 import { absoluteUrl, siteConfig } from "@/lib/seo";
 
 const siteUrl = siteConfig.url;
@@ -19,6 +20,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    ...niches.map((niche) => ({
+      url: absoluteUrl(`/${niche.slug}`, siteUrl),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
     ...visibleSections
       .filter((section) => section.slug !== "cazetv")
       .map((section) => ({

@@ -145,6 +145,8 @@ export function buildDefaultMetadata(baseUrl = siteConfig.url): Metadata {
       images: [
         {
           url: ogImageUrl,
+          width: 1200,
+          height: 630,
           alt: "MAGUI.studio — Estúdio digital e criação de landing pages sob medida",
         },
       ],
@@ -194,6 +196,8 @@ export function buildProjectMetadata(
       images: [
         {
           url: imageUrl,
+          width: 1200,
+          height: 630,
           alt: `${sanitizeText(entry.title)} — ${sanitizeText(entry.projectType)} | MAGUI.studio`,
         },
       ],
