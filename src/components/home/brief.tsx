@@ -6,11 +6,11 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, PaperPlaneTilt, WhatsappLog
 import { currentQuestion, formats, results, total, type Answer } from "./project-guide";
 import { ZoeRobot } from "./zoe-robot";
 import { answerQuestion, type ProjectInfo, type Turn } from "./zoe-knowledge";
+import { historyLimit, inputError, portfolioHref, questionLimit, whatsappUrl } from "./zoe-input";
 import "./zoe.css";
 
 const welcome = "Oi, sou a Zoe, assistente da MAGUI.studio! 👋 Como posso te ajudar hoje?";
 const prompts = ["Quanto custa um site?", "Qual é o prazo de entrega?", "Como funciona o processo de criação?"];
-const whatsappUrl = (text: string) => `https://wa.me/5512981847553?text=${encodeURIComponent(text)}`;
 const help = "Preciso de ajuda para decidir";
 const skip = "Pular por enquanto";
 const ZOE_OPEN_EVENT = "zoe:open";
@@ -66,6 +66,8 @@ export function Brief({ projects }: { projects: ProjectInfo[] }) {
     { title: "Minha ideia", prompt: guided ? "Quer acrescentar algum detalhe ou referência antes de falar com a equipe?" : "Me conta um pouco da sua ideia. O que você quer divulgar? Tem alguma referência ou prazo em mente?", placeholder: "Escreva sua ideia…", limit: 700, auto: "off" },
   ];
   const field = askingName ? fields[0] : format ? fields[values.length] : undefined;
+  const limit = field?.limit ?? questionLimit;
+  const error = inputError(draft, limit);
   const done = !!format && !field;
   const question = guided && !format ? currentQuestion(path) : null;
   const result = guided && path.length === total ? results[path[3].next as keyof typeof results] : null;
@@ -200,7 +202,7 @@ export function Brief({ projects }: { projects: ProjectInfo[] }) {
   function ask(text: string) {
     if (writing || !text.trim()) return;
     const turn = answerQuestion(text.trim(), last, projects);
-    setTurns([...turns, turn]);
+    setTurns([...turns, turn].slice(-historyLimit));
     advance();
   }
 
@@ -269,6 +271,7 @@ export function Brief({ projects }: { projects: ProjectInfo[] }) {
       <form className="mg-brief" aria-label="Conversa com a Zoe"
         onSubmit={event => {
           event.preventDefault();
+          if (error) return;
           if (mode === "questions" && !askingName) ask(draft);
           else if (draft.trim()) submitField(draft);
         }}>
@@ -302,7 +305,7 @@ export function Brief({ projects }: { projects: ProjectInfo[] }) {
             {!last?.topic && <div className="zoe-answers zoe-prompts">
               {prompts.map(prompt => <button key={prompt} type="button" onClick={() => ask(prompt)}>{prompt}<ArrowRight /></button>)}
             </div>}
-            {last?.topic === "portfolio" && <Link className="zoe-portfolio" href={last.project?.href ?? "/projetos"}>
+            {last?.topic === "portfolio" && <Link className="zoe-portfolio" href={portfolioHref(last.project?.href)}>
               {last.project ? `Ver projeto ${last.project.title}` : "Ver portfólio"} <ArrowRight />
             </Link>}
             {last && <div className="zoe-next">
@@ -332,6 +335,7 @@ export function Brief({ projects }: { projects: ProjectInfo[] }) {
           </>}
         </div>
         {(field || mode === "questions") && <div ref={composer} className="zoe-compose">
+          {error && <p className="zoe-hint" role="alert">{error}</p>}
           {field && !askingName && <button type="button" disabled={writing} onClick={() => submitField("")}>{skip}<ArrowRight /></button>}
           <div>
             {field && values.length === 4 ?
@@ -339,11 +343,11 @@ export function Brief({ projects }: { projects: ProjectInfo[] }) {
                 value={draft} onChange={e => setDraft(e.target.value)} /> :
               <input key={field?.title ?? "question"} aria-label={field?.title ?? "Sua dúvida"}
                 placeholder={field?.placeholder ?? (last ? "Faça outra pergunta…" : "Escreva sua dúvida…")}
-                maxLength={field?.limit ?? 350} autoComplete={field?.auto ?? "off"}
+                maxLength={limit} autoComplete={field?.auto ?? "off"}
                 inputMode={field?.auto === "url" ? "url" : "text"} enterKeyHint="send"
                 autoCapitalize={!field ? "sentences" : values.length >= 2 ? "none" : "words"}
                 value={draft} onChange={e => setDraft(e.target.value)} />}
-            <button type="submit" aria-label={field ? "Enviar resposta" : "Enviar pergunta"} disabled={writing || !draft.trim()}><PaperPlaneTilt weight="fill" /></button>
+            <button type="submit" aria-label={field ? "Enviar resposta" : "Enviar pergunta"} disabled={writing || !!error || !draft.trim()}><PaperPlaneTilt weight="fill" /></button>
           </div>
         </div>}
       </form>
