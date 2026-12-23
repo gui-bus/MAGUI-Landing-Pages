@@ -29,6 +29,11 @@ export function ScrollTopLink({
 
     window.history.replaceState(null, "", nextUrl);
 
+    if (targetId === "inicio") {
+      window.scrollTo({ top: 0, behavior });
+      return;
+    }
+
     if (target) {
       const top = target.getBoundingClientRect().top + window.scrollY;
 

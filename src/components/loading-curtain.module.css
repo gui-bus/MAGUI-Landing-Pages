@@ -5,7 +5,7 @@
   overflow:hidden;
   pointer-events:none;
   user-select:none;
-  animation:release 0s 1.15s forwards;
+  animation:release 0s .64s forwards;
 }
 
 .backdrop {
@@ -13,7 +13,7 @@
   inset:0;
   background:#161616;
   clip-path:polygon(0% 0%,0% 100%,50% 100%,50% 0%,50% 0%,50% 100%,100% 100%,100% 0%);
-  animation:reveal .55s .6s cubic-bezier(.85,0,.15,1) forwards;
+  animation:reveal .34s .28s cubic-bezier(.85,0,.15,1) forwards;
 }
 
 .logo {
@@ -23,7 +23,7 @@
   align-items:center;
   justify-content:center;
   padding:24px;
-  animation:lift .22s .62s ease-in forwards;
+  animation:lift .18s .26s ease-in forwards;
 }
 
 .wordmark {

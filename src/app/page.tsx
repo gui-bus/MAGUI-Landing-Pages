@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
+import dynamic from "next/dynamic";
 import { redirect } from "next/navigation";
 import { PortfolioProjects } from "@/app/portfolio-projects";
 import { featuredProjects, otherPortfolioProjects } from "@/components/home/portfolio-data";
@@ -11,11 +12,12 @@ import { FaqSection } from "@/components/home/faq-section";
 import { faqItems } from "@/components/home/faq-items";
 import { HomeFooter } from "@/components/home/footer";
 import { HomeScrollSpy } from "@/components/home/scroll-spy";
-import { Brief } from "@/components/home/brief";
+const Brief = dynamic(() => import("@/components/home/brief").then((m) => m.Brief));
 import { ProcessSection } from "@/components/home/process-section";
 import { Solutions } from "@/components/home/solutions";
 // import { MavelliSection } from "@/components/home/mavelli-section";
-import { homeFonts } from "@/components/home/fonts";
+import { homeFontClassName, homeFonts } from "@/components/home/fonts";
+import { LoadingCurtain } from "@/components/loading-curtain";
 import "@/components/home/home.css";
 import { sectionMap, visibleSections } from "@/components/sections/registry";
 import {
@@ -77,7 +79,8 @@ export default async function Home(props: HomePageProps) {
   }
 
   return (
-    <main id="inicio" className="home-page" style={{ fontFamily: homeFonts.text, "--studio-display": homeFonts.display } as CSSProperties}>
+    <main id="inicio" className={`home-page ${homeFontClassName}`} style={{ fontFamily: homeFonts.text, "--studio-display": homeFonts.display } as CSSProperties}>
+      <LoadingCurtain />
       <HomeMotion />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(createWebSiteJsonLd(baseUrl)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(createOrganizationJsonLd(baseUrl)) }} />
