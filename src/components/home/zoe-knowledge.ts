@@ -1,3 +1,5 @@
+import { hostingIntent, hostingResponse, type HostingStep } from "./zoe-hosting";
+import { inputError, questionLimit } from "./zoe-input";
 import { topics, type Topic } from "./zoe-data";
 import { normalize, outsideScope, webSubject } from "./zoe-language";
 
@@ -53,8 +55,16 @@ function vector(words: string[]) {
 
 const centroids = ids.map(id => vector(terms(normalize(topics[id].examples.join(" ")))));
 
-export function matchTopic(text: string): Topic | "quote" | undefined {
+function normalizeQuestion(text: string) {
+  // A hostname is one piece of context, even when it contains a portfolio name.
   const input = normalize(text);
+  if (!/\b(dominio|hospedagem|tenho|possuo|registrei|comprei|usar|utilizar|aproveitar|manter)\b/.test(input)) return input;
+  return normalize(text.replace(/(?<![\w@.-])(?:https?:\/\/)?(?:[a-z0-9-]+\.)+(?:br|com|net|org|io|studio|dev|app|digital|online|store|site)\b/gi, " dominio "));
+}
+
+export function matchTopic(text: string): Topic | "quote" | undefined {
+  if (inputError(text, questionLimit)) return;
+  const input = normalizeQuestion(text);
   return outsideScope(input) ? undefined : classify(input);
 }
 
@@ -66,6 +76,12 @@ function classify(input: string): Turn["topic"] {
   const web = webSubject.test(input);
   const askingForSite = /\b(quero|queria|preciso|gostaria|fazem|criam|criar|fazer|montar) (de )?(um |uma )?(site|pagina)\b/.test(input);
   if (/\b(cardapio digital|menu online)\b/.test(input)) return "menu";
+  if (/\b(?:preco|valor|custo|prazo|orcamento) (?:do|da|de um|de uma) (?:site|landing|pagina|projeto)\b/.test(input)) {
+    if (known.includes("prazo")) return known.includes("orcamento") ? "quote" : "delivery";
+    return "price";
+  }
+  if (/\be ?mail (?:de contato|da magui)\b/.test(input)) return "contact";
+  if (hostingIntent(input)) return "hosting";
   if (!web && known.length * 2 <= words.length && words.length > 1) return;
   if (known.includes("orcamento") && known.includes("prazo")) return "quote";
   if (known.includes("orcamento") && web && !/\b(dominio|hospedagem|suporte|manutencao|pagamento online|receber pagamentos?|checkout|frete)\b/.test(input)) return "price";
@@ -111,12 +127,7 @@ export type Turn = {
   reply: string;
   project?: ProjectInfo;
   context?: string;
-};
-
-const hostingHelp = {
-  start: "Tudo bem, dá para começar do zero! 😊 Pense no domínio como o endereço da sua loja e na hospedagem como o espaço onde ela funciona.\n\nO primeiro passo é pensar em um nome fácil de lembrar, como suamarca.com.br, e verificar se está disponível. Antes de contratar algo, vale confirmar com a equipe o que já entra na proposta.",
-  existing: "Ótimo! Se o domínio já é seu, em geral dá para manter o mesmo endereço. Anote onde ele foi registrado e se você já paga por hospedagem. Com essas informações, a equipe pode avaliar o que dá para aproveitar.",
-  cost: "O registro do domínio e a hospedagem podem ter cobranças próprias. O valor depende do provedor e do plano. A equipe pode confirmar o que entra na proposta e quais renovações ficam por sua conta.",
+  hostingStep?: HostingStep;
 };
 
 function followUp(input: string, previous: Turn, topic?: Turn["topic"]): string | undefined {
@@ -124,20 +135,11 @@ function followUp(input: string, previous: Turn, topic?: Turn["topic"]): string 
     && input.split(" ").every(word => /^(ainda|nao|nunca|nenhum|nada|zero|nem|sei|eu|tenho|tive|entendo|entendi|disso|isso|nunca|registrei|um|dominio|hospedagem|logo|fotos|data|em|mente|defini|como|funciona|tecnico|dessas|coisas|de)$/.test(word));
   const positive = /^(sim|tenho|ja tenho|ja possuo|ja registrei|ja comprei|possuo|tenho sim)( sim| um| dominio| um dominio| registrado| ja tenho)?$/.test(input);
   if (previous.topic === "delivery" && /^(e )?(para |pra )?(uma )?landing page$/.test(input)) return topics.delivery.answer;
-  if (previous.topic === "hosting" && input === "por onde comeco") return hostingHelp.start;
   if (previous.topic === "support" && topic === "price" && !/\b(site|landing|projeto|loja|lp)\b/.test(input)) {
     return "O valor do plano de suporte depende das atualizações que você pretende fazer. Conte à equipe o que gostaria de mudar e com que frequência para pedir uma proposta de manutenção.";
   }
   if ((previous.topic === "price" || previous.topic === "quote") && topic === "price" && /\b(entrada|parcelas|3x|quanto fica cada)\b/.test(input)) {
     return "Por exemplo, em um projeto de R$ 1.500, a entrada de 40% fica em R$ 600. Se você dividir o restante em duas parcelas iguais, cada uma fica em R$ 450. 😊";
-  }
-  if (previous.topic === "hosting" && (!topic || topic === "hosting" || topic === "price")) {
-    if (/\b(inclus[oa]|incluid[oa]|a parte|mensal|pago|paga|renovar)\b/.test(input) ||
-        (topic === "price" && !/\b(site|landing|projeto|loja|lp)\b/.test(input))) return hostingHelp.cost;
-    if (!topic || topic === "hosting") {
-      if (negative || /^(n|ainda nao|por onde comeco|como faco|me explica|como assim)$/.test(input)) return hostingHelp.start;
-      if (positive) return hostingHelp.existing;
-    }
   }
   if (topic && topic !== previous.topic) return;
   if (previous.topic === "delivery") {
@@ -149,19 +151,26 @@ function followUp(input: string, previous: Turn, topic?: Turn["topic"]): string 
 }
 
 export function answerQuestion(text: string, previous?: Turn, projects: ProjectInfo[] = []): Turn {
-  const input = normalize(text);
+  const error = inputError(text, questionLimit);
+  if (error) return { text: "", reply: error };
+  const input = normalizeQuestion(text);
   const fallback = "Posso ajudar com os sites e serviços da MAGUI.studio. 😊 Quer reformular a pergunta ou escolher um dos assuntos abaixo?";
   if (outsideScope(input)) return { text, reply: fallback };
   const project = projects.find(item => (" " + input + " ").includes(" " + normalize(item.title) + " "));
   if (project) return { text, topic: "portfolio", reply: project.description, project };
   const topic = classify(input);
+  const hosting = previous?.topic === "hosting";
+  const siteRequest = /\b(site|landing|projeto|loja|pagina)\b/.test(input);
+  const related = !siteRequest && !/\b(contato|magui|whatsapp)\b/.test(input)
+    && (!topic || ["price", "support", "contact", "materials", "integrations"].includes(topic));
+  if (topic === "hosting" || (hosting && related)) {
+    const cost = topic === "hosting" ? terms(input).includes("orcamento")
+      : !siteRequest && (topic === "price" || /\b(pago|paga|mensal|por mes)\b/.test(input));
+    const detail = hostingResponse(input, hosting ? previous.hostingStep : undefined, topic === "hosting", cost);
+    if (detail) return { text, topic: "hosting", ...detail, context: hosting ? previous.context ?? previous.text : undefined };
+  }
   const detail = previous && followUp(input, previous, topic);
   if (previous && detail) return { text, topic: previous.topic, reply: detail, context: previous.context ?? previous.text };
-  if (topic === "hosting") {
-    if (/\b(orcamento|mensalidade)\b/.test(terms(input).join(" ")) || /\b(inclus[oa]|incluid[oa]|a parte)\b/.test(input)) return { text, topic, reply: hostingHelp.cost };
-    if (/\bnao (tenho|sei|entendo|registrei)\b/.test(input)) return { text, topic, reply: hostingHelp.start };
-    if (/\b(ja tenho|ja registrei|ja comprei)\b/.test(input)) return { text, topic, reply: hostingHelp.existing };
-  }
   if ((topic === "delivery" || topic === "quote") && /\b(institucional|lancamento)\b/.test(input)) {
     const estimate = "Para páginas de lançamento e sites institucionais de alto padrão, a estimativa é de 10 a 20 dias úteis. A equipe combina o cronograma com você antes de começar, levando em conta o conteúdo, o design e as integrações.";
     return { text, topic, reply: topic === "quote" ? topics.price.answer + "\n\n" + estimate : estimate };
