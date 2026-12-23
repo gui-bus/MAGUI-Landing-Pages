@@ -15,15 +15,20 @@ export const siteConfig = {
     "MAGUI.studio",
     "magui.studio",
     "estúdio digital",
-    "design sob medida",
+    "criação de landing pages",
+    "criação de sites sob medida",
     "landing pages premium",
     "sites para o mercado imobiliário",
     "lançamentos imobiliários",
     "sites para clínicas de saúde",
+    "sites para clínicas de estética",
     "sites para clínicas odontológicas",
     "sites para clínicas veterinárias",
+    "sites para restaurantes e gastronomia",
+    "sites para energia solar",
     "design responsivo",
     "desenvolvimento web",
+    "SEO técnico",
   ],
 } as const;
 
@@ -102,17 +107,18 @@ export async function getRequestSiteUrl() {
 }
 
 export function buildDefaultMetadata(baseUrl = siteConfig.url): Metadata {
+  const ogImageUrl = absoluteUrl(siteConfig.ogImage, baseUrl);
   return {
     metadataBase: new URL(baseUrl),
     title: siteConfig.title,
     description: siteConfig.description,
     applicationName: siteConfig.name,
     keywords: [...siteConfig.keywords],
-    authors: [{ name: siteConfig.name, url: siteConfig.url }],
+    authors: [{ name: siteConfig.name, url: baseUrl }],
     creator: siteConfig.name,
     publisher: siteConfig.name,
     alternates: {
-      canonical: "/",
+      canonical: absoluteUrl("/", baseUrl),
     },
     icons: {
       icon: [{ url: "/favicon.ico?v=2", sizes: "any" }],
@@ -132,14 +138,14 @@ export function buildDefaultMetadata(baseUrl = siteConfig.url): Metadata {
     openGraph: {
       title: siteConfig.title,
       description: siteConfig.description,
-      url: baseUrl,
+      url: absoluteUrl("/", baseUrl),
       siteName: siteConfig.name,
       locale: siteConfig.locale,
       type: "website",
       images: [
         {
-          url: siteConfig.ogImage,
-          alt: "MAGUI.studio — Estúdio digital e design sob medida",
+          url: ogImageUrl,
+          alt: "MAGUI.studio — Estúdio digital e criação de landing pages sob medida",
         },
       ],
     },
@@ -147,7 +153,7 @@ export function buildDefaultMetadata(baseUrl = siteConfig.url): Metadata {
       card: "summary_large_image",
       title: siteConfig.title,
       description: siteConfig.description,
-      images: [siteConfig.ogImage],
+      images: [ogImageUrl],
     },
   };
 }
@@ -156,11 +162,14 @@ export function buildProjectMetadata(
   entry: SectionEntry,
   baseUrl = siteConfig.url,
 ): Metadata {
-  const fallbackTitle = `${entry.title} | ${entry.projectType} | MAGUI.studio`;
+  const fallbackTitle = `MAGUI.studio | ${entry.title}`;
   const fallbackDescription = entry.seoDescription ?? entry.description;
 
   const title = sanitizeText(entry.seoTitle ?? fallbackTitle);
   const description = sanitizeText(fallbackDescription);
+  const canonicalUrl = absoluteUrl(`/projetos/${entry.slug}`, baseUrl);
+  const imageUrl = absoluteUrl(entry.cardImage ?? siteConfig.ogImage, baseUrl);
+  const shouldIndex = entry.visible && entry.slug !== "cazetv";
 
   return {
     title,
@@ -173,19 +182,19 @@ export function buildProjectMetadata(
       ...entry.tags.map(sanitizeText),
     ],
     alternates: {
-      canonical: absoluteUrl(`/projetos/${entry.slug}`, baseUrl),
+      canonical: canonicalUrl,
     },
     openGraph: {
       title,
       description,
-      url: absoluteUrl(`/projetos/${entry.slug}`, baseUrl),
+      url: canonicalUrl,
       siteName: siteConfig.name,
       locale: siteConfig.locale,
       type: "website",
       images: [
         {
-          url: entry.cardImage ?? siteConfig.ogImage,
-          alt: `${sanitizeText(entry.title)} | Projeto MAGUI.studio`,
+          url: imageUrl,
+          alt: `${sanitizeText(entry.title)} — ${sanitizeText(entry.projectType)} | MAGUI.studio`,
         },
       ],
     },
@@ -193,14 +202,14 @@ export function buildProjectMetadata(
       card: "summary_large_image",
       title,
       description,
-      images: [entry.cardImage ?? siteConfig.ogImage],
+      images: [imageUrl],
     },
     robots: {
-      index: entry.slug !== "cazetv",
-      follow: entry.slug !== "cazetv",
+      index: shouldIndex,
+      follow: shouldIndex,
       googleBot: {
-        index: entry.slug !== "cazetv",
-        follow: entry.slug !== "cazetv",
+        index: shouldIndex,
+        follow: shouldIndex,
         "max-image-preview": "large",
         "max-snippet": -1,
         "max-video-preview": -1,
@@ -209,14 +218,33 @@ export function buildProjectMetadata(
   };
 }
 
+export function createWebSiteJsonLd(baseUrl = siteConfig.url) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    alternateName: "MAGUI Studio",
+    url: absoluteUrl("/", baseUrl),
+    description: siteConfig.description,
+    inLanguage: "pt-BR",
+  };
+}
+
 export function createOrganizationJsonLd(baseUrl = siteConfig.url) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.name,
-    url: baseUrl,
-    logo: absoluteUrl("/favicon.ico", baseUrl),
+    url: absoluteUrl("/", baseUrl),
+    logo: absoluteUrl(siteConfig.ogImage, baseUrl),
     description: siteConfig.description,
+    areaServed: "BR",
+    knowsAbout: [
+      "Criação de landing pages",
+      "Design de sites sob medida",
+      "Desenvolvimento web",
+      "SEO",
+    ],
     sameAs: [
       "https://www.instagram.com/_magui.studio",
       "https://www.linkedin.com/company/magui-studio",
@@ -254,21 +282,33 @@ export function createProjectJsonLd(
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: sanitizeText(entry.title),
-    headline: sanitizeText(entry.title),
+    headline: sanitizeText(entry.seoTitle ?? `MAGUI.studio | ${entry.title}`),
     description: sanitizeText(entry.seoDescription ?? entry.description),
     url: absoluteUrl(`/projetos/${entry.slug}`, baseUrl),
     image: entry.cardImage
       ? [absoluteUrl(entry.cardImage, baseUrl)]
       : undefined,
+    genre: sanitizeText(entry.industry),
+    keywords: [
+      sanitizeText(entry.title),
+      sanitizeText(entry.industry),
+      sanitizeText(entry.projectType),
+      ...entry.tags.map(sanitizeText),
+    ].join(", "),
+    isPartOf: {
+      "@type": "CollectionPage",
+      name: "MAGUI.studio | Todos os projetos",
+      url: absoluteUrl("/projetos", baseUrl),
+    },
     creator: {
       "@type": "Organization",
       name: siteConfig.name,
-      url: baseUrl,
+      url: absoluteUrl("/", baseUrl),
     },
     publisher: {
       "@type": "Organization",
       name: siteConfig.name,
-      url: baseUrl,
+      url: absoluteUrl("/", baseUrl),
     },
     about: [
       sanitizeText(entry.projectType),
@@ -308,11 +348,17 @@ export function createBreadcrumbJsonLd(
         "@type": "ListItem",
         position: 1,
         name: siteConfig.name,
-        item: baseUrl,
+        item: absoluteUrl("/", baseUrl),
       },
       {
         "@type": "ListItem",
         position: 2,
+        name: "Projetos",
+        item: absoluteUrl("/projetos", baseUrl),
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
         name: sanitizeText(entry.title),
         item: absoluteUrl(`/projetos/${entry.slug}`, baseUrl),
       },

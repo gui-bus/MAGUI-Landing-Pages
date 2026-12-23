@@ -36,6 +36,7 @@ export async function generateMetadata(
   if (!entry || !entry.visible) {
     return {
       title: "MAGUI.studio | Projeto não encontrado",
+      robots: { index: false, follow: false },
     };
   }
 
@@ -99,6 +100,7 @@ export default async function ProjectPage(props: PageProps) {
             <Link
               href={`/projetos/${previousEntry.slug}`}
               title={`Anterior: ${sanitizeText(previousEntry.title)}`}
+              aria-label={`Projeto anterior: ${sanitizeText(previousEntry.title)}`}
               className="inline-flex size-7 items-center justify-center rounded-md text-black transition-colors hover:bg-neutral-50"
             >
               <ArrowLeft size={14} weight="bold" />
@@ -107,6 +109,7 @@ export default async function ProjectPage(props: PageProps) {
             <Link
               href={`/projetos/${nextEntry.slug}`}
               title={`Próximo: ${sanitizeText(nextEntry.title)}`}
+              aria-label={`Próximo projeto: ${sanitizeText(nextEntry.title)}`}
               className="inline-flex size-7 items-center justify-center rounded-md text-black transition-colors hover:bg-neutral-50"
             >
               <ArrowRight size={14} weight="bold" />
@@ -117,6 +120,7 @@ export default async function ProjectPage(props: PageProps) {
             <Link
               href="/"
               title="Voltar ao portfólio"
+              aria-label="Voltar ao portfólio"
               className="inline-flex size-7 items-center justify-center rounded-md text-black transition-colors hover:bg-neutral-50 hover:text-red-500"
             >
               <X size={14} weight="bold" />
