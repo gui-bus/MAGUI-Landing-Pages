@@ -1,129 +1,36 @@
 export const floraWhatsappNumber = "5500000000000";
+export const floraWhatsappMessage = "Oi, Flora! Quero visitar a loja e tirar uma dúvida sobre os produtos de jardinagem.";
+export const contact = (message = floraWhatsappMessage) =>
+  `https://wa.me/${floraWhatsappNumber}?text=${encodeURIComponent(message)}`;
 
-export const floraWhatsappMessage =
-  "Oi, Flora. Quero conhecer as plantas e soluções para transformar meus ambientes.";
-
-export const floraWhatsappHref = `https://wa.me/${floraWhatsappNumber}?text=${encodeURIComponent(
-  floraWhatsappMessage,
-)}`;
-
-export const floraImages = {
-  logoGreen: "/images/flora/logo-green.webp",
-  logoWhite: "/images/flora/logo-white.webp",
-  hero: "/images/flora/hero-image-interior-da-loja.webp",
-  interior: "/images/flora/interior-da-loja-flora.webp",
-  attendant: "/images/flora/funcionario-atendendo-cliente.webp",
-  map: "/images/flora/mapa.webp",
-  caretaker: "/images/flora/funcionario-cuidando-das-plantas.webp",
-  packaging: "/images/flora/embalagem-flora.webp",
-  pots: "/images/flora/sessao-de-vasos-para-venda.webp",
-  raphis: "/images/flora/palmeira-raphis.webp",
-  carnivores: "/images/flora/plantas-carnivoras.webp",
-  fern: "/images/flora/samambaia.webp",
-  succulents: "/images/flora/suculentas.webp",
-  testimonial01: "/images/flora/depoimento-01.webp",
-  testimonial02: "/images/flora/depoimento-02.webp",
-  testimonial03: "/images/flora/depoimento-03.webp",
-} as const;
-
-export const floraNav = [
-  { href: "#colecao", label: "Coleções" },
-  { href: "#ambientes", label: "Ambientes" },
-  { href: "#cultivo", label: "Cultivo" },
-  { href: "#depoimentos", label: "Depoimentos" },
-  { href: "#contato", label: "Contato" },
+export const links = [
+  ["loja", "Setores"], ["sementes", "Sementes"], ["ferramentas", "Ferramentas"], ["servicos", "Serviços"], ["visita", "A loja"],
 ] as const;
 
-export const floraHeroBadges = [
-  "Arquitetura verde",
-  "Plantas de coleção",
-  "Decoração natural",
-] as const;
-
-export const floraCollections = [
-  {
-    title: "Folhagens esculturais",
-    text: "Espécies que transformam salas, halls e escritórios em ambientes vivos e sofisticados.",
-    image: floraImages.raphis,
-    alt: "Palmeira-ráfis em destaque no garden center Flora",
-  },
-  {
-    title: "Espécies tropicais",
-    text: "Plantas marcantes para quem quer criar presença botânica com elegância contemporânea.",
-    image: floraImages.fern,
-    alt: "Samambaia exuberante da coleção da Flora",
-  },
-  {
-    title: "Coleções compactas",
-    text: "Suculentas e espécies especiais para composições delicadas em mesas, estantes e aparadores.",
-    image: floraImages.succulents,
-    alt: "Seleção de suculentas na Flora",
-  },
-  {
-    title: "Curiosidades botânicas",
-    text: "Plantas singulares para quem valoriza raridade, presença visual e personalidade.",
-    image: floraImages.carnivores,
-    alt: "Plantas carnívoras em exposição na Flora",
-  },
-] as const;
-
-export const floraExperiencePoints = [
-  "Mais próximo de uma boutique de decoração do que de uma floricultura convencional.",
-  "Curadoria de vasos, acessórios e espécies para compor ambientes internos com naturalidade.",
-  "Atendimento pensado para orientar escolha, composição e continuidade do cultivo em casa.",
-] as const;
-
-export const floraCultivationSteps = [
-  {
-    title: "Curadoria de espécies",
-    text: "Seleção de plantas ornamentais, tropicais e de coleção com leitura de estilo, luminosidade e rotina do ambiente.",
-  },
-  {
-    title: "Composição do ambiente",
-    text: "Vasos, alturas, volumes e texturas são pensados para transformar a planta em parte da arquitetura do espaço.",
-  },
-  {
-    title: "Continuidade do cuidado",
-    text: "A experiência segue com orientação de cultivo, manutenção e escolhas que sustentam bem-estar no dia a dia.",
-  },
-] as const;
-
-export const floraServices = [
-  {
-    title: "Curadoria para interiores",
-    text: "Indicações pensadas para luz, rotina, escala do ambiente e estilo de decoração.",
-  },
-  {
-    title: "Composição com vasos e alturas",
-    text: "Combinações que equilibram textura, presença visual e leitura arquitetônica do espaço.",
-  },
-  {
-    title: "Apoio para presentes e ocasiões",
-    text: "Sugestões com mais intenção estética para quem quer presentear com naturalidade e elegância.",
-  },
-] as const;
-
-export const floraServiceHighlights = [
-  "Espécies ornamentais e tropicais",
-  "Vasos, suportes e acabamentos",
-  "Soluções para apartamentos e casas",
-  "Leitura de ambiente com olhar decorativo",
-] as const;
-
-export const floraProcessSteps = [
-  {
-    eyebrow: "01",
-    title: "Você apresenta o ambiente",
-    text: "A equipe entende o espaço, a luminosidade, a rotina e a intenção estética da escolha.",
-  },
-  {
-    eyebrow: "02",
-    title: "A Flora orienta a composição",
-    text: "Espécies, vasos e proporções são sugeridos para criar uma solução mais segura e harmônica.",
-  },
-  {
-    eyebrow: "03",
-    title: "Você leva uma escolha mais clara",
-    text: "O resultado é uma compra com mais confiança, coerência visual e continuidade no cuidado.",
-  },
-] as const;
+export const aisles = [
+  { name: "Plantas", items: [
+    ["pendentes", "Pendentes", "Jiboia, colar-de-pérolas e samambaia", "Para prateleiras altas e vasos suspensos."],
+    ["monstera", "Tropicais", "Costela-de-adão, palmeira-ráfis e filodendro", "Folhas largas para ambientes com luz indireta."],
+    ["cactos", "Cactos e suculentas", "Mandacaru, cacto-bola e rosa-de-pedra", "Várias formas e tamanhos para o canto mais ensolarado."],
+  ]},
+  { name: "Flores", items: [
+    ["orquideas", "Orquídeas", "Phalaenopsis, dendróbio e chuva-de-ouro", "Compare as hastes e escolha entre flores abertas e botões."],
+    ["flores", "Flores de vaso", "Gérberas, margaridas e crisântemos", "Cores que mudam com a estação, para presentear ou levar para casa."],
+    ["canteiro", "Flores de jardim", "Dálias, primaveras e hibiscos", "Para canteiros, cercas e varandas com bastante sol."],
+  ]},
+  { name: "Vasos", items: [
+    ["barro", "Barro natural", "Bacias, cuias e vasos de terracota", "O barro poroso facilita a evaporação da água."],
+    ["esmalte", "Cerâmica esmaltada", "Cachepôs, cilindros e vasos de mesa", "Traga a medida do vaso de cultivo para conferir o encaixe."],
+    ["granilite", "Granilite", "Jardineiras e vasos de piso", "Compare diâmetros e alturas para compor grupos de vasos."],
+  ]},
+  { name: "Horta", items: [
+    ["horta", "Mudas de temperos", "Alecrim, hortelã e manjericão", "Para ter folhas frescas perto da cozinha."],
+    ["tomate", "Sementes de horta", "Tomate-cereja, rúcula e alface", "Comece com uma variedade que se adapte ao sol da sua varanda."],
+    ["girassol", "Sementes de flores", "Girassol, zínia e capuchinha", "Escolha pelo porte adulto da planta e pela época de semeadura."],
+  ]},
+  { name: "Jardinagem", items: [
+    ["ferramentas", "Ferramentas", "Pás, tesouras de poda, rastelos e luvas", "Teste o peso e a pegada das ferramentas na loja."],
+    ["substratos", "Substratos e adubos", "Casca de pinus, perlita, húmus e argila expandida", "A equipe ajuda a escolher a mistura para cada espécie."],
+    ["rega", "Rega", "Regadores, borrifadores e mangueiras", "Do bico fino para vasos pequenos ao esguicho para o quintal."],
+  ]},
+];

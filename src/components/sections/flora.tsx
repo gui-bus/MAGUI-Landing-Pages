@@ -1,32 +1,25 @@
-import { FloraCollectionsSection } from "@/components/flora/collections-section";
-import { FloraCultivationSection } from "@/components/flora/cultivation-section";
-import { FloraExperienceSection } from "@/components/flora/experience-section";
+import { FloraWorkbench } from "@/components/flora/workbench";
+import type { CSSProperties } from "react";
+import { FloraStore } from "@/components/flora/departments";
+import { FloraSeeds } from "@/components/flora/seeds";
+import { FloraServices } from "@/components/flora/services";
 import { FloraFooter } from "@/components/flora/footer";
-import { floraDisplay, floraText } from "@/components/flora/fonts";
-import { FloraHeader } from "@/components/flora/header";
-import { FloraHeroSection } from "@/components/flora/hero-section";
-import { FloraLocationSection } from "@/components/flora/location-section";
-import { FloraMarqueeSection } from "@/components/flora/marquee-section";
-import { FloraProcessSection } from "@/components/flora/process-section";
-import { FloraServicesSection } from "@/components/flora/services-section";
-import { FloraTestimonialsSection } from "@/components/flora/testimonials-section";
+import { floraFonts } from "@/components/flora/fonts";
+import { FloraShowcase } from "@/components/flora/showcase";
+import { FloraLightGuide, FloraTour } from "@/components/flora/discover";
+import "@/components/flora/flora.css";
 
 export default function FloraLanding() {
   return (
-    <main
-      className={`${floraDisplay.variable} ${floraText.variable} overflow-x-clip bg-[#f1f1f1] text-[#3A402C] [font-family:var(--font-flora-text)] [&_h1]:[font-family:var(--font-flora-display)] [&_h2]:[font-family:var(--font-flora-display)] [&_h3]:[font-family:var(--font-flora-display)]`}
-    >
-      <FloraHeader />
-      <FloraHeroSection />
-      <FloraMarqueeSection />
-      <FloraCollectionsSection />
-      <FloraServicesSection />
-      <FloraCultivationSection />
-      <FloraExperienceSection />
-      <FloraProcessSection />
-      <FloraTestimonialsSection />
-      <FloraLocationSection />
+    <div className="fg" id="inicio" style={floraFonts as CSSProperties}>
+      <FloraStore />
+      <FloraShowcase />
+      <FloraLightGuide />
+      <FloraSeeds />
+      <FloraWorkbench />
+      <FloraServices />
+      <FloraTour />
       <FloraFooter />
-    </main>
+    </div>
   );
 }
