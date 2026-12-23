@@ -1,44 +1,23 @@
-import { ArrowRight } from "@phosphor-icons/react/ssr";
+import Image from "next/image";
 import Link from "next/link";
-import { bitesWhatsapp } from "./data";
-import { bitesHeading, bitesText } from "./fonts";
+import { ArrowUpRight } from "@phosphor-icons/react/ssr";
+import { links } from "./data";
 
-export function BitesButton({
-  children,
-  href = bitesWhatsapp,
-  invert = false,
-}: {
-  children: string;
-  href?: string;
-  invert?: boolean;
-}) {
-  return (
-    <Link
-      href={href}
-      target={href.startsWith("http") ? "_blank" : undefined}
-      rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-      className={[
-        `${bitesText.className} inline-flex items-center justify-center gap-3 text-white px-6 py-4 text-sm font-black uppercase tracking-[0.12em] transition duration-300`,
-        invert
-          ? "bg-[#F0F0F0] text-[#030401] hover:bg-white"
-          : "bg-[#FB5F00] text-[#030401] hover:bg-[#ff7a29]",
-      ].join(" ")}
-    >
-      {children}
-      <ArrowRight size={17} weight="bold" />
-    </Link>
-  );
+export function Order({ label = "Fazer pedido" }) {
+  return <Link className="bt-order" href="https://mavelli.com.br/" target="_blank" rel="noopener noreferrer">
+    <Image src="/images/nacho-libre/mavelli-icon.svg" width={28} height={18} alt="Mavelli" />
+    {label} <ArrowUpRight weight="bold" />
+  </Link>;
 }
 
-export function BitesLabel({ children, light = false }: { children: string; light?: boolean }) {
-  return (
-    <p
-      className={[
-        `${bitesHeading.className} text-[11px] font-black uppercase tracking-[0.2em]`,
-        light ? "text-[#F0F0F0]/62" : "text-[#030401]/45",
-      ].join(" ")}
-    >
-      {children}
-    </p>
-  );
+export function Logo() {
+  return <Link href="#inicio"><Image src="/images/bites/logo.webp" alt="Bites" width={590} height={168} /></Link>;
+}
+
+export function Navigation({ close }: { close?: () => void }) {
+  return <nav>{links.map(([id,title]) => <Link onClick={close} key={id} href={`#${id}`}>{title}</Link>)}</nav>;
+}
+
+export function Photo({ name, alt }: { name: string; alt: string }) {
+  return <Image src={`/images/bites/${name}.webp`} alt={alt} width={617} height={617} sizes="(max-width:700px) 90vw, 45vw" />;
 }
