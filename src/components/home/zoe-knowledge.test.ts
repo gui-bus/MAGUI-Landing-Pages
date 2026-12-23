@@ -3,6 +3,26 @@ import { topics } from "./zoe-data";
 import { answerQuestion, matchTopic } from "./zoe-knowledge";
 
 describe("Zoe", () => {
+  it.each([
+    "Quero saber sobre hospedagem, tenho um dominio chamado aaaa.com.br e quero saber se posso usar ele",
+    "Tenho um domínio, consigo aproveitar no site novo?",
+    "já comprei minha-loja.com.br, dá pra usar?",
+    "posso usar meu dominio atual?",
+    "Tenho https://arco.com.br e quero usar na nova hospedagem",
+  ])("recognizes an existing domain in %s", text => {
+    const project = { title: "ARCO", description: "Odontologia", href: "/projetos/arco-odontologia" };
+    const answer = answerQuestion(text, undefined, [project]);
+    expect(answer.topic).toBe("hosting");
+    expect(answer.reply).toContain("manter o mesmo endereço");
+    expect(answerQuestion("E quanto custa?", answer).reply).toContain("provedor");
+  });
+
+  it("distinguishes domain ownership from unrelated requests and hosting costs", () => {
+    expect(answerQuestion("Tenho um domínio, me passa uma receita de bolo").topic).toBeUndefined();
+    expect(answerQuestion("Não tenho um domínio ainda").reply).toContain("começar do zero");
+    expect(answerQuestion("Tenho um domínio, quanto custa a hospedagem?").reply).toContain("provedor");
+  });
+
   it("distinguishes the cost of support from the site budget", () => {
     const support = answerQuestion("Vocês oferecem suporte?");
     expect(answerQuestion("Quanto custa?", support).reply).toContain("plano de suporte");
